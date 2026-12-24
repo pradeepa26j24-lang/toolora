@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 
+import '../data/seed_timelines.dart';
 import '../data/seed_tools.dart';
 import '../models/tool_item.dart';
 import '../state/saved_collections_controller.dart';
 import '../widgets/folder_picker_sheet.dart';
 import '../widgets/heritage_badge.dart';
 import '../widgets/tool_illustration.dart';
+import 'timeline_screen.dart';
 
 /// Detailed heritage page displaying a tool's history, materials, uses,
 /// cultural significance, and region of origin.
@@ -85,6 +87,23 @@ class _ToolDetailScreenState extends State<ToolDetailScreen> {
           _ToolHeroHeader(tool: tool, accent: accent),
           const SizedBox(height: 16),
           _OriginAndEraCard(tool: tool),
+          if (kSeedTimelines.any((t) => t.toolId == tool.id)) ...[
+            const SizedBox(height: 12),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => TimelineScreen(initialToolId: tool.id),
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.timeline_rounded),
+                label: const Text('Trace Historical Timeline'),
+              ),
+            ),
+          ],
           const SizedBox(height: 16),
           _SectionCard(
             icon: Icons.history_edu_rounded,
