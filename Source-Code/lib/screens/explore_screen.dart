@@ -5,6 +5,7 @@ import '../data/seed_tools.dart';
 import '../models/craft_category.dart';
 import '../models/learning_material.dart';
 import '../models/tool_item.dart';
+import '../state/saved_collections_controller.dart';
 import '../widgets/category_grid_card.dart';
 import '../widgets/daily_learning_card.dart';
 import '../widgets/heritage_badge.dart';
@@ -51,7 +52,15 @@ class _ExploreScreenState extends State<ExploreScreen> {
     return featured.isNotEmpty ? featured : [kSeedTools.first];
   }
 
-  List<ToolItem> get _recommendedTools {
+  List<ToolItem> _recommendedTools(Set<CraftCategory> interests) {
+    if (interests.isNotEmpty) {
+      final matched = kSeedTools
+          .where((tool) => interests.contains(tool.category))
+          .toList();
+      if (matched.isNotEmpty) {
+        return matched;
+      }
+    }
     final recommended = kSeedTools.where((tool) => tool.isRecommended).toList();
     return recommended.isNotEmpty ? recommended : kSeedTools.take(4).toList();
   }
@@ -87,7 +96,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final featuredTools = _featuredTools;
-    final recommendedTools = _recommendedTools;
+    final interests =
+        SavedCollectionsScope.maybeOf(context)?.selectedInterests ??
+            const <CraftCategory>{};
+    final recommendedTools = _recommendedTools(interests);
     final tools = _filteredTools;
 
     return ListView(
@@ -389,7 +401,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'Handpicked regional crafts to explore next',
+                  interests.isEmpty
+                      ? 'Handpicked regional crafts to explore next'
+                      : 'Tailored to your selected craft interests',
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: scheme.onSurfaceVariant,
                   ),

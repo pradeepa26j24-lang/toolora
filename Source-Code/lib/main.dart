@@ -3,5 +3,5 @@ import 'package:flutter/material.dart';
 import 'app.dart';
 
 void main() {
-  runApp(const TooloraApp());
+  runApp(const TooloraApp(showOnboarding: true));
 }

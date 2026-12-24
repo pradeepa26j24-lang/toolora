@@ -1,12 +1,18 @@
 import 'package:flutter/material.dart';
 
 import 'screens/home_shell.dart';
+import 'screens/onboarding_screen.dart';
 import 'state/saved_collections_controller.dart';
 import 'theme/app_theme.dart';
 
 /// Root widget for the Toolora application.
 class TooloraApp extends StatefulWidget {
-  const TooloraApp({super.key});
+  const TooloraApp({
+    super.key,
+    this.showOnboarding = false,
+  });
+
+  final bool showOnboarding;
 
   @override
   State<TooloraApp> createState() => _TooloraAppState();
@@ -15,6 +21,7 @@ class TooloraApp extends StatefulWidget {
 class _TooloraAppState extends State<TooloraApp> {
   ThemeMode _themeMode = ThemeMode.light;
   bool _largeText = false;
+  late bool _showOnboarding = widget.showOnboarding;
   final SavedCollectionsController _savedController =
       SavedCollectionsController();
 
@@ -57,12 +64,16 @@ class _TooloraAppState extends State<TooloraApp> {
             child: child,
           );
         },
-        home: HomeShell(
-          isDarkMode: _themeMode == ThemeMode.dark,
-          onToggleTheme: _toggleTheme,
-          isLargeText: _largeText,
-          onToggleLargeText: _toggleLargeText,
-        ),
+        home: _showOnboarding
+            ? OnboardingScreen(
+                onComplete: () => setState(() => _showOnboarding = false),
+              )
+            : HomeShell(
+                isDarkMode: _themeMode == ThemeMode.dark,
+                onToggleTheme: _toggleTheme,
+                isLargeText: _largeText,
+                onToggleLargeText: _toggleLargeText,
+              ),
       ),
     );
   }

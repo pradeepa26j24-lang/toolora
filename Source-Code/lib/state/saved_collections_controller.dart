@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../data/seed_tools.dart';
+import '../models/craft_category.dart';
 import '../models/tool_item.dart';
 
 /// A user-created or default personal folder for organizing saved tools.
@@ -33,6 +34,29 @@ class SavedCollectionsController extends ChangeNotifier {
   int _bestQuizScore = 0;
   final List<String> _compareToolIds = <String>[];
   static const int _maxCompareItems = 4;
+  final Set<CraftCategory> _selectedInterests = <CraftCategory>{};
+
+  Set<CraftCategory> get selectedInterests =>
+      Set.unmodifiable(_selectedInterests);
+
+  bool hasInterest(CraftCategory category) =>
+      _selectedInterests.contains(category);
+
+  void toggleInterest(CraftCategory category) {
+    if (_selectedInterests.contains(category)) {
+      _selectedInterests.remove(category);
+    } else {
+      _selectedInterests.add(category);
+    }
+    notifyListeners();
+  }
+
+  void setInterests(Set<CraftCategory> interests) {
+    _selectedInterests
+      ..clear()
+      ..addAll(interests);
+    notifyListeners();
+  }
 
   int get bestQuizScore => _bestQuizScore;
 
