@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [010bdc8] - 2026-12-24 12:08:01 IST
+
+- **Progression**: `3c18128` --> `caba9e7` --> `010bdc8`
+- **Old Commit Hash**: `3c18128`
+- **New Commit Hash**: `010bdc8`
+- **Timestamp (IST)**: `2026-12-24 12:08:01 IST`
+- **Commit Message**: `feat(detail): add detailed tool page with history, materials, uses, significance, and origin`
+
+### Progression Summary
+Added history and uses fields to ToolItem and populated authentic historical background and traditional uses for all 12 tools in kSeedTools.
+Created ToolDetailScreen displaying hero metadata, Region of Origin, Historical Era, History & Lineage, Materials & Craftsmanship, Traditional Uses, Cultural Significance, and related tools in the same craft.
+Wired ExploreScreen and CatalogScreen tool cards and spotlight CTA to navigate directly to ToolDetailScreen.
+Added widget tests in test/tool_detail_screen_test.dart covering all detail page sections.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-24__10-45-05.log remains the newest log file in setup/keylogger/Windows/logs/.
+No new keystrokes were appended in this session after the initial PROMPT.md entry, while the user requested detailed tool pages with history, materials, uses, cultural significance, and region of origin.
+The committed changes implement ToolDetailScreen and enrich the offline dataset to match the request.
+
+---
+
 ## [3c18128] - 2026-12-24 12:04:23 IST
 
 - **Progression**: `5bce629` --> `ca2d3b4` --> `3c18128`
