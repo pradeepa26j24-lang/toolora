@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [729c1f6] - 2026-12-24 19:46:55 IST
+
+- **Progression**: `ce1984e` --> `4ff5357` --> `729c1f6`
+- **Old Commit Hash**: `ce1984e`
+- **New Commit Hash**: `729c1f6`
+- **Timestamp (IST)**: `2026-12-24 19:46:55 IST`
+- **Commit Message**: `feat(offline): add local JSON persistence and offline access status for saved tools and collections`
+
+### Progression Summary
+Created OfflineStorageService to persist saved tools, personal folders, viewed history, quiz scores, and interests locally as JSON (with an in-memory web fallback).
+Added toJson(), loadFromJson(), and loadOfflineState() to SavedCollectionsController and wired automatic persistence on every state update from TooloraApp startup.
+Added an Offline Access Ready banner card in SavedScreen showing the number of locally cached tools and folders.
+Added unit and widget tests in test/offline_access_test.dart verifying JSON round-trip serialization and SavedScreen offline status.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-24__10-45-05.log remains the newest keylogger session file in setup/keylogger/Windows/logs/.
+No new keystrokes were appended since the initial PROMPT.md entry, while the prompt requested offline access for saved tools and collections without internet access.
+The committed changes implement local JSON persistence and offline readiness status in SavedScreen.
+
+---
+
 ## [ce1984e] - 2026-12-24 19:43:36 IST
 
 - **Progression**: `e26088f` --> `64e06c4` --> `ce1984e`
