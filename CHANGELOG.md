@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [03bbc4e] - 2026-12-24 12:21:16 IST
+
+- **Progression**: `d0faeba` --> `33f6a46` --> `03bbc4e`
+- **Old Commit Hash**: `d0faeba`
+- **New Commit Hash**: `03bbc4e`
+- **Timestamp (IST)**: `2026-12-24 12:21:16 IST`
+- **Commit Message**: `feat(history): add Recently Viewed section for revisiting explored tools`
+
+### Progression Summary
+Added recentlyViewedTools tracking, recordViewed(), and clearRecentlyViewed() to SavedCollectionsController (capped at 10 most recent items).
+Updated ToolDetailScreen to automatically record tool visits into the recently viewed history.
+Created a reusable RecentlyViewedSection horizontal carousel widget and integrated it into both ExploreScreen and SavedScreen (with a Clear action on SavedScreen).
+Added widget tests in test/recently_viewed_test.dart covering view recording, display, and clearing.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-24__10-45-05.log remains the newest keylogger session file in setup/keylogger/Windows/logs/.
+No new keystrokes were appended since the initial PROMPT.md entry, while the prompt requested a recently viewed section for quickly revisiting previously explored tools.
+The committed changes implement automatic view history tracking and the Recently Viewed UI across Explore and Saved screens.
+
+---
+
 ## [d0faeba] - 2026-12-24 12:19:08 IST
 
 - **Progression**: `ced6b65` --> `984b329` --> `d0faeba`
