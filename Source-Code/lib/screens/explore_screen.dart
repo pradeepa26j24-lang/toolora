@@ -10,6 +10,7 @@ import '../widgets/heritage_badge.dart';
 import '../widgets/recently_viewed_section.dart';
 import '../widgets/tool_card.dart';
 import '../widgets/tool_illustration.dart';
+import 'glossary_screen.dart';
 import 'learning_material_detail_screen.dart';
 import 'timeline_screen.dart';
 import 'tool_detail_screen.dart';
@@ -222,6 +223,35 @@ class _ExploreScreenState extends State<ExploreScreen> {
               Navigator.of(context).push(
                 MaterialPageRoute<void>(
                   builder: (_) => const UsageGuideScreen(),
+                ),
+              );
+            },
+          ),
+        ),
+        const SizedBox(height: 10),
+        Card(
+          child: ListTile(
+            contentPadding:
+                const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+            leading: CircleAvatar(
+              backgroundColor: scheme.tertiaryContainer,
+              child: Icon(
+                Icons.record_voice_over_outlined,
+                color: scheme.onTertiaryContainer,
+              ),
+            ),
+            title: const Text(
+              'Pronunciation & Regional Terms',
+              style: TextStyle(fontWeight: FontWeight.w700),
+            ),
+            subtitle: const Text(
+              'Hear traditional tool names and regional craft terminology',
+            ),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const GlossaryScreen(),
                 ),
               );
             },

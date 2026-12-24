@@ -9,6 +9,7 @@ import '../models/tool_item.dart';
 import '../state/saved_collections_controller.dart';
 import '../widgets/folder_picker_sheet.dart';
 import '../widgets/heritage_badge.dart';
+import '../widgets/pronunciation_button.dart';
 import '../widgets/tool_illustration.dart';
 import 'learning_material_detail_screen.dart';
 import 'timeline_screen.dart';
@@ -95,6 +96,16 @@ class _ToolDetailScreenState extends State<ToolDetailScreen> {
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
           _ToolHeroHeader(tool: tool, accent: accent),
+          if (tool.phoneticGuide.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            PronunciationButton(
+              term: tool.localName,
+              phoneticGuide: tool.phoneticGuide,
+              languageOrigin: tool.languageOrigin.isNotEmpty
+                  ? tool.languageOrigin
+                  : tool.region,
+            ),
+          ],
           const SizedBox(height: 16),
           _OriginAndEraCard(tool: tool),
           if (kSeedTimelines.any((t) => t.toolId == tool.id)) ...[
