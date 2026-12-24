@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 
+import '../data/seed_learning_materials.dart';
 import '../data/seed_tools.dart';
 import '../models/craft_category.dart';
+import '../models/learning_material.dart';
 import '../models/tool_item.dart';
 import '../widgets/category_grid_card.dart';
 import '../widgets/heritage_badge.dart';
 import '../widgets/tool_card.dart';
 import '../widgets/tool_illustration.dart';
+import 'learning_material_detail_screen.dart';
 import 'tool_detail_screen.dart';
 
 /// Home screen for Toolora featuring traditional craft categories and curated tools.
@@ -22,6 +25,14 @@ class ExploreScreen extends StatefulWidget {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => ToolDetailScreen(tool: tool),
+      ),
+    );
+  }
+
+  void _openLearningMaterial(BuildContext context, LearningMaterial material) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => LearningMaterialDetailScreen(material: material),
       ),
     );
   }
@@ -66,6 +77,14 @@ class _ExploreScreenState extends State<ExploreScreen> {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => ToolDetailScreen(tool: tool),
+      ),
+    );
+  }
+
+  void _openLearningMaterial(BuildContext context, LearningMaterial material) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => LearningMaterialDetailScreen(material: material),
       ),
     );
   }
@@ -125,6 +144,28 @@ class _ExploreScreenState extends State<ExploreScreen> {
         ),
         const SizedBox(height: 22),
         Row(
+          children: [
+            Icon(Icons.auto_awesome_mosaic_rounded,
+                size: 20, color: scheme.primary),
+            const SizedBox(width: 8),
+            Text(
+              'Discover',
+              style: theme.textTheme.headlineSmall?.copyWith(
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.3,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 2),
+        Text(
+          'Featured traditional tools & recommended learning materials',
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: scheme.onSurfaceVariant,
+          ),
+        ),
+        const SizedBox(height: 16),
+        Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Column(
@@ -132,9 +173,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
               children: [
                 Text(
                   'Featured Traditional Tools',
-                  style: theme.textTheme.titleLarge?.copyWith(
+                  style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w700,
-                    letterSpacing: -0.2,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -160,6 +200,36 @@ class _ExploreScreenState extends State<ExploreScreen> {
               return _FeaturedExampleCard(
                 tool: tool,
                 onTap: () => _openToolDetail(context, tool),
+              );
+            },
+          ),
+        ),
+        const SizedBox(height: 24),
+        Text(
+          'Recommended Learning Materials',
+          style: theme.textTheme.titleMedium?.copyWith(
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          'Field guides, workshop notes, and heritage essays',
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: scheme.onSurfaceVariant,
+          ),
+        ),
+        const SizedBox(height: 12),
+        SizedBox(
+          height: 186,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: kSeedLearningMaterials.length,
+            separatorBuilder: (_, __) => const SizedBox(width: 12),
+            itemBuilder: (context, index) {
+              final material = kSeedLearningMaterials[index];
+              return _LearningMaterialCard(
+                material: material,
+                onTap: () => _openLearningMaterial(context, material),
               );
             },
           ),
@@ -305,6 +375,14 @@ class _HeritageSpotlightBanner extends StatelessWidget {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => ToolDetailScreen(tool: tool),
+      ),
+    );
+  }
+
+  void _openLearningMaterial(BuildContext context, LearningMaterial material) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => LearningMaterialDetailScreen(material: material),
       ),
     );
   }
@@ -532,6 +610,97 @@ class _RecommendedToolCard extends StatelessWidget {
                   style: theme.textTheme.labelSmall?.copyWith(
                     color: scheme.onSurfaceVariant,
                   ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _LearningMaterialCard extends StatelessWidget {
+  const _LearningMaterialCard({
+    required this.material,
+    required this.onTap,
+  });
+
+  final LearningMaterial material;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final accent = material.category.accentColor;
+
+    return SizedBox(
+      width: 264,
+      child: Card(
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(16),
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    HeritageBadge(
+                      label: material.type.label,
+                      icon: material.type.icon,
+                      color: accent,
+                    ),
+                    const Spacer(),
+                    Text(
+                      material.durationLabel,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  material.title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    height: 1.3,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Expanded(
+                  child: Text(
+                    material.summary,
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                      height: 1.35,
+                    ),
+                  ),
+                ),
+                Row(
+                  children: [
+                    Text(
+                      material.category.label,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: accent,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const Spacer(),
+                    Icon(
+                      Icons.arrow_forward_rounded,
+                      size: 16,
+                      color: scheme.primary,
+                    ),
+                  ],
                 ),
               ],
             ),
