@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5491ec6] - 2026-12-24 12:33:08 IST
+
+- **Progression**: `885a4a8` --> `fc729c4` --> `5491ec6`
+- **Old Commit Hash**: `885a4a8`
+- **New Commit Hash**: `5491ec6`
+- **Timestamp (IST)**: `2026-12-24 12:33:08 IST`
+- **Commit Message**: `feat(guide): add step-by-step safe and correct use guides for traditional tools`
+
+### Progression Summary
+Added ToolUsageGuide and UsageGuideStep models with step-by-step safety checklists, correct technique instructions, safety tips, common mistakes, and aftercare notes in kSeedUsageGuides.
+Built UsageGuideScreen with tool-selector chips, interactive Pre-Use Safety Checklist, step progress bar, Previous/Next Step controls, and clickable step overview.
+Wired Safe & Correct Use Guides entry points into ExploreScreen and ToolDetailScreen.
+Added widget tests in test/usage_guide_screen_test.dart covering safety checklist interaction, step progression, and tool switching.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-24__10-45-05.log remains the newest keylogger session file in setup/keylogger/Windows/logs/.
+No new keystrokes were appended since the initial PROMPT.md entry, while the prompt requested a step-by-step guide for using selected traditional tools safely and correctly.
+The committed changes implement UsageGuideScreen and structured safety/technique guides for four traditional tools.
+
+---
+
 ## [885a4a8] - 2026-12-24 12:29:31 IST
 
 - **Progression**: `3aa234e` --> `70432c4` --> `885a4a8`
