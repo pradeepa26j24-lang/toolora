@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [1025768] - 2026-12-24 19:36:17 IST
+
+- **Progression**: `8d4977b` --> `52559b2` --> `1025768`
+- **Old Commit Hash**: `8d4977b`
+- **New Commit Hash**: `1025768`
+- **Timestamp (IST)**: `2026-12-24 19:36:17 IST`
+- **Commit Message**: `feat(onboarding): add 3-step Toolora onboarding and craft interest selection`
+
+### Progression Summary
+Created OnboardingScreen with a 3-slide PageView introducing Toolora, highlighting learning/comparison features, and letting users select their craft interests across all six categories.
+Added selectedInterests state and helpers to SavedCollectionsController and tailored ExploreScreen's Recommended for You section to the user's selected interests.
+Enabled showOnboarding: true in main.dart while keeping showOnboarding: false default on TooloraApp for existing widget tests.
+Added widget tests in test/onboarding_screen_test.dart covering the 3-step onboarding flow and interest-based recommendations.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-24__10-45-05.log remains the newest keylogger session file in setup/keylogger/Windows/logs/.
+No new keystrokes were appended since the initial PROMPT.md entry, while the prompt requested an onboarding experience introducing Toolora and allowing interest selection.
+The committed changes implement OnboardingScreen and interest personalization on ExploreScreen.
+
+---
+
 ## [8d4977b] - 2026-12-24 19:32:07 IST
 
 - **Progression**: `eb846e5` --> `28456be` --> `8d4977b`
