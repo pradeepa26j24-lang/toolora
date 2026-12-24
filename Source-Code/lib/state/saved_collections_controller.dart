@@ -4,6 +4,7 @@ import '../data/seed_learning_materials.dart';
 import '../data/seed_tools.dart';
 import '../models/craft_category.dart';
 import '../models/tool_item.dart';
+import '../services/offline_storage_service.dart';
 
 /// A user-created or default personal folder for organizing saved tools.
 class SavedFolder {
@@ -22,12 +23,14 @@ class SavedFolder {
 
 /// Manages bookmarked tools and personal folders across the app.
 class SavedCollectionsController extends ChangeNotifier {
-  SavedCollectionsController()
-      : _folders = [
+  SavedCollectionsController({OfflineStorageService? storage})
+      : _storage = storage,
+        _folders = [
           SavedFolder(id: 'favorites', name: 'Favorites', isDefault: true),
           SavedFolder(id: 'research', name: 'Craft Research', isDefault: true),
         ];
 
+  final OfflineStorageService? _storage;
   final Set<String> _bookmarkedIds = <String>{};
   final List<SavedFolder> _folders;
   final List<String> _recentlyViewedIds = <String>[];
@@ -225,6 +228,104 @@ class SavedCollectionsController extends ChangeNotifier {
   void deleteFolder(String folderId) {
     _folders.removeWhere((f) => f.id == folderId && !f.isDefault);
     notifyListeners();
+  }
+  bool _offlineSynced = true;
+  bool get isOfflineSynced => _offlineSynced;
+
+  Future<void> loadOfflineState() async {
+    final storage = _storage;
+    if (storage == null) return;
+    final data = await storage.readState();
+    if (data != null) {
+      loadFromJson(data);
+    }
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'bookmarkedIds': _bookmarkedIds.toList(),
+      'recentlyViewedIds': _recentlyViewedIds,
+      'bestQuizScore': _bestQuizScore,
+      'lastQuizScore': _lastQuizScore,
+      'quizzesTaken': _quizzesTaken,
+      'exploredToolIds': _exploredToolIds.toList(),
+      'completedArticleIds': _completedArticleIds.toList(),
+      'compareToolIds': _compareToolIds,
+      'selectedInterests': _selectedInterests.map((e) => e.id).toList(),
+      'folders': _folders
+          .map(
+            (f) => {
+              'id': f.id,
+              'name': f.name,
+              'isDefault': f.isDefault,
+              'toolIds': f.toolIds.toList(),
+            },
+          )
+          .toList(),
+    };
+  }
+
+  void loadFromJson(Map<String, dynamic> json) {
+    _bookmarkedIds
+      ..clear()
+      ..addAll(List<String>.from(json['bookmarkedIds'] as List? ?? const []));
+    _recentlyViewedIds
+      ..clear()
+      ..addAll(
+          List<String>.from(json['recentlyViewedIds'] as List? ?? const []));
+    _bestQuizScore = json['bestQuizScore'] as int? ?? 0;
+    _lastQuizScore = json['lastQuizScore'] as int? ?? 0;
+    _quizzesTaken = json['quizzesTaken'] as int? ?? 0;
+    _exploredToolIds
+      ..clear()
+      ..addAll(List<String>.from(json['exploredToolIds'] as List? ?? const []));
+    _completedArticleIds
+      ..clear()
+      ..addAll(
+          List<String>.from(json['completedArticleIds'] as List? ?? const []));
+    _compareToolIds
+      ..clear()
+      ..addAll(List<String>.from(json['compareToolIds'] as List? ?? const []));
+
+    final interestIds =
+        List<String>.from(json['selectedInterests'] as List? ?? const []);
+    _selectedInterests
+      ..clear()
+      ..addAll(
+        CraftCategory.values.where((c) => interestIds.contains(c.id)),
+      );
+
+    final rawFolders = json['folders'] as List?;
+    if (rawFolders != null && rawFolders.isNotEmpty) {
+      _folders
+        ..clear()
+        ..addAll(
+          rawFolders.whereType<Map<String, dynamic>>().map(
+                (item) => SavedFolder(
+                  id: item['id'] as String,
+                  name: item['name'] as String,
+                  isDefault: item['isDefault'] as bool? ?? false,
+                  toolIds: Set<String>.from(
+                    item['toolIds'] as List? ?? const [],
+                  ),
+                ),
+              ),
+        );
+    }
+
+    _offlineSynced = true;
+    notifyListeners();
+  }
+
+  void _persist() {
+    _offlineSynced = true;
+    _storage?.writeState(toJson());
+  }
+
+  @override
+  void notifyListeners() {
+    _persist();
+    super.notifyListeners();
   }
 }
 

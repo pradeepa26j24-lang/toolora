@@ -74,6 +74,46 @@ class _SavedScreenState extends State<SavedScreen> {
             ),
           ],
         ),
+        const SizedBox(height: 12),
+        Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: scheme.secondaryContainer.withValues(alpha: 0.55),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: scheme.outline),
+          ),
+          child: Row(
+            children: [
+              Icon(
+                Icons.offline_pin_rounded,
+                color: scheme.secondary,
+                size: 22,
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Offline Access Ready',
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: scheme.onSecondaryContainer,
+                      ),
+                    ),
+                    Text(
+                      '${controller.bookmarkedTools.length} saved tools & ${folders.length} folders cached locally for offline exploration.',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: scheme.onSecondaryContainer.withValues(
+                          alpha: 0.85,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
         const SizedBox(height: 16),
         if (controller.recentlyViewedTools.isNotEmpty) ...[
           const RecentlyViewedSection(showClearAction: true),

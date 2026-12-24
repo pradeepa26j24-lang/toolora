@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'screens/home_shell.dart';
 import 'screens/onboarding_screen.dart';
+import 'services/offline_storage_service.dart';
 import 'state/saved_collections_controller.dart';
 import 'theme/app_theme.dart';
 
@@ -23,7 +24,13 @@ class _TooloraAppState extends State<TooloraApp> {
   bool _largeText = false;
   late bool _showOnboarding = widget.showOnboarding;
   final SavedCollectionsController _savedController =
-      SavedCollectionsController();
+      SavedCollectionsController(storage: OfflineStorageService());
+
+  @override
+  void initState() {
+    super.initState();
+    _savedController.loadOfflineState();
+  }
 
   @override
   void dispose() {
