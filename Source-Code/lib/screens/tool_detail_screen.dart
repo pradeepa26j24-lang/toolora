@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 
+import '../data/seed_learning_materials.dart';
 import '../data/seed_timelines.dart';
 import '../data/seed_tools.dart';
+import '../models/learning_material.dart';
 import '../models/tool_item.dart';
 import '../state/saved_collections_controller.dart';
 import '../widgets/folder_picker_sheet.dart';
 import '../widgets/heritage_badge.dart';
 import '../widgets/tool_illustration.dart';
+import 'learning_material_detail_screen.dart';
 import 'timeline_screen.dart';
 
 /// Detailed heritage page displaying a tool's history, materials, uses,
@@ -49,6 +52,10 @@ class _ToolDetailScreenState extends State<ToolDetailScreen> {
       )
       .toList();
 
+  List<LearningMaterial> get _relatedArticles => kSeedLearningMaterials
+      .where((article) => article.relatedToolIds.contains(widget.tool.id))
+      .toList();
+
   @override
   Widget build(BuildContext context) {
     final tool = widget.tool;
@@ -56,6 +63,7 @@ class _ToolDetailScreenState extends State<ToolDetailScreen> {
     final scheme = theme.colorScheme;
     final accent = tool.category.accentColor;
     final related = _relatedTools;
+    final relatedArticles = _relatedArticles;
     final savedController = SavedCollectionsScope.maybeOf(context);
     final isBookmarked = savedController?.isBookmarked(tool.id) ?? false;
 
@@ -205,6 +213,45 @@ class _ToolDetailScreenState extends State<ToolDetailScreen> {
               ),
             ),
           ),
+          if (relatedArticles.isNotEmpty) ...[
+            const SizedBox(height: 24),
+            Text(
+              'How It Is Made & Used',
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 10),
+            ...relatedArticles.map(
+              (article) => Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: Card(
+                  child: ListTile(
+                    leading: CircleAvatar(
+                      backgroundColor: accent.withValues(alpha: 0.14),
+                      child: Icon(article.type.icon, color: accent, size: 20),
+                    ),
+                    title: Text(
+                      article.title,
+                      style: const TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                    subtitle: Text(
+                      '${article.type.label} · ${article.durationLabel}',
+                    ),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) =>
+                              LearningMaterialDetailScreen(material: article),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ),
+            ),
+          ],
           if (related.isNotEmpty) ...[
             const SizedBox(height: 24),
             Text(

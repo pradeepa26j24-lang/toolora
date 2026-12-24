@@ -19,5 +19,6 @@ void main() {
     expect(find.text('White Oak'), findsOneWidget);
     expect(find.text('Traditional Uses'), findsOneWidget);
     expect(find.text('Cultural Significance'), findsOneWidget);
+    expect(find.text('How It Is Made & Used'), findsOneWidget);
   });
 }
