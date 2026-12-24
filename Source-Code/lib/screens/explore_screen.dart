@@ -13,6 +13,7 @@ import '../widgets/tool_illustration.dart';
 import 'learning_material_detail_screen.dart';
 import 'timeline_screen.dart';
 import 'tool_detail_screen.dart';
+import 'usage_guide_screen.dart';
 
 /// Home screen for Toolora featuring traditional craft categories and curated tools.
 class ExploreScreen extends StatefulWidget {
@@ -192,6 +193,35 @@ class _ExploreScreenState extends State<ExploreScreen> {
               Navigator.of(context).push(
                 MaterialPageRoute<void>(
                   builder: (_) => const TimelineScreen(),
+                ),
+              );
+            },
+          ),
+        ),
+        const SizedBox(height: 10),
+        Card(
+          child: ListTile(
+            contentPadding:
+                const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+            leading: CircleAvatar(
+              backgroundColor: scheme.primaryContainer,
+              child: Icon(
+                Icons.health_and_safety_outlined,
+                color: scheme.onPrimaryContainer,
+              ),
+            ),
+            title: const Text(
+              'Safe & Correct Use Guides',
+              style: TextStyle(fontWeight: FontWeight.w700),
+            ),
+            subtitle: const Text(
+              'Step-by-step technique, safety checklists & aftercare',
+            ),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const UsageGuideScreen(),
                 ),
               );
             },

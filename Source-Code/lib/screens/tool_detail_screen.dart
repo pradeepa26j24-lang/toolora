@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/seed_learning_materials.dart';
 import '../data/seed_timelines.dart';
 import '../data/seed_tools.dart';
+import '../data/seed_usage_guides.dart';
 import '../models/learning_material.dart';
 import '../models/tool_item.dart';
 import '../state/saved_collections_controller.dart';
@@ -11,6 +12,7 @@ import '../widgets/heritage_badge.dart';
 import '../widgets/tool_illustration.dart';
 import 'learning_material_detail_screen.dart';
 import 'timeline_screen.dart';
+import 'usage_guide_screen.dart';
 
 /// Detailed heritage page displaying a tool's history, materials, uses,
 /// cultural significance, and region of origin.
@@ -109,6 +111,23 @@ class _ToolDetailScreenState extends State<ToolDetailScreen> {
                 },
                 icon: const Icon(Icons.timeline_rounded),
                 label: const Text('Trace Historical Timeline'),
+              ),
+            ),
+          ],
+          if (kSeedUsageGuides.any((g) => g.toolId == tool.id)) ...[
+            const SizedBox(height: 10),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => UsageGuideScreen(initialToolId: tool.id),
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.health_and_safety_outlined),
+                label: const Text('Step-by-Step Safe Use Guide'),
               ),
             ),
           ],
