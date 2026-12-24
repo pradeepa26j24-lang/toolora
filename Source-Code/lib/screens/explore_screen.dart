@@ -11,6 +11,7 @@ import '../widgets/heritage_badge.dart';
 import '../widgets/recently_viewed_section.dart';
 import '../widgets/tool_card.dart';
 import '../widgets/tool_illustration.dart';
+import 'compare_screen.dart';
 import 'glossary_screen.dart';
 import 'learning_material_detail_screen.dart';
 import 'quiz_screen.dart';
@@ -285,6 +286,35 @@ class _ExploreScreenState extends State<ExploreScreen> {
               Navigator.of(context).push(
                 MaterialPageRoute<void>(
                   builder: (_) => const QuizScreen(),
+                ),
+              );
+            },
+          ),
+        ),
+        const SizedBox(height: 10),
+        Card(
+          child: ListTile(
+            contentPadding:
+                const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+            leading: CircleAvatar(
+              backgroundColor: scheme.secondaryContainer,
+              child: Icon(
+                Icons.compare_arrows_rounded,
+                color: scheme.onSecondaryContainer,
+              ),
+            ),
+            title: const Text(
+              'Compare Traditional Tools',
+              style: TextStyle(fontWeight: FontWeight.w700),
+            ),
+            subtitle: const Text(
+              'Compare origin, era, materials, and uses side by side',
+            ),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const CompareScreen(),
                 ),
               );
             },

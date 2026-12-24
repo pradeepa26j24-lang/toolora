@@ -31,8 +31,42 @@ class SavedCollectionsController extends ChangeNotifier {
   final List<String> _recentlyViewedIds = <String>[];
   static const int _maxRecentItems = 10;
   int _bestQuizScore = 0;
+  final List<String> _compareToolIds = <String>[];
+  static const int _maxCompareItems = 4;
 
   int get bestQuizScore => _bestQuizScore;
+
+  List<ToolItem> get compareTools {
+    final byId = {for (final tool in kSeedTools) tool.id: tool};
+    return _compareToolIds
+        .map((id) => byId[id])
+        .whereType<ToolItem>()
+        .toList();
+  }
+
+  bool isInCompare(String toolId) => _compareToolIds.contains(toolId);
+
+  void toggleCompare(String toolId) {
+    if (_compareToolIds.contains(toolId)) {
+      _compareToolIds.remove(toolId);
+    } else if (_compareToolIds.length < _maxCompareItems) {
+      _compareToolIds.add(toolId);
+    }
+    notifyListeners();
+  }
+
+  void ensureCompareDefaults(List<String> defaultIds) {
+    if (_compareToolIds.isNotEmpty) return;
+    for (final id in defaultIds.take(_maxCompareItems)) {
+      _compareToolIds.add(id);
+    }
+  }
+
+  void clearCompare() {
+    if (_compareToolIds.isEmpty) return;
+    _compareToolIds.clear();
+    notifyListeners();
+  }
 
   void recordQuizScore(int score) {
     if (score > _bestQuizScore) {

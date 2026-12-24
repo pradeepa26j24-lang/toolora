@@ -11,6 +11,7 @@ import '../widgets/folder_picker_sheet.dart';
 import '../widgets/heritage_badge.dart';
 import '../widgets/pronunciation_button.dart';
 import '../widgets/tool_illustration.dart';
+import 'compare_screen.dart';
 import 'learning_material_detail_screen.dart';
 import 'timeline_screen.dart';
 import 'usage_guide_screen.dart';
@@ -75,6 +76,38 @@ class _ToolDetailScreenState extends State<ToolDetailScreen> {
         title: Text(tool.category.label),
         actions: [
           if (savedController != null) ...[
+            IconButton(
+              tooltip: savedController.isInCompare(tool.id)
+                  ? 'Remove from compare'
+                  : 'Add to compare',
+              onPressed: () {
+                savedController.toggleCompare(tool.id);
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      savedController.isInCompare(tool.id)
+                          ? 'Added "${tool.name}" to Compare'
+                          : 'Removed "${tool.name}" from Compare',
+                    ),
+                    action: SnackBarAction(
+                      label: 'Compare',
+                      onPressed: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const CompareScreen(),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                );
+              },
+              icon: Icon(
+                savedController.isInCompare(tool.id)
+                    ? Icons.compare_arrows_rounded
+                    : Icons.compare_outlined,
+              ),
+            ),
             IconButton(
               tooltip: 'Organize in folders',
               onPressed: () => showFolderPickerSheet(context, tool),
