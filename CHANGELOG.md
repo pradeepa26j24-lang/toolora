@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0d0454f] - 2026-12-24 12:37:46 IST
+
+- **Progression**: `5491ec6` --> `1fd4292` --> `0d0454f`
+- **Old Commit Hash**: `5491ec6`
+- **New Commit Hash**: `0d0454f`
+- **Timestamp (IST)**: `2026-12-24 12:37:46 IST`
+- **Commit Message**: `feat(audio): add pronunciation support for traditional tool names and regional terms`
+
+### Progression Summary
+Added phoneticGuide and languageOrigin fields to ToolItem and populated all 12 tools in kSeedTools, plus a curated regional terminology glossary in kSeedRegionalTerms.
+Created PronunciationService and interactive PronunciationButton with phonetic guides, language tags, and animated Listen playback cues.
+Built GlossaryScreen (Pronunciation & Regional Terms) with live filtering and wired PronunciationButton into ToolDetailScreen and ExploreScreen.
+Added widget tests in test/pronunciation_test.dart covering ToolDetailScreen playback and GlossaryScreen filtering.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-24__10-45-05.log remains the newest keylogger session file in setup/keylogger/Windows/logs/.
+No new keystrokes were appended since the initial PROMPT.md entry, while the prompt requested audio pronunciation support for traditional tool names and regional terminology.
+The committed changes implement phonetic guides, offline pronunciation feedback, and a regional terminology glossary.
+
+---
+
 ## [5491ec6] - 2026-12-24 12:33:08 IST
 
 - **Progression**: `885a4a8` --> `fc729c4` --> `5491ec6`
