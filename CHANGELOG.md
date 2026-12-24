@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [879a936] - 2026-12-24 12:39:59 IST
+
+- **Progression**: `0d0454f` --> `e4fb8e8` --> `879a936`
+- **Old Commit Hash**: `0d0454f`
+- **New Commit Hash**: `879a936`
+- **Timestamp (IST)**: `2026-12-24 12:39:59 IST`
+- **Commit Message**: `feat(filter): add Tool Type, Origin, Era, Material, and Usage filters to Catalog`
+
+### Progression Summary
+Added a multi-attribute Filter modal sheet in CatalogScreen with dropdown options for Tool Type, Origin, Era, Material, and Usage, plus Reset All and Apply Filters actions.
+Added active filter count badge on the Filters button and dismissible InputChip summaries for Origin, Era, Material, and Usage.
+Included era matching in ToolItem.matchesQuery().
+Added widget tests in test/catalog_filters_test.dart covering all five filter options and material filtering.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-24__10-45-05.log remains the newest keylogger session file in setup/keylogger/Windows/logs/.
+No new keystrokes were appended since the initial PROMPT.md entry, while the prompt requested a category filter with options for tool type, origin, era, material, and usage.
+The committed changes implement all five filter dimensions in CatalogScreen.
+
+---
+
 ## [0d0454f] - 2026-12-24 12:37:46 IST
 
 - **Progression**: `5491ec6` --> `1fd4292` --> `0d0454f`
