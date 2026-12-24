@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [ced6b65] - 2026-12-24 12:15:47 IST
+
+- **Progression**: `6f67fb2` --> `d687dc0` --> `ced6b65`
+- **Old Commit Hash**: `6f67fb2`
+- **New Commit Hash**: `ced6b65`
+- **Timestamp (IST)**: `2026-12-24 12:15:47 IST`
+- **Commit Message**: `feat(discover): add Discover section with featured tools and learning materials`
+
+### Progression Summary
+Added LearningMaterial model and LearningMaterialType enum (Field Guide, Workshop Note, Heritage Essay, Care & Preservation) with offline seed data in kSeedLearningMaterials.
+Built LearningMaterialDetailScreen displaying reading metadata, summary, numbered key takeaways, and clickable links to related traditional tools.
+Added the Discover section header and Recommended Learning Materials carousel alongside Featured Traditional Tools in ExploreScreen.
+Added widget tests in test/discover_section_test.dart covering Discover rendering and learning guide navigation.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-24__10-45-05.log remains the newest keylogger session file in setup/keylogger/Windows/logs/.
+No new keystrokes were appended since the initial PROMPT.md entry, while the prompt requested a Discover section with featured traditional tools and recommended learning materials.
+The committed changes implement the Discover section, offline learning guides, and reader screen.
+
+---
+
 ## [6f67fb2] - 2026-12-24 12:11:00 IST
 
 - **Progression**: `010bdc8` --> `0ddb3a0` --> `6f67fb2`
