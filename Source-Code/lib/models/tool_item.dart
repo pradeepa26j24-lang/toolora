@@ -1,0 +1,46 @@
+import 'craft_category.dart';
+
+/// Represents a traditional or heritage tool in the Toolora archive.
+class ToolItem {
+  const ToolItem({
+    required this.id,
+    required this.name,
+    required this.localName,
+    required this.category,
+    required this.region,
+    required this.era,
+    required this.purpose,
+    required this.materials,
+    required this.summary,
+    required this.culturalSignificance,
+    this.isFeatured = false,
+  });
+
+  final String id;
+  final String name;
+  final String localName;
+  final CraftCategory category;
+  final String region;
+  final String era;
+  final String purpose;
+  final List<String> materials;
+  final String summary;
+  final String culturalSignificance;
+  final bool isFeatured;
+
+  /// Returns true if [query] matches the tool's name, category, origin, or purpose.
+  bool matchesQuery(String query) {
+    final normalized = query.trim().toLowerCase();
+    if (normalized.isEmpty) {
+      return true;
+    }
+
+    return name.toLowerCase().contains(normalized) ||
+        localName.toLowerCase().contains(normalized) ||
+        category.label.toLowerCase().contains(normalized) ||
+        region.toLowerCase().contains(normalized) ||
+        purpose.toLowerCase().contains(normalized) ||
+        summary.toLowerCase().contains(normalized) ||
+        materials.any((m) => m.toLowerCase().contains(normalized));
+  }
+}
