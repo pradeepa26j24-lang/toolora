@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../data/seed_learning_materials.dart';
 import '../data/seed_tools.dart';
 import '../models/craft_category.dart';
 import '../models/tool_item.dart';
@@ -32,9 +33,32 @@ class SavedCollectionsController extends ChangeNotifier {
   final List<String> _recentlyViewedIds = <String>[];
   static const int _maxRecentItems = 10;
   int _bestQuizScore = 0;
+  int _lastQuizScore = 0;
+  int _quizzesTaken = 0;
+  final Set<String> _exploredToolIds = <String>{};
+  final Set<String> _completedArticleIds = <String>{};
   final List<String> _compareToolIds = <String>[];
   static const int _maxCompareItems = 4;
   final Set<CraftCategory> _selectedInterests = <CraftCategory>{};
+
+  int get lastQuizScore => _lastQuizScore;
+  int get quizzesTaken => _quizzesTaken;
+  int get exploredToolsCount => _exploredToolIds.length;
+  int get totalToolsCount => kSeedTools.length;
+  int get completedArticlesCount => _completedArticleIds.length;
+  int get totalArticlesCount => kSeedLearningMaterials.length;
+
+  double get learningProgressRatio {
+    final total = totalToolsCount + totalArticlesCount;
+    if (total == 0) return 0;
+    return (exploredToolsCount + completedArticlesCount) / total;
+  }
+
+  void recordArticleRead(String articleId) {
+    if (_completedArticleIds.add(articleId)) {
+      notifyListeners();
+    }
+  }
 
   Set<CraftCategory> get selectedInterests =>
       Set.unmodifiable(_selectedInterests);
@@ -93,10 +117,12 @@ class SavedCollectionsController extends ChangeNotifier {
   }
 
   void recordQuizScore(int score) {
+    _quizzesTaken++;
+    _lastQuizScore = score;
     if (score > _bestQuizScore) {
       _bestQuizScore = score;
-      notifyListeners();
     }
+    notifyListeners();
   }
 
   List<SavedFolder> get folders => List.unmodifiable(_folders);
@@ -113,7 +139,9 @@ class SavedCollectionsController extends ChangeNotifier {
   }
 
   void recordViewed(String toolId) {
+    _exploredToolIds.add(toolId);
     if (_recentlyViewedIds.isNotEmpty && _recentlyViewedIds.first == toolId) {
+      notifyListeners();
       return;
     }
     _recentlyViewedIds.remove(toolId);

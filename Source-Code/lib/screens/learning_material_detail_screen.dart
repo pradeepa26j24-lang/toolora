@@ -3,11 +3,12 @@ import 'package:flutter/material.dart';
 import '../data/seed_tools.dart';
 import '../models/learning_material.dart';
 import '../models/tool_item.dart';
+import '../state/saved_collections_controller.dart';
 import '../widgets/heritage_badge.dart';
 import 'tool_detail_screen.dart';
 
 /// Reading view for a curated heritage learning guide.
-class LearningMaterialDetailScreen extends StatelessWidget {
+class LearningMaterialDetailScreen extends StatefulWidget {
   const LearningMaterialDetailScreen({
     super.key,
     required this.material,
@@ -15,12 +16,37 @@ class LearningMaterialDetailScreen extends StatelessWidget {
 
   final LearningMaterial material;
 
+  @override
+  State<LearningMaterialDetailScreen> createState() =>
+      _LearningMaterialDetailScreenState();
+}
+
+class _LearningMaterialDetailScreenState
+    extends State<LearningMaterialDetailScreen> {
+  bool _recordedRead = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_recordedRead) {
+      _recordedRead = true;
+      final controller = SavedCollectionsScope.maybeOf(context);
+      final articleId = widget.material.id;
+      if (controller != null) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          controller.recordArticleRead(articleId);
+        });
+      }
+    }
+  }
+
   List<ToolItem> get _relatedTools => kSeedTools
-      .where((tool) => material.relatedToolIds.contains(tool.id))
+      .where((tool) => widget.material.relatedToolIds.contains(tool.id))
       .toList();
 
   @override
   Widget build(BuildContext context) {
+    final material = widget.material;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final accent = material.category.accentColor;

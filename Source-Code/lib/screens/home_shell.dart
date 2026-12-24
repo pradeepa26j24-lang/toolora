@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../widgets/responsive_layout.dart';
 import 'catalog_screen.dart';
 import 'explore_screen.dart';
+import 'profile_screen.dart';
 import 'saved_screen.dart';
 
 /// Top-level adaptive navigation shell for Toolora supporting
@@ -77,6 +78,17 @@ class _HomeShellState extends State<HomeShell> {
           ],
         ),
         actions: [
+          IconButton(
+            tooltip: 'Learner profile',
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const ProfileScreen(),
+                ),
+              );
+            },
+            icon: const Icon(Icons.person_outline_rounded),
+          ),
           if (widget.onToggleLargeText != null)
             IconButton(
               tooltip: widget.isLargeText
