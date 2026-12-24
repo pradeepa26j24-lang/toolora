@@ -94,6 +94,14 @@ class _SplashScreenState extends State<SplashScreen>
                     fontWeight: FontWeight.w600,
                   ),
                 ),
+                const SizedBox(height: 28),
+                Text(
+                  'Tap anywhere to enter archive',
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: scheme.primary,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
               ],
             ),
           ),
