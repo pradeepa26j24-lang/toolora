@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c1269e4] - 2026-12-24 15:40:04 IST
+
+- **Progression**: `131a368` --> `c8b22bc` --> `c1269e4`
+- **Old Commit Hash**: `131a368`
+- **New Commit Hash**: `c1269e4`
+- **Timestamp (IST)**: `2026-12-24 15:40:04 IST`
+- **Commit Message**: `feat(compare): add side-by-side comparison for two or more traditional tools`
+
+### Progression Summary
+Added compareTools state, toggleCompare(), ensureCompareDefaults(), and clearCompare() to SavedCollectionsController (supporting 2 to 4 tools).
+Built CompareScreen with Add Tool modal sheet, removable tool chips, and horizontally scrollable side-by-side comparison columns covering illustration, origin, era, purpose, materials, traditional uses, cultural significance, and pronunciation.
+Wired Compare Traditional Tools into ExploreScreen and added a Compare toggle button with Snackbar action to ToolDetailScreen.
+Added widget tests in test/compare_screen_test.dart covering side-by-side comparison and adding a third tool.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-24__10-45-05.log remains the newest keylogger session file in setup/keylogger/Windows/logs/.
+No new keystrokes were appended since the initial PROMPT.md entry, while the prompt requested a comparison feature for two or more traditional tools.
+The committed changes implement CompareScreen and comparison selection across tool detail and home screens.
+
+---
+
 ## [131a368] - 2026-12-24 15:32:11 IST
 
 - **Progression**: `5f1db41` --> `8151517` --> `131a368`
