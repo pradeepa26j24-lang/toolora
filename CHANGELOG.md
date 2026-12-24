@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [3aa234e] - 2026-12-24 12:27:19 IST
+
+- **Progression**: `7916741` --> `28135fa` --> `3aa234e`
+- **Old Commit Hash**: `7916741`
+- **New Commit Hash**: `3aa234e`
+- **Timestamp (IST)**: `2026-12-24 12:27:19 IST`
+- **Commit Message**: `feat(learn): add educational articles on how traditional tools are made and used`
+
+### Progression Summary
+Extended LearningMaterial with howItIsMade, howItIsUsed, and craftsmanNote fields.
+Populated all six craft categories (Woodworking, Cooking, Weaving, Metalwork, Farming, Crafting) in kSeedLearningMaterials with concise educational articles explaining tool construction and traditional technique.
+Updated LearningMaterialDetailScreen to render How It Is Made, How It Is Used, and craftsman quote cards alongside Key Takeaways and related tools.
+Updated test/discover_section_test.dart to assert the new article sections.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-24__10-45-05.log remains the newest keylogger session file in setup/keylogger/Windows/logs/.
+No new keystrokes were appended since the initial PROMPT.md entry, while the prompt requested short educational articles explaining how traditional tools are made and used.
+The committed changes enrich the offline learning guides with structured fabrication and usage explanations across all six crafts.
+
+---
+
 ## [7916741] - 2026-12-24 12:24:34 IST
 
 - **Progression**: `03bbc4e` --> `038c576` --> `7916741`
