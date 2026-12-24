@@ -25,6 +25,10 @@ const List<ToolItem> kSeedTools = [
         'A traditional wooden-bodied smoothing plane pulled toward the craftsperson rather than pushed.',
     culturalSignificance:
         'Produces ribbon-thin shavings and a glass-smooth surface that naturally repels moisture without sandpaper.',
+    heritageStory:
+        'In Japanese temple carpentry (miyadaiku), a kanna is tuned like a musical instrument—its oak block and laminated steel iron reflect years of apprenticeship.',
+    communityTradition:
+        'At kezurikai planing festivals, artisans gather to pull paper-thin cedar ribbons and honor centuries of shared joinery lineage.',
     isFeatured: true,
   ),
   ToolItem(
@@ -49,6 +53,10 @@ const List<ToolItem> kSeedTools = [
         'A curved hand blade engineered to gather and slice grain stalks cleanly in a single rhythmic sweep.',
     culturalSignificance:
         'Central to communal rice and wheat harvests, often accompanied by seasonal folk songs and harvest festivals.',
+    heritageStory:
+        'Forged by village blacksmiths to match each harvester’s grip, the crescent sickle turns arduous grain reaping into a synchronized, rhythmic craft.',
+    communityTradition:
+        'Neighbors gather in mutual-aid harvest teams, singing traditional work songs to keep pace as sheaves are bound together.',
   ),
   ToolItem(
     id: 'winnowing-basket',
@@ -72,6 +80,10 @@ const List<ToolItem> kSeedTools = [
         'A shallow, scoop-shaped woven tray used to separate light chaff from heavy grain using natural breeze.',
     culturalSignificance:
         'Embodies zero-waste agrarian craft, woven by rural artisans from locally harvested bamboo.',
+    heritageStory:
+        'Woven from flexible split bamboo and bound with cane, the soop carries generations of rural ecological knowledge in its tight twill weave.',
+    communityTradition:
+        'Beyond grain cleaning, families decorate winnowing trays for harvest blessings, weddings, and welcoming ceremonies.',
     isRecommended: true,
   ),
   ToolItem(
@@ -96,6 +108,10 @@ const List<ToolItem> kSeedTools = [
         'A three-legged hand-carved basalt mortar and pestle (tejolote) used for grinding spices, chilies, and maize.',
     culturalSignificance:
         'The porous basalt seasons over decades, imparting subtle mineral depth to salsas and heirloom recipes.',
+    heritageStory:
+        'Hand-chiseled by stoneworkers in volcanic quarry towns, each molcajete carries the imprint of ancestral Mesoamerican culinary geometry.',
+    communityTradition:
+        'Often gifted to newlyweds or inherited from grandmothers, a seasoned molcajete anchors Sunday family gatherings around the hearth.',
     isFeatured: true,
   ),
   ToolItem(
@@ -120,6 +136,10 @@ const List<ToolItem> kSeedTools = [
         'A conical clay vessel that traps rising steam and returns condensed moisture gently back into the stew.',
     culturalSignificance:
         'Designed for arid climates where slow, water-conserving hearth cooking brings communities together.',
+    heritageStory:
+        'Shaped from iron-rich North African clay, the conical tagine embodies resourcefulness—capturing every drop of rising steam in dry landscapes.',
+    communityTradition:
+        'Placed at the center of a low table, a single shared tagine invites family and guests to dine together from the same earthenware vessel.',
     isRecommended: true,
   ),
   ToolItem(
@@ -144,6 +164,10 @@ const List<ToolItem> kSeedTools = [
         'A foot-driven momentum wheel allowing potters to shape symmetrical vessels using both hands freely.',
     culturalSignificance:
         'Sustained millennia of everyday storage jars, ceremonial pottery, and architectural terracotta.',
+    heritageStory:
+        'Powered solely by the potter’s rhythmic footwork, the kick wheel turns river clay into cool water vessels and kiln-fired homeware.',
+    communityTradition:
+        'In pottery quarters, entire families share clay preparation, wheel throwing, and communal kiln firings ahead of seasonal markets.',
   ),
   ToolItem(
     id: 'bone-stitching-awl',
@@ -167,6 +191,10 @@ const List<ToolItem> kSeedTools = [
         'A tapered piercing tool used to open clean stitch holes in leather, bark, and coiled basketry.',
     culturalSignificance:
         'Demonstrates resourceful use of natural materials for durable shelter, footwear, and utility goods.',
+    heritageStory:
+        'Polished smooth over years of handwork, a bone awl reflects a deep ethic of honoring every part of the animal and forest.',
+    communityTradition:
+        'Elders teach younger makers to stitch moccasins, birchbark baskets, and winter gear during winter storytelling evenings.',
   ),
   ToolItem(
     id: 'backstrap-loom',
@@ -190,6 +218,10 @@ const List<ToolItem> kSeedTools = [
         'A portable tension loom anchored between a post and the weaver’s waist, adjusting warp tension by posture.',
     culturalSignificance:
         'Preserves intricate brocade patterns that encode regional identity, lineage, and cosmology.',
+    heritageStory:
+        'Every motif woven on a backstrap loom acts as a living textile language, recording mountains, rivers, and ancestral stories in thread.',
+    communityTradition:
+        'Weavers sit together in courtyard circles, sharing natural dye recipes and passing pattern memory from mother to daughter.',
     isFeatured: true,
   ),
   ToolItem(
@@ -214,6 +246,10 @@ const List<ToolItem> kSeedTools = [
         'A weighted rotating shaft that twists raw wool, cotton, or flax fibers into continuous, strong yarn.',
     culturalSignificance:
         'One of humanity’s oldest portable technologies, allowing spinning while walking or tending flocks.',
+    heritageStory:
+        'With just a carved wooden shaft and clay whorl, the drop spindle transforms raw fleece or cotton bolls into resilient, even yarn.',
+    communityTradition:
+        'Shepherds and villagers spin continuously while walking mountain paths or conversing at dusk in community plazas.',
   ),
   ToolItem(
     id: 'carpenters-adze',
@@ -237,6 +273,10 @@ const List<ToolItem> kSeedTools = [
         'A transverse-bladed chopping tool used to hollow logs, shape beams, and fair wooden boat hulls.',
     culturalSignificance:
         'Essential to traditional dugout canoes, longhouses, and timber-framed architecture.',
+    heritageStory:
+        'Guided by eye and rhythm, the shipwright adze hollows giant logs into ocean-going vessels and hand-hewn longhouse beams.',
+    communityTradition:
+        'Canoe-carving and boat-building projects unite master carvers, apprentices, and elders in ceremonial launches.',
     isRecommended: true,
   ),
   ToolItem(
@@ -261,6 +301,10 @@ const List<ToolItem> kSeedTools = [
         'A hand-operated air pump that feeds steady oxygen into charcoal beds to reach forging temperatures.',
     culturalSignificance:
         'The rhythmic breath of the village smithy, enabling the forging of agricultural blades and ritual bronzes.',
+    heritageStory:
+        'As cedar pistons pump air into glowing pine charcoal, the fuigo turns raw iron sand and ore into tools of daily livelihood.',
+    communityTradition:
+        'Blacksmiths hold a respected role in rural towns, maintaining plows, sickles, and festival bells for the whole community.',
     isFeatured: true,
   ),
   ToolItem(
@@ -285,6 +329,10 @@ const List<ToolItem> kSeedTools = [
         'A balanced, broad-faced hammer paired with fine punches to raise relief patterns in copper, brass, and silver.',
     culturalSignificance:
         'Used to ornament heirloom trays, lanterns, and ceremonial metalwork passed across generations.',
+    heritageStory:
+        'Tap by tap over warm pitch, the chasing hammer coaxes flat copper and brass into shimmering geometric and floral reliefs.',
+    communityTradition:
+        'Coppersmith bazaars echo with the steady cadence of planishing hammers, preserving guild apprenticeships across generations.',
     isRecommended: true,
   ),
 ];

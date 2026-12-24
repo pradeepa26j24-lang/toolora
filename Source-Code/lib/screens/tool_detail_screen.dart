@@ -278,6 +278,63 @@ class _ToolDetailScreenState extends State<ToolDetailScreen> {
               ),
             ),
           ),
+          const SizedBox(height: 16),
+          _SectionCard(
+            icon: Icons.diversity_3_rounded,
+            title: 'Cultural Story & Community Traditions',
+            accent: scheme.primary,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  tool.heritageStory,
+                  style: theme.textTheme.bodyMedium?.copyWith(height: 1.55),
+                ),
+                const SizedBox(height: 12),
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: scheme.primaryContainer.withValues(alpha: 0.45),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: scheme.primary.withValues(alpha: 0.22),
+                    ),
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        Icons.groups_outlined,
+                        size: 19,
+                        color: scheme.primary,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Community Traditions',
+                              style: theme.textTheme.labelLarge?.copyWith(
+                                color: scheme.primary,
+                              ),
+                            ),
+                            const SizedBox(height: 3),
+                            Text(
+                              tool.communityTradition,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                height: 1.45,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
           if (relatedArticles.isNotEmpty) ...[
             const SizedBox(height: 24),
             Text(

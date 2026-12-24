@@ -428,6 +428,37 @@ class _ExploreScreenState extends State<ExploreScreen> {
             },
           ),
         ),
+        const SizedBox(height: 24),
+        Text(
+          'Cultural Stories & Community Traditions',
+          style: theme.textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.w700,
+            letterSpacing: -0.2,
+          ),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          'Heritage narratives and living community customs behind each tool',
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: scheme.onSurfaceVariant,
+          ),
+        ),
+        const SizedBox(height: 12),
+        SizedBox(
+          height: 210,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: featuredTools.length,
+            separatorBuilder: (_, __) => const SizedBox(width: 12),
+            itemBuilder: (context, index) {
+              final tool = featuredTools[index];
+              return _CulturalStoryCard(
+                tool: tool,
+                onTap: () => _openToolDetail(context, tool),
+              );
+            },
+          ),
+        ),
         const SizedBox(height: 22),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -746,6 +777,88 @@ class _LearningMaterialCard extends StatelessWidget {
                       material.category.label,
                       style: theme.textTheme.labelSmall?.copyWith(
                         color: accent,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const Spacer(),
+                    Icon(
+                      Icons.arrow_forward_rounded,
+                      size: 16,
+                      color: scheme.primary,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CulturalStoryCard extends StatelessWidget {
+  const _CulturalStoryCard({
+    required this.tool,
+    required this.onTap,
+  });
+
+  final ToolItem tool;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final accent = tool.category.accentColor;
+
+    return SizedBox(
+      width: 280,
+      child: Card(
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(16),
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    HeritageBadge(
+                      label: tool.region,
+                      icon: Icons.groups_outlined,
+                      color: accent,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  tool.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Expanded(
+                  child: Text(
+                    tool.communityTradition,
+                    maxLines: 4,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      height: 1.4,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Row(
+                  children: [
+                    Text(
+                      'Read heritage story',
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: scheme.primary,
                         fontWeight: FontWeight.w700,
                       ),
                     ),

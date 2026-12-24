@@ -15,6 +15,8 @@ class ToolItem {
     required this.materials,
     required this.summary,
     required this.culturalSignificance,
+    required this.heritageStory,
+    required this.communityTradition,
     this.phoneticGuide = '',
     this.languageOrigin = '',
     this.isFeatured = false,
@@ -33,6 +35,8 @@ class ToolItem {
   final List<String> materials;
   final String summary;
   final String culturalSignificance;
+  final String heritageStory;
+  final String communityTradition;
   final String phoneticGuide;
   final String languageOrigin;
   final bool isFeatured;
