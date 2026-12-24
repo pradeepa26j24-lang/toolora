@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/tool_item.dart';
+import '../state/saved_collections_controller.dart';
 import 'heritage_badge.dart';
 
 /// Editorial card displaying a traditional tool summary.
@@ -19,6 +20,8 @@ class ToolCard extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final accent = tool.category.accentColor;
+    final savedController = SavedCollectionsScope.maybeOf(context);
+    final isBookmarked = savedController?.isBookmarked(tool.id) ?? false;
 
     return Card(
       child: InkWell(
@@ -60,6 +63,24 @@ class ToolCard extends StatelessWidget {
                             ),
                           ),
                         ),
+                        if (savedController != null)
+                          IconButton(
+                            tooltip: isBookmarked
+                                ? 'Remove bookmark'
+                                : 'Bookmark tool',
+                            visualDensity: VisualDensity.compact,
+                            onPressed: () =>
+                                savedController.toggleBookmark(tool.id),
+                            icon: Icon(
+                              isBookmarked
+                                  ? Icons.bookmark_rounded
+                                  : Icons.bookmark_border_rounded,
+                              color: isBookmarked
+                                  ? scheme.primary
+                                  : scheme.onSurfaceVariant,
+                              size: 20,
+                            ),
+                          ),
                         Icon(
                           Icons.chevron_right_rounded,
                           color: scheme.onSurfaceVariant,

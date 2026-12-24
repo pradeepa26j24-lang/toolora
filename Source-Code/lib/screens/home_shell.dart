@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'catalog_screen.dart';
 import 'explore_screen.dart';
+import 'saved_screen.dart';
 
 /// Top-level navigation shell for Toolora with a four-destination bottom bar.
 class HomeShell extends StatefulWidget {
@@ -27,12 +28,6 @@ class _HomeShellState extends State<HomeShell> {
       title: 'Cultural Regions',
       subtitle:
           'Explore traditional toolmaking heritage across world regions.',
-    ),
-    _TabPlaceholder(
-      icon: Icons.bookmark_border_rounded,
-      title: 'Saved Archive',
-      subtitle:
-          'Your bookmarked tools and personal field notes stored offline.',
     ),
   ];
 
@@ -81,7 +76,8 @@ class _HomeShellState extends State<HomeShell> {
             onOpenCatalog: () => setState(() => _currentIndex = 1),
           ),
         1 => const CatalogScreen(),
-        _ => _PlaceholderView(data: _placeholders[_currentIndex - 2]),
+        3 => const SavedScreen(),
+        _ => _PlaceholderView(data: _placeholders.first),
       },
       bottomNavigationBar: NavigationBar(
         selectedIndex: _currentIndex,

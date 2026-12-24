@@ -1,0 +1,126 @@
+import 'package:flutter/material.dart';
+
+import '../data/seed_tools.dart';
+import '../models/tool_item.dart';
+
+/// A user-created or default personal folder for organizing saved tools.
+class SavedFolder {
+  SavedFolder({
+    required this.id,
+    required this.name,
+    this.isDefault = false,
+    Set<String>? toolIds,
+  }) : toolIds = toolIds ?? <String>{};
+
+  final String id;
+  final String name;
+  final bool isDefault;
+  final Set<String> toolIds;
+}
+
+/// Manages bookmarked tools and personal folders across the app.
+class SavedCollectionsController extends ChangeNotifier {
+  SavedCollectionsController()
+      : _folders = [
+          SavedFolder(id: 'favorites', name: 'Favorites', isDefault: true),
+          SavedFolder(id: 'research', name: 'Craft Research', isDefault: true),
+        ];
+
+  final Set<String> _bookmarkedIds = <String>{};
+  final List<SavedFolder> _folders;
+
+  List<SavedFolder> get folders => List.unmodifiable(_folders);
+
+  List<ToolItem> get bookmarkedTools =>
+      kSeedTools.where((tool) => _bookmarkedIds.contains(tool.id)).toList();
+
+  bool isBookmarked(String toolId) => _bookmarkedIds.contains(toolId);
+
+  void toggleBookmark(String toolId) {
+    if (_bookmarkedIds.contains(toolId)) {
+      _bookmarkedIds.remove(toolId);
+      for (final folder in _folders) {
+        folder.toolIds.remove(toolId);
+      }
+    } else {
+      _bookmarkedIds.add(toolId);
+    }
+    notifyListeners();
+  }
+
+  void ensureBookmarked(String toolId) {
+    if (_bookmarkedIds.add(toolId)) {
+      notifyListeners();
+    }
+  }
+
+  bool isToolInFolder(String folderId, String toolId) {
+    final folder = _folders.where((f) => f.id == folderId).firstOrNull;
+    return folder?.toolIds.contains(toolId) ?? false;
+  }
+
+  void toggleToolInFolder(String folderId, String toolId) {
+    final folder = _folders.where((f) => f.id == folderId).firstOrNull;
+    if (folder == null) return;
+
+    if (folder.toolIds.contains(toolId)) {
+      folder.toolIds.remove(toolId);
+    } else {
+      _bookmarkedIds.add(toolId);
+      folder.toolIds.add(toolId);
+    }
+    notifyListeners();
+  }
+
+  List<ToolItem> toolsInFolder(String? folderId) {
+    if (folderId == null) {
+      return bookmarkedTools;
+    }
+    final folder = _folders.where((f) => f.id == folderId).firstOrNull;
+    if (folder == null) return const [];
+    return kSeedTools
+        .where(
+          (tool) =>
+              _bookmarkedIds.contains(tool.id) &&
+              folder.toolIds.contains(tool.id),
+        )
+        .toList();
+  }
+
+  SavedFolder? createFolder(String rawName) {
+    final name = rawName.trim();
+    if (name.isEmpty) return null;
+
+    final id = 'folder-${DateTime.now().microsecondsSinceEpoch}';
+    final folder = SavedFolder(id: id, name: name);
+    _folders.add(folder);
+    notifyListeners();
+    return folder;
+  }
+
+  void deleteFolder(String folderId) {
+    _folders.removeWhere((f) => f.id == folderId && !f.isDefault);
+    notifyListeners();
+  }
+}
+
+/// InheritedNotifier providing [SavedCollectionsController] to descendants.
+class SavedCollectionsScope extends InheritedNotifier<SavedCollectionsController> {
+  const SavedCollectionsScope({
+    super.key,
+    required SavedCollectionsController controller,
+    required super.child,
+  }) : super(notifier: controller);
+
+  static SavedCollectionsController? maybeOf(BuildContext context) {
+    return context
+        .dependOnInheritedWidgetOfExactType<SavedCollectionsScope>()
+        ?.notifier;
+  }
+
+  static SavedCollectionsController of(BuildContext context) {
+    final controller = maybeOf(context);
+    assert(controller != null, 'No SavedCollectionsScope found in context');
+    return controller!;
+  }
+}

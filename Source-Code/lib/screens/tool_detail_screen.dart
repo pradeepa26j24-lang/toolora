@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../data/seed_tools.dart';
 import '../models/tool_item.dart';
+import '../state/saved_collections_controller.dart';
+import '../widgets/folder_picker_sheet.dart';
 import '../widgets/heritage_badge.dart';
 import '../widgets/tool_illustration.dart';
 
@@ -28,10 +30,30 @@ class ToolDetailScreen extends StatelessWidget {
     final scheme = theme.colorScheme;
     final accent = tool.category.accentColor;
     final related = _relatedTools;
+    final savedController = SavedCollectionsScope.maybeOf(context);
+    final isBookmarked = savedController?.isBookmarked(tool.id) ?? false;
 
     return Scaffold(
       appBar: AppBar(
         title: Text(tool.category.label),
+        actions: [
+          if (savedController != null) ...[
+            IconButton(
+              tooltip: 'Organize in folders',
+              onPressed: () => showFolderPickerSheet(context, tool),
+              icon: const Icon(Icons.create_new_folder_outlined),
+            ),
+            IconButton(
+              tooltip: isBookmarked ? 'Remove bookmark' : 'Bookmark tool',
+              onPressed: () => savedController.toggleBookmark(tool.id),
+              icon: Icon(
+                isBookmarked
+                    ? Icons.bookmark_rounded
+                    : Icons.bookmark_border_rounded,
+              ),
+            ),
+          ],
+        ],
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),

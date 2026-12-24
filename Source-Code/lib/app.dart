@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'screens/home_shell.dart';
+import 'state/saved_collections_controller.dart';
 import 'theme/app_theme.dart';
 
 /// Root widget for the Toolora application.
@@ -13,6 +14,14 @@ class TooloraApp extends StatefulWidget {
 
 class _TooloraAppState extends State<TooloraApp> {
   ThemeMode _themeMode = ThemeMode.light;
+  final SavedCollectionsController _savedController =
+      SavedCollectionsController();
+
+  @override
+  void dispose() {
+    _savedController.dispose();
+    super.dispose();
+  }
 
   void _toggleTheme() {
     setState(() {
@@ -23,15 +32,18 @@ class _TooloraAppState extends State<TooloraApp> {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Toolora',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light(),
-      darkTheme: AppTheme.dark(),
-      themeMode: _themeMode,
-      home: HomeShell(
-        isDarkMode: _themeMode == ThemeMode.dark,
-        onToggleTheme: _toggleTheme,
+    return SavedCollectionsScope(
+      controller: _savedController,
+      child: MaterialApp(
+        title: 'Toolora',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.light(),
+        darkTheme: AppTheme.dark(),
+        themeMode: _themeMode,
+        home: HomeShell(
+          isDarkMode: _themeMode == ThemeMode.dark,
+          onToggleTheme: _toggleTheme,
+        ),
       ),
     );
   }
