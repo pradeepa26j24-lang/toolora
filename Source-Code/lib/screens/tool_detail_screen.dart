@@ -10,6 +10,7 @@ import '../state/saved_collections_controller.dart';
 import '../widgets/folder_picker_sheet.dart';
 import '../widgets/heritage_badge.dart';
 import '../widgets/pronunciation_button.dart';
+import '../widgets/responsive_layout.dart';
 import '../widgets/tool_illustration.dart';
 import 'compare_screen.dart';
 import 'learning_material_detail_screen.dart';
@@ -125,9 +126,10 @@ class _ToolDetailScreenState extends State<ToolDetailScreen> {
           ],
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-        children: [
+      body: ResponsiveContentFrame(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+          children: [
           _ToolHeroHeader(tool: tool, accent: accent),
           if (tool.phoneticGuide.isNotEmpty) ...[
             const SizedBox(height: 12),
@@ -353,6 +355,7 @@ class _ToolDetailScreenState extends State<ToolDetailScreen> {
           ],
         ],
       ),
+    ),
     );
   }
 }

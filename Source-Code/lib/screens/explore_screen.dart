@@ -9,6 +9,7 @@ import '../widgets/category_grid_card.dart';
 import '../widgets/daily_learning_card.dart';
 import '../widgets/heritage_badge.dart';
 import '../widgets/recently_viewed_section.dart';
+import '../widgets/responsive_layout.dart';
 import '../widgets/tool_card.dart';
 import '../widgets/tool_illustration.dart';
 import '../widgets/tool_of_the_day_card.dart';
@@ -449,8 +450,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           itemCount: CraftCategory.values.length,
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: ResponsiveLayout.categoryGridColumns(
+              MediaQuery.sizeOf(context).width,
+            ),
             mainAxisSpacing: 12,
             crossAxisSpacing: 12,
             childAspectRatio: 1.32,

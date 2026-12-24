@@ -14,6 +14,7 @@ class TooloraApp extends StatefulWidget {
 
 class _TooloraAppState extends State<TooloraApp> {
   ThemeMode _themeMode = ThemeMode.light;
+  bool _largeText = false;
   final SavedCollectionsController _savedController =
       SavedCollectionsController();
 
@@ -30,6 +31,10 @@ class _TooloraAppState extends State<TooloraApp> {
     });
   }
 
+  void _toggleLargeText() {
+    setState(() => _largeText = !_largeText);
+  }
+
   @override
   Widget build(BuildContext context) {
     return SavedCollectionsScope(
@@ -40,9 +45,23 @@ class _TooloraAppState extends State<TooloraApp> {
         theme: AppTheme.light(),
         darkTheme: AppTheme.dark(),
         themeMode: _themeMode,
+        builder: (context, child) {
+          if (child == null) return const SizedBox.shrink();
+          final currentScale = MediaQuery.textScalerOf(context).scale(1.0);
+          final targetScale =
+              _largeText ? (currentScale * 1.15).clamp(1.15, 1.5) : currentScale;
+          return MediaQuery(
+            data: MediaQuery.of(context).copyWith(
+              textScaler: TextScaler.linear(targetScale),
+            ),
+            child: child,
+          );
+        },
         home: HomeShell(
           isDarkMode: _themeMode == ThemeMode.dark,
           onToggleTheme: _toggleTheme,
+          isLargeText: _largeText,
+          onToggleLargeText: _toggleLargeText,
         ),
       ),
     );

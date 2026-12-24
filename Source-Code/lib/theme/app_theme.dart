@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 
 import 'heritage_colors.dart';
 
-/// Material 3 light and dark themes with a cultural heritage aesthetic.
+/// Material 3 light and dark themes with readable typography,
+/// accessible button targets, and a cultural heritage aesthetic.
 abstract final class AppTheme {
   static ThemeData light() {
     const colorScheme = ColorScheme(
@@ -66,21 +67,106 @@ abstract final class AppTheme {
     );
   }
 
+  static TextTheme _buildReadableTextTheme(ColorScheme scheme) {
+    final base = Typography.material2021().englishLike;
+    return base.copyWith(
+      headlineSmall: base.headlineSmall?.copyWith(
+        fontSize: 24,
+        height: 1.28,
+        fontWeight: FontWeight.w800,
+        letterSpacing: -0.3,
+        color: scheme.onSurface,
+      ),
+      titleLarge: base.titleLarge?.copyWith(
+        fontSize: 20,
+        height: 1.32,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.2,
+        color: scheme.onSurface,
+      ),
+      titleMedium: base.titleMedium?.copyWith(
+        fontSize: 16,
+        height: 1.38,
+        fontWeight: FontWeight.w700,
+        color: scheme.onSurface,
+      ),
+      titleSmall: base.titleSmall?.copyWith(
+        fontSize: 14,
+        height: 1.35,
+        fontWeight: FontWeight.w700,
+        color: scheme.onSurface,
+      ),
+      bodyLarge: base.bodyLarge?.copyWith(
+        fontSize: 16,
+        height: 1.5,
+        color: scheme.onSurface,
+      ),
+      bodyMedium: base.bodyMedium?.copyWith(
+        fontSize: 14.5,
+        height: 1.5,
+        color: scheme.onSurface,
+      ),
+      bodySmall: base.bodySmall?.copyWith(
+        fontSize: 13,
+        height: 1.45,
+        color: scheme.onSurfaceVariant,
+      ),
+      labelLarge: base.labelLarge?.copyWith(
+        fontSize: 14,
+        fontWeight: FontWeight.w700,
+        letterSpacing: 0.1,
+      ),
+    );
+  }
+
   static ThemeData _buildTheme({
     required ColorScheme colorScheme,
     required Color cardColor,
     required Color borderColor,
   }) {
+    const minTouchTarget = Size(48, 48);
+
     return ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: colorScheme.surface,
+      materialTapTargetSize: MaterialTapTargetSize.padded,
+      textTheme: _buildReadableTextTheme(colorScheme),
       appBarTheme: AppBarTheme(
         backgroundColor: colorScheme.surface,
         foregroundColor: colorScheme.onSurface,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          minimumSize: minTouchTarget,
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          minimumSize: minTouchTarget,
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          minimumSize: const Size(48, 44),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        ),
+      ),
+      iconButtonTheme: IconButtonThemeData(
+        style: IconButton.styleFrom(
+          minimumSize: minTouchTarget,
+        ),
       ),
       cardTheme: CardThemeData(
         color: cardColor,
@@ -101,6 +187,10 @@ abstract final class AppTheme {
             color: colorScheme.onSurface,
           ),
         ),
+      ),
+      navigationRailTheme: NavigationRailThemeData(
+        backgroundColor: cardColor,
+        indicatorColor: colorScheme.primaryContainer,
       ),
     );
   }

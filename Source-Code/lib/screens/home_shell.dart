@@ -1,19 +1,25 @@
 import 'package:flutter/material.dart';
 
+import '../widgets/responsive_layout.dart';
 import 'catalog_screen.dart';
 import 'explore_screen.dart';
 import 'saved_screen.dart';
 
-/// Top-level navigation shell for Toolora with a four-destination bottom bar.
+/// Top-level adaptive navigation shell for Toolora supporting
+/// phones (NavigationBar) and tablets/desktops (NavigationRail).
 class HomeShell extends StatefulWidget {
   const HomeShell({
     super.key,
     required this.isDarkMode,
     required this.onToggleTheme,
+    this.isLargeText = false,
+    this.onToggleLargeText,
   });
 
   final bool isDarkMode;
   final VoidCallback onToggleTheme;
+  final bool isLargeText;
+  final VoidCallback? onToggleLargeText;
 
   @override
   State<HomeShell> createState() => _HomeShellState();
@@ -31,10 +37,24 @@ class _HomeShellState extends State<HomeShell> {
     ),
   ];
 
+  Widget _buildBody() {
+    final content = switch (_currentIndex) {
+      0 => ExploreScreen(
+          onOpenCatalog: () => setState(() => _currentIndex = 1),
+        ),
+      1 => const CatalogScreen(),
+      3 => const SavedScreen(),
+      _ => _PlaceholderView(data: _placeholders.first),
+    };
+    return ResponsiveContentFrame(child: content);
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final isWide = ResponsiveLayout.isWide(context);
+    final isDesktop = ResponsiveLayout.isDesktop(context);
 
     return Scaffold(
       appBar: AppBar(
@@ -57,6 +77,17 @@ class _HomeShellState extends State<HomeShell> {
           ],
         ),
         actions: [
+          if (widget.onToggleLargeText != null)
+            IconButton(
+              tooltip: widget.isLargeText
+                  ? 'Standard text size'
+                  : 'Large readable text',
+              onPressed: widget.onToggleLargeText,
+              icon: Icon(
+                Icons.text_fields_rounded,
+                color: widget.isLargeText ? scheme.primary : null,
+              ),
+            ),
           IconButton(
             tooltip: widget.isDarkMode
                 ? 'Switch to light theme'
@@ -71,40 +102,71 @@ class _HomeShellState extends State<HomeShell> {
           const SizedBox(width: 4),
         ],
       ),
-      body: switch (_currentIndex) {
-        0 => ExploreScreen(
-            onOpenCatalog: () => setState(() => _currentIndex = 1),
-          ),
-        1 => const CatalogScreen(),
-        3 => const SavedScreen(),
-        _ => _PlaceholderView(data: _placeholders.first),
-      },
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _currentIndex,
-        onDestinationSelected: (index) => setState(() => _currentIndex = index),
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.explore_outlined),
-            selectedIcon: Icon(Icons.explore_rounded),
-            label: 'Explore',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.menu_book_outlined),
-            selectedIcon: Icon(Icons.menu_book_rounded),
-            label: 'Catalog',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.public_outlined),
-            selectedIcon: Icon(Icons.public_rounded),
-            label: 'Regions',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.bookmark_outline_rounded),
-            selectedIcon: Icon(Icons.bookmark_rounded),
-            label: 'Saved',
-          ),
-        ],
-      ),
+      body: isWide
+          ? Row(
+              children: [
+                NavigationRail(
+                  selectedIndex: _currentIndex,
+                  extended: isDesktop,
+                  onDestinationSelected: (index) =>
+                      setState(() => _currentIndex = index),
+                  destinations: const [
+                    NavigationRailDestination(
+                      icon: Icon(Icons.explore_outlined),
+                      selectedIcon: Icon(Icons.explore_rounded),
+                      label: Text('Explore'),
+                    ),
+                    NavigationRailDestination(
+                      icon: Icon(Icons.menu_book_outlined),
+                      selectedIcon: Icon(Icons.menu_book_rounded),
+                      label: Text('Catalog'),
+                    ),
+                    NavigationRailDestination(
+                      icon: Icon(Icons.public_outlined),
+                      selectedIcon: Icon(Icons.public_rounded),
+                      label: Text('Regions'),
+                    ),
+                    NavigationRailDestination(
+                      icon: Icon(Icons.bookmark_outline_rounded),
+                      selectedIcon: Icon(Icons.bookmark_rounded),
+                      label: Text('Saved'),
+                    ),
+                  ],
+                ),
+                const VerticalDivider(width: 1),
+                Expanded(child: _buildBody()),
+              ],
+            )
+          : _buildBody(),
+      bottomNavigationBar: isWide
+          ? null
+          : NavigationBar(
+              selectedIndex: _currentIndex,
+              onDestinationSelected: (index) =>
+                  setState(() => _currentIndex = index),
+              destinations: const [
+                NavigationDestination(
+                  icon: Icon(Icons.explore_outlined),
+                  selectedIcon: Icon(Icons.explore_rounded),
+                  label: 'Explore',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.menu_book_outlined),
+                  selectedIcon: Icon(Icons.menu_book_rounded),
+                  label: 'Catalog',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.public_outlined),
+                  selectedIcon: Icon(Icons.public_rounded),
+                  label: 'Regions',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.bookmark_outline_rounded),
+                  selectedIcon: Icon(Icons.bookmark_rounded),
+                  label: 'Saved',
+                ),
+              ],
+            ),
     );
   }
 }
