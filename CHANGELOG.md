@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [d020429] - 2026-12-24 20:15:13 IST
+
+- **Progression**: `bc04f8d` --> `f2435e4` --> `d020429`
+- **Old Commit Hash**: `bc04f8d`
+- **New Commit Hash**: `d020429`
+- **Timestamp (IST)**: `2026-12-24 20:15:13 IST`
+- **Commit Message**: `feat(branding): add heritage app icon, splash screen, polished navigation bar, Regions tab, and unified theme`
+
+### Progression Summary
+Created TooloraAppIcon custom-painted heritage emblem and assets/icon/toolora_icon.svg launcher icon inspired by traditional joinery and terracotta/ochre craft.
+Built SplashScreen with fade transition and wired showSplash: true into main.dart and TooloraApp.
+Replaced the Regions placeholder with RegionsScreen and polished HomeShell with TooloraAppIcon in the AppBar and a bordered NavigationBar.
+Unified AppTheme with consistent ChipThemeData, BottomSheetThemeData, DialogThemeData, SnackBarThemeData, and DividerThemeData, and added test/branding_theme_test.dart.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-24__10-45-05.log remains the newest keylogger session file in setup/keylogger/Windows/logs/.
+No new keystrokes were appended since the initial PROMPT.md entry, while the prompt requested a polished app icon, splash screen, navigation bar, and consistent visual theme.
+The committed changes deliver the heritage icon, splash screen, full 4-tab navigation, and unified Material 3 styling.
+
+---
+
 ## [bc04f8d] - 2026-12-24 19:59:16 IST
 
 - **Progression**: `729c1f6` --> `91a1c3c` --> `bc04f8d`
