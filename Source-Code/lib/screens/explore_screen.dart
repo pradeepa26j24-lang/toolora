@@ -11,6 +11,7 @@ import '../widgets/heritage_badge.dart';
 import '../widgets/recently_viewed_section.dart';
 import '../widgets/tool_card.dart';
 import '../widgets/tool_illustration.dart';
+import '../widgets/tool_of_the_day_card.dart';
 import 'compare_screen.dart';
 import 'glossary_screen.dart';
 import 'learning_material_detail_screen.dart';
@@ -27,22 +28,6 @@ class ExploreScreen extends StatefulWidget {
   });
 
   final VoidCallback? onOpenCatalog;
-
-  void _openToolDetail(BuildContext context, ToolItem tool) {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => ToolDetailScreen(tool: tool),
-      ),
-    );
-  }
-
-  void _openLearningMaterial(BuildContext context, LearningMaterial material) {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => LearningMaterialDetailScreen(material: material),
-      ),
-    );
-  }
 
   @override
   State<ExploreScreen> createState() => _ExploreScreenState();
@@ -145,10 +130,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
           ),
           const SizedBox(height: 14),
         ],
-        _HeritageSpotlightBanner(
-          tool: featuredTools.first,
-          onExploreTap: () => _openToolDetail(context, featuredTools.first),
-        ),
+        const ToolOfTheDayCard(),
         const SizedBox(height: 16),
         const DailyLearningCardWidget(),
         const SizedBox(height: 16),
@@ -514,106 +496,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
           ),
         ),
       ],
-    );
-  }
-}
-
-class _HeritageSpotlightBanner extends StatelessWidget {
-  const _HeritageSpotlightBanner({
-    required this.tool,
-    required this.onExploreTap,
-  });
-
-  final ToolItem tool;
-  final VoidCallback onExploreTap;
-
-  void _openToolDetail(BuildContext context, ToolItem tool) {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => ToolDetailScreen(tool: tool),
-      ),
-    );
-  }
-
-  void _openLearningMaterial(BuildContext context, LearningMaterial material) {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => LearningMaterialDetailScreen(material: material),
-      ),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-
-    return Container(
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            scheme.primaryContainer,
-            scheme.tertiaryContainer,
-          ],
-        ),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: scheme.outline),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              HeritageBadge(
-                label: 'Heritage Spotlight',
-                icon: Icons.auto_awesome_rounded,
-                color: scheme.primary,
-              ),
-              const Spacer(),
-              Text(
-                tool.era,
-                style: theme.textTheme.labelSmall?.copyWith(
-                  color: scheme.onPrimaryContainer.withValues(alpha: 0.78),
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Text(
-            tool.name,
-            style: theme.textTheme.titleLarge?.copyWith(
-              fontWeight: FontWeight.w800,
-              color: scheme.onPrimaryContainer,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            '${tool.localName} · ${tool.region}',
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: scheme.onPrimaryContainer.withValues(alpha: 0.8),
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(height: 10),
-          Text(
-            tool.summary,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: scheme.onPrimaryContainer.withValues(alpha: 0.9),
-              height: 1.4,
-            ),
-          ),
-          const SizedBox(height: 14),
-          FilledButton.icon(
-            onPressed: onExploreTap,
-            icon: const Icon(Icons.menu_book_rounded, size: 18),
-            label: const Text('Read Craft Story'),
-          ),
-        ],
-      ),
     );
   }
 }
