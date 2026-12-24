@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [d0faeba] - 2026-12-24 12:19:08 IST
+
+- **Progression**: `ced6b65` --> `984b329` --> `d0faeba`
+- **Old Commit Hash**: `ced6b65`
+- **New Commit Hash**: `d0faeba`
+- **Timestamp (IST)**: `2026-12-24 12:19:08 IST`
+- **Commit Message**: `feat(saved): add bookmarked tools and personal folders collection`
+
+### Progression Summary
+Added SavedCollectionsController and SavedCollectionsScope to manage bookmarked tools and personal folders (Favorites, Craft Research, and user-created folders).
+Built SavedScreen with horizontal Personal Folders cards, New Folder creation, custom folder deletion, and folder-filtered tool listings.
+Added folder_picker_sheet.dart and wired bookmark and folder-organization actions into ToolCard, ToolDetailScreen, HomeShell, and TooloraApp.
+Added widget tests in test/saved_collection_test.dart covering bookmarking and personal folder creation.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-24__10-45-05.log remains the newest keylogger session file in setup/keylogger/Windows/logs/.
+No new keystrokes were appended since the initial PROMPT.md entry, while the prompt requested a saved collection feature with bookmarks and personal folders.
+The committed changes implement full bookmarking, custom folder creation, and folder-based organization.
+
+---
+
 ## [ced6b65] - 2026-12-24 12:15:47 IST
 
 - **Progression**: `6f67fb2` --> `d687dc0` --> `ced6b65`
