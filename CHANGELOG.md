@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [90f89e1] - 2026-12-24 15:44:39 IST
+
+- **Progression**: `c1269e4` --> `57962d7` --> `90f89e1`
+- **Old Commit Hash**: `c1269e4`
+- **New Commit Hash**: `90f89e1`
+- **Timestamp (IST)**: `2026-12-24 15:44:39 IST`
+- **Commit Message**: `feat(daily): add Tool of the Day feature with recommended related content`
+
+### Progression Summary
+Created ToolOfTheDayCard and toolOfTheDayForDate() to highlight one traditional tool per day with its illustration, era, origin, summary, and Read Craft Story CTA.
+Added Recommended Related Content chips inside ToolOfTheDayCard linking directly to the matching educational article, Safe Use Guide, Historical Timeline, and related craft tool.
+Integrated ToolOfTheDayCard at the top of ExploreScreen and removed the superseded static spotlight banner and duplicate helper methods.
+Added widget tests in test/tool_of_the_day_test.dart covering Tool of the Day rendering and related content navigation.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-24__10-45-05.log remains the newest keylogger session file in setup/keylogger/Windows/logs/.
+No new keystrokes were appended since the initial PROMPT.md entry, while the prompt requested a Tool of the Day feature with a highlighted tool and recommended related content.
+The committed changes implement ToolOfTheDayCard and wire related articles, guides, timelines, and sibling tools.
+
+---
+
 ## [c1269e4] - 2026-12-24 15:40:04 IST
 
 - **Progression**: `131a368` --> `c8b22bc` --> `c1269e4`
