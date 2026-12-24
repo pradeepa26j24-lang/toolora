@@ -6,6 +6,7 @@ import '../models/craft_category.dart';
 import '../models/learning_material.dart';
 import '../models/tool_item.dart';
 import '../widgets/category_grid_card.dart';
+import '../widgets/daily_learning_card.dart';
 import '../widgets/heritage_badge.dart';
 import '../widgets/recently_viewed_section.dart';
 import '../widgets/tool_card.dart';
@@ -147,7 +148,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
           tool: featuredTools.first,
           onExploreTap: () => _openToolDetail(context, featuredTools.first),
         ),
-        const SizedBox(height: 18),
+        const SizedBox(height: 16),
+        const DailyLearningCardWidget(),
+        const SizedBox(height: 16),
         const RecentlyViewedSection(),
         const SizedBox(height: 18),
         Row(
