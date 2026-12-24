@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [e26088f] - 2026-12-24 19:40:08 IST
+
+- **Progression**: `1025768` --> `3b6c534` --> `e26088f`
+- **Old Commit Hash**: `1025768`
+- **New Commit Hash**: `e26088f`
+- **Timestamp (IST)**: `2026-12-24 19:40:08 IST`
+- **Commit Message**: `feat(profile): add learner profile with saved tools, progress, quiz scores, and favourite categories`
+
+### Progression Summary
+Extended SavedCollectionsController to track explored tools, completed educational articles, overall learningProgressRatio, quizzesTaken, and lastQuizScore alongside bestQuizScore.
+Updated LearningMaterialDetailScreen to record article reads automatically into learning progress.
+Built ProfileScreen displaying the learner rank, Learning Progress bar (Tools Explored & Articles Read), Quiz Scores summary, Saved Tools chips, and interactive Favourite Categories chips.
+Wired the Learner profile icon button into HomeShell's AppBar and added widget tests in test/profile_screen_test.dart.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-24__10-45-05.log remains the newest keylogger session file in setup/keylogger/Windows/logs/.
+No new keystrokes were appended since the initial PROMPT.md entry, while the prompt requested a simple learner profile showing saved tools, learning progress, quiz scores, and favourite categories.
+The committed changes implement ProfileScreen and progress tracking across tools, articles, and quizzes.
+
+---
+
 ## [1025768] - 2026-12-24 19:36:17 IST
 
 - **Progression**: `8d4977b` --> `52559b2` --> `1025768`
