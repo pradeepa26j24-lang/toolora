@@ -85,6 +85,16 @@ class ToolCard extends StatelessWidget {
                         height: 1.35,
                       ),
                     ),
+                    const SizedBox(height: 6),
+                    Text(
+                      'Purpose: ${tool.purpose}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: scheme.primary,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
                     const SizedBox(height: 10),
                     Wrap(
                       spacing: 8,

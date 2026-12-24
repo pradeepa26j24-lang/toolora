@@ -77,7 +77,9 @@ class _HomeShellState extends State<HomeShell> {
         ],
       ),
       body: switch (_currentIndex) {
-        0 => const ExploreScreen(),
+        0 => ExploreScreen(
+            onOpenCatalog: () => setState(() => _currentIndex = 1),
+          ),
         1 => const CatalogScreen(),
         _ => _PlaceholderView(data: _placeholders[_currentIndex - 2]),
       },

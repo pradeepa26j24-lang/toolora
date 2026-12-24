@@ -10,7 +10,12 @@ import '../widgets/tool_preview_sheet.dart';
 
 /// Home screen for Toolora featuring traditional craft categories and curated tools.
 class ExploreScreen extends StatefulWidget {
-  const ExploreScreen({super.key});
+  const ExploreScreen({
+    super.key,
+    this.onOpenCatalog,
+  });
+
+  final VoidCallback? onOpenCatalog;
 
   @override
   State<ExploreScreen> createState() => _ExploreScreenState();
@@ -55,6 +60,44 @@ class _ExploreScreenState extends State<ExploreScreen> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
       children: [
+        if (widget.onOpenCatalog != null) ...[
+          InkWell(
+            onTap: widget.onOpenCatalog,
+            borderRadius: BorderRadius.circular(16),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              decoration: BoxDecoration(
+                color: theme.cardTheme.color,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: scheme.outline),
+              ),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.search_rounded,
+                    color: scheme.onSurfaceVariant,
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      'Search by name, category, origin, or purpose...',
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
+                  Icon(
+                    Icons.tune_rounded,
+                    size: 18,
+                    color: scheme.primary,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 14),
+        ],
         _HeritageSpotlightBanner(
           tool: featured,
           onExploreTap: () => showToolQuickPreview(context, featured),

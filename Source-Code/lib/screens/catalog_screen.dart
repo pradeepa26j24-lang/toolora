@@ -26,6 +26,13 @@ class _CatalogScreenState extends State<CatalogScreen> {
   late final List<String> _origins =
       (kSeedTools.map((t) => t.region).toSet().toList()..sort());
 
+  final List<String> _quickQueries = const [
+    'Kanna',
+    'Weaving',
+    'Japan',
+    'Grinding',
+  ];
+
   @override
   void dispose() {
     _searchController.dispose();
@@ -110,6 +117,44 @@ class _CatalogScreenState extends State<CatalogScreen> {
             ),
           ),
         ),
+        if (_query.isEmpty)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
+            child: Row(
+              children: [
+                Text(
+                  'Try:',
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: _quickQueries
+                          .map(
+                            (sample) => Padding(
+                              padding: const EdgeInsets.only(right: 6),
+                              child: ActionChip(
+                                label: Text(sample),
+                                visualDensity: VisualDensity.compact,
+                                onPressed: () {
+                                  _searchController.text = sample;
+                                  setState(() => _query = sample);
+                                },
+                              ),
+                            ),
+                          )
+                          .toList(),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
         SizedBox(
           height: 44,
           child: ListView(
