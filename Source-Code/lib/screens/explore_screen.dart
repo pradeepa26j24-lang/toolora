@@ -7,6 +7,7 @@ import '../models/learning_material.dart';
 import '../models/tool_item.dart';
 import '../widgets/category_grid_card.dart';
 import '../widgets/heritage_badge.dart';
+import '../widgets/recently_viewed_section.dart';
 import '../widgets/tool_card.dart';
 import '../widgets/tool_illustration.dart';
 import 'learning_material_detail_screen.dart';
@@ -142,7 +143,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
           tool: featuredTools.first,
           onExploreTap: () => _openToolDetail(context, featuredTools.first),
         ),
-        const SizedBox(height: 22),
+        const SizedBox(height: 18),
+        const RecentlyViewedSection(),
+        const SizedBox(height: 18),
         Row(
           children: [
             Icon(Icons.auto_awesome_mosaic_rounded,

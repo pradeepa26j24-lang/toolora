@@ -28,11 +28,39 @@ class SavedCollectionsController extends ChangeNotifier {
 
   final Set<String> _bookmarkedIds = <String>{};
   final List<SavedFolder> _folders;
+  final List<String> _recentlyViewedIds = <String>[];
+  static const int _maxRecentItems = 10;
 
   List<SavedFolder> get folders => List.unmodifiable(_folders);
 
   List<ToolItem> get bookmarkedTools =>
       kSeedTools.where((tool) => _bookmarkedIds.contains(tool.id)).toList();
+
+  List<ToolItem> get recentlyViewedTools {
+    final byId = {for (final tool in kSeedTools) tool.id: tool};
+    return _recentlyViewedIds
+        .map((id) => byId[id])
+        .whereType<ToolItem>()
+        .toList();
+  }
+
+  void recordViewed(String toolId) {
+    if (_recentlyViewedIds.isNotEmpty && _recentlyViewedIds.first == toolId) {
+      return;
+    }
+    _recentlyViewedIds.remove(toolId);
+    _recentlyViewedIds.insert(0, toolId);
+    if (_recentlyViewedIds.length > _maxRecentItems) {
+      _recentlyViewedIds.removeRange(_maxRecentItems, _recentlyViewedIds.length);
+    }
+    notifyListeners();
+  }
+
+  void clearRecentlyViewed() {
+    if (_recentlyViewedIds.isEmpty) return;
+    _recentlyViewedIds.clear();
+    notifyListeners();
+  }
 
   bool isBookmarked(String toolId) => _bookmarkedIds.contains(toolId);
 

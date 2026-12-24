@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../state/saved_collections_controller.dart';
 import '../widgets/folder_picker_sheet.dart';
+import '../widgets/recently_viewed_section.dart';
 import '../widgets/tool_card.dart';
 import 'tool_detail_screen.dart';
 
@@ -73,6 +74,10 @@ class _SavedScreenState extends State<SavedScreen> {
           ],
         ),
         const SizedBox(height: 16),
+        if (controller.recentlyViewedTools.isNotEmpty) ...[
+          const RecentlyViewedSection(showClearAction: true),
+          const SizedBox(height: 18),
+        ],
         Text(
           'Personal Folders',
           style: theme.textTheme.titleSmall?.copyWith(

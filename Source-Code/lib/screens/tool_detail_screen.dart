@@ -9,7 +9,7 @@ import '../widgets/tool_illustration.dart';
 
 /// Detailed heritage page displaying a tool's history, materials, uses,
 /// cultural significance, and region of origin.
-class ToolDetailScreen extends StatelessWidget {
+class ToolDetailScreen extends StatefulWidget {
   const ToolDetailScreen({
     super.key,
     required this.tool,
@@ -17,15 +17,39 @@ class ToolDetailScreen extends StatelessWidget {
 
   final ToolItem tool;
 
+  @override
+  State<ToolDetailScreen> createState() => _ToolDetailScreenState();
+}
+
+class _ToolDetailScreenState extends State<ToolDetailScreen> {
+  bool _recordedView = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_recordedView) {
+      _recordedView = true;
+      final controller = SavedCollectionsScope.maybeOf(context);
+      final toolId = widget.tool.id;
+      if (controller != null) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          controller.recordViewed(toolId);
+        });
+      }
+    }
+  }
+
   List<ToolItem> get _relatedTools => kSeedTools
       .where(
         (candidate) =>
-            candidate.category == tool.category && candidate.id != tool.id,
+            candidate.category == widget.tool.category &&
+            candidate.id != widget.tool.id,
       )
       .toList();
 
   @override
   Widget build(BuildContext context) {
+    final tool = widget.tool;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final accent = tool.category.accentColor;
