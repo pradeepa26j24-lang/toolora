@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [885a4a8] - 2026-12-24 12:29:31 IST
+
+- **Progression**: `3aa234e` --> `70432c4` --> `885a4a8`
+- **Old Commit Hash**: `3aa234e`
+- **New Commit Hash**: `885a4a8`
+- **Timestamp (IST)**: `2026-12-24 12:29:31 IST`
+- **Commit Message**: `feat(learn): link How It Is Made & Used articles from ToolDetailScreen`
+
+### Progression Summary
+Added a "How It Is Made & Used" section to ToolDetailScreen that surfaces related educational articles from kSeedLearningMaterials.
+Tapping any linked article opens LearningMaterialDetailScreen directly from the tool page.
+Updated test/tool_detail_screen_test.dart to assert the "How It Is Made & Used" section renders on ToolDetailScreen.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-24__10-45-05.log remains the newest keylogger session file in setup/keylogger/Windows/logs/.
+No new keystrokes were appended since the initial PROMPT.md entry, while the prompt reiterated adding short educational articles explaining how traditional tools are made and used.
+The committed changes link those articles directly into ToolDetailScreen for seamless discovery.
+
+---
+
 ## [3aa234e] - 2026-12-24 12:27:19 IST
 
 - **Progression**: `7916741` --> `28135fa` --> `3aa234e`
