@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/seed_tools.dart';
 import '../models/tool_item.dart';
 import '../widgets/heritage_badge.dart';
+import '../widgets/tool_illustration.dart';
 
 /// Detailed heritage page displaying a tool's history, materials, uses,
 /// cultural significance, and region of origin.
@@ -205,18 +206,14 @@ class _ToolHeroHeader extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          ToolIllustration(
+            category: tool.category,
+            height: 132,
+            borderRadius: 14,
+          ),
+          const SizedBox(height: 14),
           Row(
             children: [
-              Container(
-                width: 56,
-                height: 56,
-                decoration: BoxDecoration(
-                  color: accent.withValues(alpha: 0.18),
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Icon(tool.category.icon, color: accent, size: 30),
-              ),
-              const SizedBox(width: 14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

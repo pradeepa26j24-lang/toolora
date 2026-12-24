@@ -16,6 +16,7 @@ class ToolItem {
     required this.summary,
     required this.culturalSignificance,
     this.isFeatured = false,
+    this.isRecommended = false,
   });
 
   final String id;
@@ -31,6 +32,7 @@ class ToolItem {
   final String summary;
   final String culturalSignificance;
   final bool isFeatured;
+  final bool isRecommended;
 
   /// Returns true if [query] matches the tool's name, category, origin, or purpose.
   bool matchesQuery(String query) {

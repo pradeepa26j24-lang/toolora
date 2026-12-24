@@ -6,6 +6,7 @@ import '../models/tool_item.dart';
 import '../widgets/category_grid_card.dart';
 import '../widgets/heritage_badge.dart';
 import '../widgets/tool_card.dart';
+import '../widgets/tool_illustration.dart';
 import 'tool_detail_screen.dart';
 
 /// Home screen for Toolora featuring traditional craft categories and curated tools.
@@ -41,11 +42,14 @@ class _ExploreScreenState extends State<ExploreScreen> {
         .toList();
   }
 
-  ToolItem get _featuredTool {
-    return kSeedTools.firstWhere(
-      (tool) => tool.isFeatured,
-      orElse: () => kSeedTools.first,
-    );
+  List<ToolItem> get _featuredTools {
+    final featured = kSeedTools.where((tool) => tool.isFeatured).toList();
+    return featured.isNotEmpty ? featured : [kSeedTools.first];
+  }
+
+  List<ToolItem> get _recommendedTools {
+    final recommended = kSeedTools.where((tool) => tool.isRecommended).toList();
+    return recommended.isNotEmpty ? recommended : kSeedTools.take(4).toList();
   }
 
   int _countForCategory(CraftCategory category) {
@@ -70,7 +74,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final featured = _featuredTool;
+    final featuredTools = _featuredTools;
+    final recommendedTools = _recommendedTools;
     final tools = _filteredTools;
 
     return ListView(
@@ -115,8 +120,90 @@ class _ExploreScreenState extends State<ExploreScreen> {
           const SizedBox(height: 14),
         ],
         _HeritageSpotlightBanner(
-          tool: featured,
-          onExploreTap: () => _openToolDetail(context, featured),
+          tool: featuredTools.first,
+          onExploreTap: () => _openToolDetail(context, featuredTools.first),
+        ),
+        const SizedBox(height: 22),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Featured Traditional Tools',
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: -0.2,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  'Illustrative highlights from the heritage archive',
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        SizedBox(
+          height: 274,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: featuredTools.length,
+            separatorBuilder: (_, __) => const SizedBox(width: 12),
+            itemBuilder: (context, index) {
+              final tool = featuredTools[index];
+              return _FeaturedExampleCard(
+                tool: tool,
+                onTap: () => _openToolDetail(context, tool),
+              );
+            },
+          ),
+        ),
+        const SizedBox(height: 24),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Recommended for You',
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: -0.2,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  'Handpicked regional crafts to explore next',
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        SizedBox(
+          height: 214,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: recommendedTools.length,
+            separatorBuilder: (_, __) => const SizedBox(width: 12),
+            itemBuilder: (context, index) {
+              final tool = recommendedTools[index];
+              return _RecommendedToolCard(
+                tool: tool,
+                onTap: () => _openToolDetail(context, tool),
+              );
+            },
+          ),
         ),
         const SizedBox(height: 22),
         Row(
@@ -292,6 +379,164 @@ class _HeritageSpotlightBanner extends StatelessWidget {
             label: const Text('Read Craft Story'),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _FeaturedExampleCard extends StatelessWidget {
+  const _FeaturedExampleCard({
+    required this.tool,
+    required this.onTap,
+  });
+
+  final ToolItem tool;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final accent = tool.category.accentColor;
+
+    return SizedBox(
+      width: 268,
+      child: Card(
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(16),
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ToolIllustration(
+                  category: tool.category,
+                  height: 112,
+                  borderRadius: 12,
+                ),
+                const SizedBox(height: 10),
+                Row(
+                  children: [
+                    HeritageBadge(
+                      label: tool.category.label,
+                      color: accent,
+                    ),
+                    const Spacer(),
+                    Text(
+                      tool.era.split('–').first.trim(),
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  tool.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  tool.region,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  tool.summary,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    height: 1.35,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _RecommendedToolCard extends StatelessWidget {
+  const _RecommendedToolCard({
+    required this.tool,
+    required this.onTap,
+  });
+
+  final ToolItem tool;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final accent = tool.category.accentColor;
+
+    return SizedBox(
+      width: 224,
+      child: Card(
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(16),
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ToolIllustration(
+                  category: tool.category,
+                  height: 82,
+                  borderRadius: 12,
+                ),
+                const SizedBox(height: 10),
+                HeritageBadge(
+                  label: 'Recommended',
+                  icon: Icons.thumb_up_alt_outlined,
+                  color: scheme.primary,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  tool.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  tool.purpose,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: accent,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  tool.region,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

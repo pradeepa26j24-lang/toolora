@@ -66,6 +66,7 @@ const List<ToolItem> kSeedTools = [
         'A shallow, scoop-shaped woven tray used to separate light chaff from heavy grain using natural breeze.',
     culturalSignificance:
         'Embodies zero-waste agrarian craft, woven by rural artisans from locally harvested bamboo.',
+    isRecommended: true,
   ),
   ToolItem(
     id: 'molcajete-mortar',
@@ -87,6 +88,7 @@ const List<ToolItem> kSeedTools = [
         'A three-legged hand-carved basalt mortar and pestle (tejolote) used for grinding spices, chilies, and maize.',
     culturalSignificance:
         'The porous basalt seasons over decades, imparting subtle mineral depth to salsas and heirloom recipes.',
+    isFeatured: true,
   ),
   ToolItem(
     id: 'clay-tagine',
@@ -108,6 +110,7 @@ const List<ToolItem> kSeedTools = [
         'A conical clay vessel that traps rising steam and returns condensed moisture gently back into the stew.',
     culturalSignificance:
         'Designed for arid climates where slow, water-conserving hearth cooking brings communities together.',
+    isRecommended: true,
   ),
   ToolItem(
     id: 'potters-kick-wheel',
@@ -171,6 +174,7 @@ const List<ToolItem> kSeedTools = [
         'A portable tension loom anchored between a post and the weaver’s waist, adjusting warp tension by posture.',
     culturalSignificance:
         'Preserves intricate brocade patterns that encode regional identity, lineage, and cosmology.',
+    isFeatured: true,
   ),
   ToolItem(
     id: 'wooden-drop-spindle',
@@ -213,6 +217,7 @@ const List<ToolItem> kSeedTools = [
         'A transverse-bladed chopping tool used to hollow logs, shape beams, and fair wooden boat hulls.',
     culturalSignificance:
         'Essential to traditional dugout canoes, longhouses, and timber-framed architecture.',
+    isRecommended: true,
   ),
   ToolItem(
     id: 'charcoal-forge-bellows',
@@ -234,6 +239,7 @@ const List<ToolItem> kSeedTools = [
         'A hand-operated air pump that feeds steady oxygen into charcoal beds to reach forging temperatures.',
     culturalSignificance:
         'The rhythmic breath of the village smithy, enabling the forging of agricultural blades and ritual bronzes.',
+    isFeatured: true,
   ),
   ToolItem(
     id: 'repousse-chasing-hammer',
@@ -255,5 +261,6 @@ const List<ToolItem> kSeedTools = [
         'A balanced, broad-faced hammer paired with fine punches to raise relief patterns in copper, brass, and silver.',
     culturalSignificance:
         'Used to ornament heirloom trays, lanterns, and ceremonial metalwork passed across generations.',
+    isRecommended: true,
   ),
 ];
