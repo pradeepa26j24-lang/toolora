@@ -10,6 +10,8 @@ class ToolItem {
     required this.region,
     required this.era,
     required this.purpose,
+    required this.history,
+    required this.uses,
     required this.materials,
     required this.summary,
     required this.culturalSignificance,
@@ -23,6 +25,8 @@ class ToolItem {
   final String region;
   final String era;
   final String purpose;
+  final String history;
+  final List<String> uses;
   final List<String> materials;
   final String summary;
   final String culturalSignificance;
@@ -41,6 +45,7 @@ class ToolItem {
         region.toLowerCase().contains(normalized) ||
         purpose.toLowerCase().contains(normalized) ||
         summary.toLowerCase().contains(normalized) ||
-        materials.any((m) => m.toLowerCase().contains(normalized));
+        materials.any((m) => m.toLowerCase().contains(normalized)) ||
+        uses.any((u) => u.toLowerCase().contains(normalized));
   }
 }

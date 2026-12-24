@@ -6,7 +6,7 @@ import '../models/tool_item.dart';
 import '../widgets/category_grid_card.dart';
 import '../widgets/heritage_badge.dart';
 import '../widgets/tool_card.dart';
-import '../widgets/tool_preview_sheet.dart';
+import 'tool_detail_screen.dart';
 
 /// Home screen for Toolora featuring traditional craft categories and curated tools.
 class ExploreScreen extends StatefulWidget {
@@ -16,6 +16,14 @@ class ExploreScreen extends StatefulWidget {
   });
 
   final VoidCallback? onOpenCatalog;
+
+  void _openToolDetail(BuildContext context, ToolItem tool) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ToolDetailScreen(tool: tool),
+      ),
+    );
+  }
 
   @override
   State<ExploreScreen> createState() => _ExploreScreenState();
@@ -48,6 +56,14 @@ class _ExploreScreenState extends State<ExploreScreen> {
     setState(() {
       _selectedCategory = _selectedCategory == category ? null : category;
     });
+  }
+
+  void _openToolDetail(BuildContext context, ToolItem tool) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ToolDetailScreen(tool: tool),
+      ),
+    );
   }
 
   @override
@@ -100,7 +116,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
         ],
         _HeritageSpotlightBanner(
           tool: featured,
-          onExploreTap: () => showToolQuickPreview(context, featured),
+          onExploreTap: () => _openToolDetail(context, featured),
         ),
         const SizedBox(height: 22),
         Row(
@@ -180,7 +196,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
             padding: const EdgeInsets.only(bottom: 12),
             child: ToolCard(
               tool: tool,
-              onTap: () => showToolQuickPreview(context, tool),
+              onTap: () => _openToolDetail(context, tool),
             ),
           ),
         ),
@@ -197,6 +213,14 @@ class _HeritageSpotlightBanner extends StatelessWidget {
 
   final ToolItem tool;
   final VoidCallback onExploreTap;
+
+  void _openToolDetail(BuildContext context, ToolItem tool) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ToolDetailScreen(tool: tool),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {

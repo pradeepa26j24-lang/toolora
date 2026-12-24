@@ -4,7 +4,7 @@ import '../data/seed_tools.dart';
 import '../models/craft_category.dart';
 import '../models/tool_item.dart';
 import '../widgets/tool_card.dart';
-import '../widgets/tool_preview_sheet.dart';
+import 'tool_detail_screen.dart';
 
 enum _CatalogSort { name, category, origin }
 
@@ -318,7 +318,13 @@ class _CatalogScreenState extends State<CatalogScreen> {
                     final tool = tools[index];
                     return ToolCard(
                       tool: tool,
-                      onTap: () => showToolQuickPreview(context, tool),
+                      onTap: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => ToolDetailScreen(tool: tool),
+                          ),
+                        );
+                      },
                     );
                   },
                 ),

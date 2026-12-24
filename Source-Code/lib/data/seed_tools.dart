@@ -11,6 +11,13 @@ const List<ToolItem> kSeedTools = [
     region: 'East Asia · Japan',
     era: 'Edo Period – Present',
     purpose: 'Smoothing & finishing timber',
+    history:
+        'Evolving from earlier spear-like yariganna scrapers, the block-bodied kanna matured during the Edo period as Japanese temple and residential joinery demanded mirror-smooth cedar and hinoki surfaces without abrasives.',
+    uses: [
+      'Final surface finishing of temple beams and shoji frames',
+      'Cutting ultra-thin, translucent wood shavings for joinery fit',
+      'Squaring and truing timber edges prior to mortise-and-tenon assembly',
+    ],
     materials: ['White Oak', 'Laminated Carbon Steel'],
     summary:
         'A traditional wooden-bodied smoothing plane pulled toward the craftsperson rather than pushed.',
@@ -26,6 +33,13 @@ const List<ToolItem> kSeedTools = [
     region: 'South & East Asia',
     era: 'Iron Age – Present',
     purpose: 'Harvesting grain & tall grasses',
+    history:
+        'Descending from flint-edged Neolithic reaping knives, forged iron sickles became ubiquitous across Asian rice and wheat terraces, tailored in curvature and tooth serration to local crops.',
+    uses: [
+      'Reaping rice, wheat, and millet stalks at harvest',
+      'Trimming fodder grass and clearing field embankments',
+      'Harvesting reeds for thatch roofing and mat weaving',
+    ],
     materials: ['Forged Iron', 'Seasoned Hardwood'],
     summary:
         'A curved hand blade engineered to gather and slice grain stalks cleanly in a single rhythmic sweep.',
@@ -40,6 +54,13 @@ const List<ToolItem> kSeedTools = [
     region: 'South Asia · India',
     era: 'Ancient – Present',
     purpose: 'Separating grain from chaff',
+    history:
+        'Used continuously for thousands of years across agrarian villages, the scoop-shaped bamboo winnowing fan relies on aerodynamics and wrist rhythm rather than mechanical sieves.',
+    uses: [
+      'Tossing threshed grain in a breeze to blow away light chaff',
+      'Sorting lentils, spices, and dried seeds by density',
+      'Serving as a ceremonial tray during harvest and wedding rituals',
+    ],
     materials: ['Split Bamboo', 'Cane Binding'],
     summary:
         'A shallow, scoop-shaped woven tray used to separate light chaff from heavy grain using natural breeze.',
@@ -54,6 +75,13 @@ const List<ToolItem> kSeedTools = [
     region: 'Mesoamerica · Mexico',
     era: 'Pre-Columbian – Present',
     purpose: 'Grinding spices, chilies & maize',
+    history:
+        'Carved from solid vesicular basalt by Nahua and Maya artisans for over two millennia, the three-legged molcajete remains a cornerstone of traditional Mexican kitchens.',
+    uses: [
+      'Crushing roasted chilies, tomatoes, and garlic into salsa',
+      'Grinding toasted spices, cacao nibs, and herbs',
+      'Mashing cooked maize and avocados for table-side preparation',
+    ],
     materials: ['Basalt Volcanic Stone'],
     summary:
         'A three-legged hand-carved basalt mortar and pestle (tejolote) used for grinding spices, chilies, and maize.',
@@ -68,6 +96,13 @@ const List<ToolItem> kSeedTools = [
     region: 'North Africa · Maghreb',
     era: 'Medieval – Present',
     purpose: 'Slow steam hearth cooking',
+    history:
+        'Developed by Amazigh communities across North Africa, the tagine’s conical lid was engineered to recycle scarce moisture over low charcoal braziers.',
+    uses: [
+      'Slow-simmering spiced stews of lamb, poultry, or vegetables',
+      'Cooking over open charcoal embers with minimal added water',
+      'Serving communal meals directly at the table while retaining heat',
+    ],
     materials: ['Red Terracotta Clay', 'Natural Mineral Glaze'],
     summary:
         'A conical clay vessel that traps rising steam and returns condensed moisture gently back into the stew.',
@@ -82,6 +117,13 @@ const List<ToolItem> kSeedTools = [
     region: 'Mediterranean & South Asia',
     era: 'Bronze Age – Present',
     purpose: 'Throwing symmetrical clay vessels',
+    history:
+        'The heavy flywheel kick wheel transformed ancient hand-built pottery into a rapid, continuous craft, letting potters regulate rotational speed with their feet.',
+    uses: [
+      'Throwing water jars, cooking pots, and oil lamps',
+      'Trimming leather-hard vessels with wooden ribs and bamboo knives',
+      'Applying slip bands and concentric decorative grooves',
+    ],
     materials: ['Carved Stone Flywheel', 'Hardwood Axle'],
     summary:
         'A foot-driven momentum wheel allowing potters to shape symmetrical vessels using both hands freely.',
@@ -96,6 +138,13 @@ const List<ToolItem> kSeedTools = [
     region: 'Northern Europe & Plains',
     era: 'Prehistoric – Traditional',
     purpose: 'Piercing leather, bark & basketry',
+    history:
+        'Before steel needles were widespread, craftspeople shaped dense antler and leg bones into smooth, tapered awls that parted fibers without cutting them.',
+    uses: [
+      'Piercing tanned hides for moccasins, satchels, and garments',
+      'Opening pathways in coiled willow and sweetgrass baskets',
+      'Lacing birchbark containers with spruce root or sinew',
+    ],
     materials: ['Polished Antler / Bone', 'Sinew Wrap'],
     summary:
         'A tapered piercing tool used to open clean stitch holes in leather, bark, and coiled basketry.',
@@ -110,6 +159,13 @@ const List<ToolItem> kSeedTools = [
     region: 'Andes & Mesoamerica',
     era: 'Pre-Columbian – Present',
     purpose: 'Weaving patterned brocade textiles',
+    history:
+        'Depicted on ancient Maya ceramics and Andean textiles, the backstrap loom requires only wooden sticks, a waist strap, and a tree or post—rolling up compactly for travel.',
+    uses: [
+      'Weaving ceremonial huipiles, belts, and carrying cloths',
+      'Creating supplementary-weft brocade motifs by hand-picking warp threads',
+      'Controlling warp tension dynamically through body lean',
+    ],
     materials: ['Carved Wood Rods', 'Woven Belt', 'Cotton Warp'],
     summary:
         'A portable tension loom anchored between a post and the weaver’s waist, adjusting warp tension by posture.',
@@ -124,6 +180,13 @@ const List<ToolItem> kSeedTools = [
     region: 'Global Heritage',
     era: 'Neolithic – Present',
     purpose: 'Spinning raw fiber into yarn',
+    history:
+        'Archaeological spindle whorls from nearly every inhabited continent show how the drop spindle enabled continuous yarn production long before the spinning wheel.',
+    uses: [
+      'Spinning carded sheep wool, alpaca, cotton, or flax into thread',
+      'Plying multiple single strands together for stronger cordage',
+      'Producing fine, uniform yarn while walking or herding',
+    ],
     materials: ['Turned Hardwood', 'Terracotta Whorl'],
     summary:
         'A weighted rotating shaft that twists raw wool, cotton, or flax fibers into continuous, strong yarn.',
@@ -138,6 +201,13 @@ const List<ToolItem> kSeedTools = [
     region: 'Nordic & Pacific Islands',
     era: 'Viking & Austronesian – Present',
     purpose: 'Hollowing logs & shaping boat hulls',
+    history:
+        'Independently perfected by Nordic shipwrights and Pacific navigators, the curved adze bridges the gap between axe and chisel for shaping large timber.',
+    uses: [
+      'Hollowing cedar and breadfruit logs into dugout canoes',
+      'Dressing rough-hewn oak planks and timber beams',
+      'Carving curved ribs and architectural brackets',
+    ],
     materials: ['Forged Steel', 'Ash Handle'],
     summary:
         'A transverse-bladed chopping tool used to hollow logs, shape beams, and fair wooden boat hulls.',
@@ -152,6 +222,13 @@ const List<ToolItem> kSeedTools = [
     region: 'East Asia & West Africa',
     era: 'Iron Age – Present',
     purpose: 'Feeding air to charcoal forges',
+    history:
+        'Using twin wooden pistons or paired hide chambers, traditional bellows deliver an uninterrupted stream of air on both the push and pull strokes.',
+    uses: [
+      'Raising charcoal beds to welding and forging temperatures',
+      'Controlling oxidation zones when heat-treating blades',
+      'Smelting bog iron and bloomery ores in clay furnaces',
+    ],
     materials: ['Cedar Planks', 'Treated Hide', 'Clay Tuyere'],
     summary:
         'A hand-operated air pump that feeds steady oxygen into charcoal beds to reach forging temperatures.',
@@ -166,6 +243,13 @@ const List<ToolItem> kSeedTools = [
     region: 'Middle East & South Asia',
     era: 'Antiquity – Present',
     purpose: 'Raising relief patterns in metal',
+    history:
+        'Paired with pitch bowls and steel punches, the wide-faced chasing hammer has shaped copper, brass, and silver relief work in bazaars and guilds for centuries.',
+    uses: [
+      'Striking chasing punches to outline floral and geometric reliefs',
+      'Planishing raised copper vessels to harden and smooth surfaces',
+      'Finishing brass trays, ewers, and architectural plaques',
+    ],
     materials: ['Tempered Steel Head', 'Hickory Handle'],
     summary:
         'A balanced, broad-faced hammer paired with fine punches to raise relief patterns in copper, brass, and silver.',

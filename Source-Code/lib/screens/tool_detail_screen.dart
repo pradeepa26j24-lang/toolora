@@ -1,0 +1,396 @@
+import 'package:flutter/material.dart';
+
+import '../data/seed_tools.dart';
+import '../models/tool_item.dart';
+import '../widgets/heritage_badge.dart';
+
+/// Detailed heritage page displaying a tool's history, materials, uses,
+/// cultural significance, and region of origin.
+class ToolDetailScreen extends StatelessWidget {
+  const ToolDetailScreen({
+    super.key,
+    required this.tool,
+  });
+
+  final ToolItem tool;
+
+  List<ToolItem> get _relatedTools => kSeedTools
+      .where(
+        (candidate) =>
+            candidate.category == tool.category && candidate.id != tool.id,
+      )
+      .toList();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final accent = tool.category.accentColor;
+    final related = _relatedTools;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(tool.category.label),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+        children: [
+          _ToolHeroHeader(tool: tool, accent: accent),
+          const SizedBox(height: 16),
+          _OriginAndEraCard(tool: tool),
+          const SizedBox(height: 16),
+          _SectionCard(
+            icon: Icons.history_edu_rounded,
+            title: 'History & Lineage',
+            accent: scheme.primary,
+            child: Text(
+              tool.history,
+              style: theme.textTheme.bodyMedium?.copyWith(height: 1.55),
+            ),
+          ),
+          const SizedBox(height: 16),
+          _SectionCard(
+            icon: Icons.layers_outlined,
+            title: 'Materials & Craftsmanship',
+            accent: scheme.secondary,
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: tool.materials
+                  .map(
+                    (material) => Chip(
+                      avatar: Icon(
+                        Icons.circle,
+                        size: 8,
+                        color: scheme.secondary,
+                      ),
+                      label: Text(material),
+                    ),
+                  )
+                  .toList(),
+            ),
+          ),
+          const SizedBox(height: 16),
+          _SectionCard(
+            icon: Icons.build_circle_outlined,
+            title: 'Traditional Uses',
+            accent: accent,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Primary Purpose: ${tool.purpose}',
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: accent,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                ...tool.uses.map(
+                  (use) => Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(top: 4),
+                          child: Icon(
+                            Icons.arrow_right_rounded,
+                            size: 18,
+                            color: accent,
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            use,
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              height: 1.45,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          _SectionCard(
+            icon: Icons.auto_awesome_rounded,
+            title: 'Cultural Significance',
+            accent: scheme.tertiary,
+            child: Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: scheme.tertiaryContainer.withValues(alpha: 0.45),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(
+                  color: scheme.tertiary.withValues(alpha: 0.25),
+                ),
+              ),
+              child: Text(
+                tool.culturalSignificance,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  height: 1.55,
+                  fontStyle: FontStyle.italic,
+                ),
+              ),
+            ),
+          ),
+          if (related.isNotEmpty) ...[
+            const SizedBox(height: 24),
+            Text(
+              'More in ${tool.category.label}',
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 10),
+            ...related.map(
+              (other) => Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: Card(
+                  child: ListTile(
+                    leading: CircleAvatar(
+                      backgroundColor: accent.withValues(alpha: 0.14),
+                      child: Icon(other.category.icon, color: accent, size: 20),
+                    ),
+                    title: Text(
+                      other.name,
+                      style: const TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                    subtitle: Text('${other.region} · ${other.purpose}'),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () {
+                      Navigator.of(context).pushReplacement(
+                        MaterialPageRoute<void>(
+                          builder: (_) => ToolDetailScreen(tool: other),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _ToolHeroHeader extends StatelessWidget {
+  const _ToolHeroHeader({
+    required this.tool,
+    required this.accent,
+  });
+
+  final ToolItem tool;
+  final Color accent;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: accent.withValues(alpha: 0.11),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: accent.withValues(alpha: 0.28)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 56,
+                height: 56,
+                decoration: BoxDecoration(
+                  color: accent.withValues(alpha: 0.18),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Icon(tool.category.icon, color: accent, size: 30),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    HeritageBadge(
+                      label: tool.category.label,
+                      icon: tool.category.icon,
+                      color: accent,
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      tool.localName,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                        fontStyle: FontStyle.italic,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Text(
+            tool.name,
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.w800,
+              letterSpacing: -0.3,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            tool.summary,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              height: 1.45,
+              color: scheme.onSurface.withValues(alpha: 0.88),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _OriginAndEraCard extends StatelessWidget {
+  const _OriginAndEraCard({required this.tool});
+
+  final ToolItem tool;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          children: [
+            Expanded(
+              child: _MetadataTile(
+                icon: Icons.public_rounded,
+                label: 'Region of Origin',
+                value: tool.region,
+                color: scheme.secondary,
+              ),
+            ),
+            Container(
+              width: 1,
+              height: 40,
+              color: scheme.outline,
+              margin: const EdgeInsets.symmetric(horizontal: 12),
+            ),
+            Expanded(
+              child: _MetadataTile(
+                icon: Icons.schedule_rounded,
+                label: 'Historical Era',
+                value: tool.era,
+                color: scheme.tertiary,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _MetadataTile extends StatelessWidget {
+  const _MetadataTile({
+    required this.icon,
+    required this.label,
+    required this.value,
+    required this.color,
+  });
+
+  final IconData icon;
+  final String label;
+  final String value;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Icon(icon, size: 15, color: color),
+            const SizedBox(width: 5),
+            Text(
+              label,
+              style: theme.textTheme.labelSmall?.copyWith(
+                color: scheme.onSurfaceVariant,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        Text(
+          value,
+          style: theme.textTheme.bodyMedium?.copyWith(
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _SectionCard extends StatelessWidget {
+  const _SectionCard({
+    required this.icon,
+    required this.title,
+    required this.accent,
+    required this.child,
+  });
+
+  final IconData icon;
+  final String title;
+  final Color accent;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(icon, size: 19, color: accent),
+                const SizedBox(width: 8),
+                Text(
+                  title,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            child,
+          ],
+        ),
+      ),
+    );
+  }
+}
