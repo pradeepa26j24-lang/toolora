@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../state/saved_collections_controller.dart';
 import '../widgets/folder_picker_sheet.dart';
 import '../widgets/recently_viewed_section.dart';
+import '../widgets/share_collection_sheet.dart';
 import '../widgets/tool_card.dart';
 import 'tool_detail_screen.dart';
 
@@ -123,11 +124,31 @@ class _SavedScreenState extends State<SavedScreen> {
                 fontWeight: FontWeight.w700,
               ),
             ),
-            Text(
-              '${savedTools.length} ${savedTools.length == 1 ? 'tool' : 'tools'}',
-              style: theme.textTheme.labelMedium?.copyWith(
-                color: scheme.onSurfaceVariant,
-              ),
+            Row(
+              children: [
+                Text(
+                  '${savedTools.length} ${savedTools.length == 1 ? 'tool' : 'tools'}',
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
+                if (savedTools.isNotEmpty) ...[
+                  const SizedBox(width: 8),
+                  IconButton.filledTonal(
+                    tooltip: 'Share collection',
+                    visualDensity: VisualDensity.compact,
+                    onPressed: () {
+                      showShareCollectionSheet(
+                        context,
+                        collectionTitle:
+                            selectedFolder?.name ?? 'All Bookmarked Tools',
+                        tools: savedTools,
+                      );
+                    },
+                    icon: const Icon(Icons.share_outlined, size: 18),
+                  ),
+                ],
+              ],
             ),
           ],
         ),
