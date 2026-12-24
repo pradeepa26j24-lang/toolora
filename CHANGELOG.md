@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [8d4977b] - 2026-12-24 19:32:07 IST
+
+- **Progression**: `eb846e5` --> `28456be` --> `8d4977b`
+- **Old Commit Hash**: `eb846e5`
+- **New Commit Hash**: `8d4977b`
+- **Timestamp (IST)**: `2026-12-24 19:32:07 IST`
+- **Commit Message**: `feat(a11y): enhance dark mode, readable typography, accessible buttons, and responsive layout`
+
+### Progression Summary
+Updated AppTheme with a high-contrast readable TextTheme, MaterialTapTargetSize.padded, and 48x48dp minimum touch targets across FilledButton, OutlinedButton, TextButton, and IconButton.
+Added a Large Readable Text toggle in TooloraApp and HomeShell alongside the Light/Dark mode toggle.
+Created ResponsiveLayout and ResponsiveContentFrame in responsive_layout.dart, adapting HomeShell between bottom NavigationBar (phones) and side NavigationRail (tablets/desktops), scaling category grid columns, and constraining reading line width on ToolDetailScreen.
+Added widget tests in test/accessibility_responsive_test.dart covering dark mode, text scaling, accessible button dimensions, and responsive breakpoints.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-24__10-45-05.log remains the newest keylogger session file in setup/keylogger/Windows/logs/.
+No new keystrokes were appended since the initial PROMPT.md entry, while the prompt requested dark mode, readable typography, accessible buttons, and multiple screen size support.
+The committed changes implement theme-level accessibility, text scaling, and adaptive phone/tablet/desktop layouts.
+
+---
+
 ## [eb846e5] - 2026-12-24 15:55:20 IST
 
 - **Progression**: `90f89e1` --> `d43aa8a` --> `eb846e5`
