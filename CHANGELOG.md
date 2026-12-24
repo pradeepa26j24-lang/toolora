@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [148f05e] - 2026-12-24 22:11:08 IST
+
+- **Progression**: `d020429` --> `3f66c01` --> `148f05e`
+- **Old Commit Hash**: `d020429`
+- **New Commit Hash**: `148f05e`
+- **Timestamp (IST)**: `2026-12-24 22:11:08 IST`
+- **Commit Message**: `chore(branding): register icon asset in pubspec and add splash entry hint`
+
+### Progression Summary
+Registered assets/icon/toolora_icon.svg in Source-Code/pubspec.yaml so the heritage launcher icon asset is bundled.
+Added a subtle "Tap anywhere to enter archive" prompt on SplashScreen for immediate user control.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-24__10-45-05.log remains the newest keylogger session file in setup/keylogger/Windows/logs/.
+No new keystrokes were appended since the initial PROMPT.md entry, while the prompt reiterated designing a polished app icon, splash screen, navigation bar, and consistent visual theme.
+The committed changes complete asset registration and splash entry polish on top of the existing branding and theme implementation.
+
+---
+
 ## [d020429] - 2026-12-24 20:15:13 IST
 
 - **Progression**: `bc04f8d` --> `f2435e4` --> `d020429`
