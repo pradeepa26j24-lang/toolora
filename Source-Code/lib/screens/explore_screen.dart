@@ -15,6 +15,7 @@ import '../widgets/tool_card.dart';
 import '../widgets/tool_illustration.dart';
 import '../widgets/tool_of_the_day_card.dart';
 import 'compare_screen.dart';
+import 'cultural_stories_screen.dart';
 import 'glossary_screen.dart';
 import 'learning_material_detail_screen.dart';
 import 'quiz_screen.dart';
@@ -429,19 +430,41 @@ class _ExploreScreenState extends State<ExploreScreen> {
           ),
         ),
         const SizedBox(height: 24),
-        Text(
-          'Cultural Stories & Community Traditions',
-          style: theme.textTheme.titleLarge?.copyWith(
-            fontWeight: FontWeight.w700,
-            letterSpacing: -0.2,
-          ),
-        ),
-        const SizedBox(height: 2),
-        Text(
-          'Heritage narratives and living community customs behind each tool',
-          style: theme.textTheme.bodySmall?.copyWith(
-            color: scheme.onSurfaceVariant,
-          ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Cultural Stories & Community Traditions',
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: -0.2,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    'Heritage narratives and living community customs behind each tool',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const CulturalStoriesScreen(),
+                  ),
+                );
+              },
+              child: const Text('View All'),
+            ),
+          ],
         ),
         const SizedBox(height: 12),
         SizedBox(
