@@ -21,17 +21,26 @@ class _CatalogScreenState extends State<CatalogScreen> {
   String _query = '';
   CraftCategory? _selectedCategory;
   String? _selectedOrigin;
+  String? _selectedEra;
+  String? _selectedMaterial;
+  String? _selectedUsage;
   _CatalogSort _sort = _CatalogSort.name;
 
-  late final List<String> _origins =
-      (kSeedTools.map((t) => t.region).toSet().toList()..sort());
-
-  final List<String> _quickQueries = const [
+  static const List<String> _quickQueries = [
     'Kanna',
     'Weaving',
     'Japan',
     'Grinding',
   ];
+
+  late final List<String> _origins =
+      (kSeedTools.map((t) => t.region).toSet().toList()..sort());
+  late final List<String> _eras =
+      (kSeedTools.map((t) => t.era).toSet().toList()..sort());
+  late final List<String> _materials =
+      (kSeedTools.expand((t) => t.materials).toSet().toList()..sort());
+  late final List<String> _usages =
+      (kSeedTools.map((t) => t.purpose).toSet().toList()..sort());
 
   @override
   void dispose() {
@@ -45,6 +54,16 @@ class _CatalogScreenState extends State<CatalogScreen> {
         return false;
       }
       if (_selectedOrigin != null && tool.region != _selectedOrigin) {
+        return false;
+      }
+      if (_selectedEra != null && tool.era != _selectedEra) {
+        return false;
+      }
+      if (_selectedMaterial != null &&
+          !tool.materials.contains(_selectedMaterial)) {
+        return false;
+      }
+      if (_selectedUsage != null && tool.purpose != _selectedUsage) {
         return false;
       }
       return tool.matchesQuery(_query);
@@ -61,10 +80,18 @@ class _CatalogScreenState extends State<CatalogScreen> {
     return results;
   }
 
+  int get _activeFacetCount {
+    var count = 0;
+    if (_selectedCategory != null) count++;
+    if (_selectedOrigin != null) count++;
+    if (_selectedEra != null) count++;
+    if (_selectedMaterial != null) count++;
+    if (_selectedUsage != null) count++;
+    return count;
+  }
+
   bool get _hasActiveFilters =>
-      _query.trim().isNotEmpty ||
-      _selectedCategory != null ||
-      _selectedOrigin != null;
+      _query.trim().isNotEmpty || _activeFacetCount > 0;
 
   void _clearAllFilters() {
     _searchController.clear();
@@ -72,7 +99,164 @@ class _CatalogScreenState extends State<CatalogScreen> {
       _query = '';
       _selectedCategory = null;
       _selectedOrigin = null;
+      _selectedEra = null;
+      _selectedMaterial = null;
+      _selectedUsage = null;
     });
+  }
+
+  void _openFilterSheet() {
+    CraftCategory? tempCategory = _selectedCategory;
+    String? tempOrigin = _selectedOrigin;
+    String? tempEra = _selectedEra;
+    String? tempMaterial = _selectedMaterial;
+    String? tempUsage = _selectedUsage;
+
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (context) {
+        return StatefulBuilder(
+          builder: (context, setSheetState) {
+            return SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'Filter Traditional Tools',
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleMedium
+                                ?.copyWith(fontWeight: FontWeight.w700),
+                          ),
+                          TextButton(
+                            onPressed: () {
+                              setSheetState(() {
+                                tempCategory = null;
+                                tempOrigin = null;
+                                tempEra = null;
+                                tempMaterial = null;
+                                tempUsage = null;
+                              });
+                            },
+                            child: const Text('Reset All'),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      _FilterDropdown<CraftCategory?>(
+                        label: 'Tool Type',
+                        icon: Icons.category_outlined,
+                        value: tempCategory,
+                        allLabel: 'All Tool Types',
+                        items: CraftCategory.values
+                            .map(
+                              (c) => DropdownMenuItem<CraftCategory?>(
+                                value: c,
+                                child: Text(c.label),
+                              ),
+                            )
+                            .toList(),
+                        onChanged: (v) => setSheetState(() => tempCategory = v),
+                      ),
+                      const SizedBox(height: 12),
+                      _FilterDropdown<String?>(
+                        label: 'Origin',
+                        icon: Icons.public_rounded,
+                        value: tempOrigin,
+                        allLabel: 'All Origins',
+                        items: _origins
+                            .map(
+                              (o) => DropdownMenuItem<String?>(
+                                value: o,
+                                child: Text(o, overflow: TextOverflow.ellipsis),
+                              ),
+                            )
+                            .toList(),
+                        onChanged: (v) => setSheetState(() => tempOrigin = v),
+                      ),
+                      const SizedBox(height: 12),
+                      _FilterDropdown<String?>(
+                        label: 'Era',
+                        icon: Icons.history_edu_rounded,
+                        value: tempEra,
+                        allLabel: 'All Eras',
+                        items: _eras
+                            .map(
+                              (e) => DropdownMenuItem<String?>(
+                                value: e,
+                                child: Text(e, overflow: TextOverflow.ellipsis),
+                              ),
+                            )
+                            .toList(),
+                        onChanged: (v) => setSheetState(() => tempEra = v),
+                      ),
+                      const SizedBox(height: 12),
+                      _FilterDropdown<String?>(
+                        label: 'Material',
+                        icon: Icons.layers_outlined,
+                        value: tempMaterial,
+                        allLabel: 'All Materials',
+                        items: _materials
+                            .map(
+                              (m) => DropdownMenuItem<String?>(
+                                value: m,
+                                child: Text(m, overflow: TextOverflow.ellipsis),
+                              ),
+                            )
+                            .toList(),
+                        onChanged: (v) => setSheetState(() => tempMaterial = v),
+                      ),
+                      const SizedBox(height: 12),
+                      _FilterDropdown<String?>(
+                        label: 'Usage',
+                        icon: Icons.build_circle_outlined,
+                        value: tempUsage,
+                        allLabel: 'All Usages',
+                        items: _usages
+                            .map(
+                              (u) => DropdownMenuItem<String?>(
+                                value: u,
+                                child: Text(u, overflow: TextOverflow.ellipsis),
+                              ),
+                            )
+                            .toList(),
+                        onChanged: (v) => setSheetState(() => tempUsage = v),
+                      ),
+                      const SizedBox(height: 18),
+                      SizedBox(
+                        width: double.infinity,
+                        child: FilledButton(
+                          onPressed: () {
+                            setState(() {
+                              _selectedCategory = tempCategory;
+                              _selectedOrigin = tempOrigin;
+                              _selectedEra = tempEra;
+                              _selectedMaterial = tempMaterial;
+                              _selectedUsage = tempUsage;
+                            });
+                            Navigator.of(context).pop();
+                          },
+                          child: const Text('Apply Filters'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
   }
 
   @override
@@ -80,6 +264,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final tools = _filteredTools;
+    final activeCount = _activeFacetCount;
 
     return Column(
       children: [
@@ -198,44 +383,22 @@ class _CatalogScreenState extends State<CatalogScreen> {
           child: Row(
             children: [
               Expanded(
-                child: DropdownButtonFormField<String?>(
-                  initialValue: _selectedOrigin,
-                  isExpanded: true,
-                  decoration: InputDecoration(
-                    isDense: true,
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 8,
+                child: OutlinedButton.icon(
+                  onPressed: _openFilterSheet,
+                  icon: const Icon(Icons.tune_rounded, size: 18),
+                  label: Text(
+                    activeCount > 0 ? 'Filters ($activeCount)' : 'Filters',
+                  ),
+                  style: OutlinedButton.styleFrom(
+                    alignment: Alignment.centerLeft,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 12,
                     ),
-                    prefixIcon: const Icon(Icons.public_rounded, size: 18),
-                    filled: true,
-                    fillColor: theme.cardTheme.color,
-                    border: OutlineInputBorder(
+                    shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(color: scheme.outline),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(color: scheme.outline),
                     ),
                   ),
-                  hint: const Text('All Origins'),
-                  items: [
-                    const DropdownMenuItem<String?>(
-                      value: null,
-                      child: Text('All Origins'),
-                    ),
-                    ..._origins.map(
-                      (origin) => DropdownMenuItem<String?>(
-                        value: origin,
-                        child: Text(
-                          origin,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                    ),
-                  ],
-                  onChanged: (value) => setState(() => _selectedOrigin = value),
                 ),
               ),
               const SizedBox(width: 8),
@@ -260,7 +423,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
                 child: Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 12,
-                    vertical: 10,
+                    vertical: 11,
                   ),
                   decoration: BoxDecoration(
                     color: theme.cardTheme.color,
@@ -287,6 +450,43 @@ class _CatalogScreenState extends State<CatalogScreen> {
             ],
           ),
         ),
+        if (_selectedOrigin != null ||
+            _selectedEra != null ||
+            _selectedMaterial != null ||
+            _selectedUsage != null)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  if (_selectedOrigin != null)
+                    InputChip(
+                      label: Text('Origin: $_selectedOrigin'),
+                      onDeleted: () => setState(() => _selectedOrigin = null),
+                    ),
+                  if (_selectedEra != null)
+                    InputChip(
+                      label: Text('Era: $_selectedEra'),
+                      onDeleted: () => setState(() => _selectedEra = null),
+                    ),
+                  if (_selectedMaterial != null)
+                    InputChip(
+                      label: Text('Material: $_selectedMaterial'),
+                      onDeleted: () =>
+                          setState(() => _selectedMaterial = null),
+                    ),
+                  if (_selectedUsage != null)
+                    InputChip(
+                      label: Text('Usage: $_selectedUsage'),
+                      onDeleted: () => setState(() => _selectedUsage = null),
+                    ),
+                ],
+              ),
+            ),
+          ),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
           child: Row(
@@ -334,6 +534,48 @@ class _CatalogScreenState extends State<CatalogScreen> {
   }
 }
 
+class _FilterDropdown<T> extends StatelessWidget {
+  const _FilterDropdown({
+    required this.label,
+    required this.icon,
+    required this.value,
+    required this.allLabel,
+    required this.items,
+    required this.onChanged,
+  });
+
+  final String label;
+  final IconData icon;
+  final T? value;
+  final String allLabel;
+  final List<DropdownMenuItem<T>> items;
+  final ValueChanged<T?> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return DropdownButtonFormField<T>(
+      initialValue: value,
+      isExpanded: true,
+      decoration: InputDecoration(
+        labelText: label,
+        prefixIcon: Icon(icon, size: 19),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
+        isDense: true,
+      ),
+      items: [
+        DropdownMenuItem<T>(
+          value: null,
+          child: Text(allLabel),
+        ),
+        ...items,
+      ],
+      onChanged: onChanged,
+    );
+  }
+}
+
 class _EmptyDirectoryState extends StatelessWidget {
   const _EmptyDirectoryState({required this.onReset});
 
@@ -364,7 +606,7 @@ class _EmptyDirectoryState extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Text(
-              'Try another name, craft category, origin, or purpose.',
+              'Try another name, tool type, origin, era, material, or usage.',
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: scheme.onSurfaceVariant,

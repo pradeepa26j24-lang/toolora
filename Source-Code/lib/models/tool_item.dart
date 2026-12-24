@@ -49,6 +49,7 @@ class ToolItem {
         localName.toLowerCase().contains(normalized) ||
         category.label.toLowerCase().contains(normalized) ||
         region.toLowerCase().contains(normalized) ||
+        era.toLowerCase().contains(normalized) ||
         purpose.toLowerCase().contains(normalized) ||
         summary.toLowerCase().contains(normalized) ||
         materials.any((m) => m.toLowerCase().contains(normalized)) ||
