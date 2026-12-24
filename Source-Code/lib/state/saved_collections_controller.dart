@@ -30,6 +30,16 @@ class SavedCollectionsController extends ChangeNotifier {
   final List<SavedFolder> _folders;
   final List<String> _recentlyViewedIds = <String>[];
   static const int _maxRecentItems = 10;
+  int _bestQuizScore = 0;
+
+  int get bestQuizScore => _bestQuizScore;
+
+  void recordQuizScore(int score) {
+    if (score > _bestQuizScore) {
+      _bestQuizScore = score;
+      notifyListeners();
+    }
+  }
 
   List<SavedFolder> get folders => List.unmodifiable(_folders);
 
