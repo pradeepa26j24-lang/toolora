@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [3c18128] - 2026-12-24 12:04:23 IST
+
+- **Progression**: `5bce629` --> `ca2d3b4` --> `3c18128`
+- **Old Commit Hash**: `5bce629`
+- **New Commit Hash**: `3c18128`
+- **Timestamp (IST)**: `2026-12-24 12:04:23 IST`
+- **Commit Message**: `feat(catalog): add purpose display, quick queries, and home search shortcut`
+
+### Progression Summary
+Added a direct search-bar shortcut on ExploreScreen that opens the Catalog directory tab from the Home screen.
+Updated ToolCard to display each tool's primary purpose directly in directory and browse listings.
+Added one-tap quick-query suggestion chips (Kanna, Weaving, Japan, Grinding) in CatalogScreen for name, category, origin, and purpose discovery.
+Wired the Home-to-Catalog navigation callback in HomeShell.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-24__10-45-05.log remains the latest keylogger session file in setup/keylogger/Windows/logs/.
+No new keystrokes were appended since the initial PROMPT.md session, while the prompt requested the searchable directory by name, category, origin, or purpose.
+The committed changes refine directory discoverability and surface tool purpose directly in the UI.
+
+---
+
 ## [5bce629] - 2026-12-24 11:42:08 IST
 
 - **Progression**: `006d286` --> `0b6ab73` --> `5bce629`
