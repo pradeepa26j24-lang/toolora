@@ -84,6 +84,53 @@ class LearningMaterialDetailScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 18),
+          _ArticleSectionCard(
+            icon: Icons.handyman_outlined,
+            title: 'How It Is Made',
+            accent: accent,
+            body: material.howItIsMade,
+          ),
+          const SizedBox(height: 14),
+          _ArticleSectionCard(
+            icon: Icons.build_circle_outlined,
+            title: 'How It Is Used',
+            accent: scheme.secondary,
+            body: material.howItIsUsed,
+          ),
+          if (material.craftsmanNote != null) ...[
+            const SizedBox(height: 14),
+            Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: scheme.tertiaryContainer.withValues(alpha: 0.45),
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(
+                  color: scheme.tertiary.withValues(alpha: 0.3),
+                ),
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(
+                    Icons.format_quote_rounded,
+                    color: scheme.tertiary,
+                    size: 20,
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      material.craftsmanNote!,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        fontStyle: FontStyle.italic,
+                        height: 1.45,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+          const SizedBox(height: 14),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -180,6 +227,53 @@ class LearningMaterialDetailScreen extends StatelessWidget {
             ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+class _ArticleSectionCard extends StatelessWidget {
+  const _ArticleSectionCard({
+    required this.icon,
+    required this.title,
+    required this.accent,
+    required this.body,
+  });
+
+  final IconData icon;
+  final String title;
+  final Color accent;
+  final String body;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(icon, size: 20, color: accent),
+                const SizedBox(width: 8),
+                Text(
+                  title,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Text(
+              body,
+              style: theme.textTheme.bodyMedium?.copyWith(height: 1.55),
+            ),
+          ],
+        ),
       ),
     );
   }

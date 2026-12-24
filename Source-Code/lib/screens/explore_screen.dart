@@ -246,7 +246,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
         ),
         const SizedBox(height: 2),
         Text(
-          'Field guides, workshop notes, and heritage essays',
+          'Short educational articles on how tools are made and used',
           style: theme.textTheme.bodySmall?.copyWith(
             color: scheme.onSurfaceVariant,
           ),

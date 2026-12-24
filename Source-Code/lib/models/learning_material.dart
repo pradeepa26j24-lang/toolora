@@ -39,8 +39,11 @@ class LearningMaterial {
     required this.category,
     required this.durationLabel,
     required this.summary,
+    required this.howItIsMade,
+    required this.howItIsUsed,
     required this.keyTakeaways,
     required this.relatedToolIds,
+    this.craftsmanNote,
   });
 
   final String id;
@@ -49,6 +52,9 @@ class LearningMaterial {
   final CraftCategory category;
   final String durationLabel;
   final String summary;
+  final String howItIsMade;
+  final String howItIsUsed;
   final List<String> keyTakeaways;
   final List<String> relatedToolIds;
+  final String? craftsmanNote;
 }

@@ -21,6 +21,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    expect(find.text('How It Is Made'), findsOneWidget);
+    expect(find.text('How It Is Used'), findsOneWidget);
     expect(find.text('Key Takeaways'), findsOneWidget);
     expect(find.text('Featured Tools in This Guide'), findsOneWidget);
   });
