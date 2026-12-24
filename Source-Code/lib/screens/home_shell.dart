@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../widgets/responsive_layout.dart';
+import '../widgets/toolora_app_icon.dart';
 import 'catalog_screen.dart';
 import 'explore_screen.dart';
 import 'profile_screen.dart';
+import 'regions_screen.dart';
 import 'saved_screen.dart';
 
 /// Top-level adaptive navigation shell for Toolora supporting
@@ -29,23 +31,14 @@ class HomeShell extends StatefulWidget {
 class _HomeShellState extends State<HomeShell> {
   int _currentIndex = 0;
 
-  static const List<_TabPlaceholder> _placeholders = [
-    _TabPlaceholder(
-      icon: Icons.public_rounded,
-      title: 'Cultural Regions',
-      subtitle:
-          'Explore traditional toolmaking heritage across world regions.',
-    ),
-  ];
-
   Widget _buildBody() {
     final content = switch (_currentIndex) {
       0 => ExploreScreen(
           onOpenCatalog: () => setState(() => _currentIndex = 1),
         ),
       1 => const CatalogScreen(),
-      3 => const SavedScreen(),
-      _ => _PlaceholderView(data: _placeholders.first),
+      2 => const RegionsScreen(),
+      _ => const SavedScreen(),
     };
     return ResponsiveContentFrame(child: content);
   }
@@ -59,20 +52,30 @@ class _HomeShellState extends State<HomeShell> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        title: Row(
           children: [
-            Text(
-              'Toolora',
-              style: theme.textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.w800,
-                letterSpacing: -0.3,
-              ),
-            ),
-            Text(
-              'Living archive of traditional craft',
-              style: theme.textTheme.labelSmall?.copyWith(
-                color: scheme.onSurfaceVariant,
+            const TooloraAppIcon(size: 34),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Toolora',
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: -0.3,
+                    ),
+                  ),
+                  Text(
+                    'Living archive of traditional craft',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
               ),
             ),
           ],
@@ -152,96 +155,40 @@ class _HomeShellState extends State<HomeShell> {
           : _buildBody(),
       bottomNavigationBar: isWide
           ? null
-          : NavigationBar(
-              selectedIndex: _currentIndex,
-              onDestinationSelected: (index) =>
-                  setState(() => _currentIndex = index),
-              destinations: const [
-                NavigationDestination(
-                  icon: Icon(Icons.explore_outlined),
-                  selectedIcon: Icon(Icons.explore_rounded),
-                  label: 'Explore',
-                ),
-                NavigationDestination(
-                  icon: Icon(Icons.menu_book_outlined),
-                  selectedIcon: Icon(Icons.menu_book_rounded),
-                  label: 'Catalog',
-                ),
-                NavigationDestination(
-                  icon: Icon(Icons.public_outlined),
-                  selectedIcon: Icon(Icons.public_rounded),
-                  label: 'Regions',
-                ),
-                NavigationDestination(
-                  icon: Icon(Icons.bookmark_outline_rounded),
-                  selectedIcon: Icon(Icons.bookmark_rounded),
-                  label: 'Saved',
-                ),
-              ],
-            ),
-    );
-  }
-}
-
-class _TabPlaceholder {
-  const _TabPlaceholder({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-  });
-
-  final IconData icon;
-  final String title;
-  final String subtitle;
-}
-
-class _PlaceholderView extends StatelessWidget {
-  const _PlaceholderView({required this.data});
-
-  final _TabPlaceholder data;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 68,
-              height: 68,
+          : DecoratedBox(
               decoration: BoxDecoration(
-                color: scheme.primaryContainer,
-                borderRadius: BorderRadius.circular(20),
+                border: Border(
+                  top: BorderSide(color: scheme.outline, width: 1),
+                ),
               ),
-              child: Icon(
-                data.icon,
-                size: 32,
-                color: scheme.onPrimaryContainer,
+              child: NavigationBar(
+                selectedIndex: _currentIndex,
+                onDestinationSelected: (index) =>
+                    setState(() => _currentIndex = index),
+                destinations: const [
+                  NavigationDestination(
+                    icon: Icon(Icons.explore_outlined),
+                    selectedIcon: Icon(Icons.explore_rounded),
+                    label: 'Explore',
+                  ),
+                  NavigationDestination(
+                    icon: Icon(Icons.menu_book_outlined),
+                    selectedIcon: Icon(Icons.menu_book_rounded),
+                    label: 'Catalog',
+                  ),
+                  NavigationDestination(
+                    icon: Icon(Icons.public_outlined),
+                    selectedIcon: Icon(Icons.public_rounded),
+                    label: 'Regions',
+                  ),
+                  NavigationDestination(
+                    icon: Icon(Icons.bookmark_outline_rounded),
+                    selectedIcon: Icon(Icons.bookmark_rounded),
+                    label: 'Saved',
+                  ),
+                ],
               ),
             ),
-            const SizedBox(height: 16),
-            Text(
-              data.title,
-              style: theme.textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              data.subtitle,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: scheme.onSurfaceVariant,
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

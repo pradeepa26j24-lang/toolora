@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'screens/home_shell.dart';
 import 'screens/onboarding_screen.dart';
+import 'screens/splash_screen.dart';
 import 'services/offline_storage_service.dart';
 import 'state/saved_collections_controller.dart';
 import 'theme/app_theme.dart';
@@ -11,9 +12,11 @@ class TooloraApp extends StatefulWidget {
   const TooloraApp({
     super.key,
     this.showOnboarding = false,
+    this.showSplash = false,
   });
 
   final bool showOnboarding;
+  final bool showSplash;
 
   @override
   State<TooloraApp> createState() => _TooloraAppState();
@@ -22,6 +25,7 @@ class TooloraApp extends StatefulWidget {
 class _TooloraAppState extends State<TooloraApp> {
   ThemeMode _themeMode = ThemeMode.light;
   bool _largeText = false;
+  late bool _showSplash = widget.showSplash;
   late bool _showOnboarding = widget.showOnboarding;
   final SavedCollectionsController _savedController =
       SavedCollectionsController(storage: OfflineStorageService());
@@ -51,6 +55,24 @@ class _TooloraAppState extends State<TooloraApp> {
 
   @override
   Widget build(BuildContext context) {
+    final Widget home;
+    if (_showSplash) {
+      home = SplashScreen(
+        onFinished: () => setState(() => _showSplash = false),
+      );
+    } else if (_showOnboarding) {
+      home = OnboardingScreen(
+        onComplete: () => setState(() => _showOnboarding = false),
+      );
+    } else {
+      home = HomeShell(
+        isDarkMode: _themeMode == ThemeMode.dark,
+        onToggleTheme: _toggleTheme,
+        isLargeText: _largeText,
+        onToggleLargeText: _toggleLargeText,
+      );
+    }
+
     return SavedCollectionsScope(
       controller: _savedController,
       child: MaterialApp(
@@ -71,16 +93,7 @@ class _TooloraAppState extends State<TooloraApp> {
             child: child,
           );
         },
-        home: _showOnboarding
-            ? OnboardingScreen(
-                onComplete: () => setState(() => _showOnboarding = false),
-              )
-            : HomeShell(
-                isDarkMode: _themeMode == ThemeMode.dark,
-                onToggleTheme: _toggleTheme,
-                isLargeText: _largeText,
-                onToggleLargeText: _toggleLargeText,
-              ),
+        home: home,
       ),
     );
   }
