@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [14b36bb] - 2026-12-31 15:36:00 IST
+
+- **Progression**: `97e887d` --> `569de51` --> `14b36bb`
+- **Old Commit Hash**: `97e887d`
+- **New Commit Hash**: `14b36bb`
+- **Timestamp (IST)**: `2026-12-31 15:36:00 IST`
+- **Commit Message**: `ci(android): add GitHub Actions workflow to build and upload release APK`
+
+### Progression Summary
+Added .github/workflows/build-apk.yml to run flutter pub get, flutter analyze, flutter test, and flutter build apk --release on ubuntu-latest.
+Configured actions/upload-artifact@v4 to publish Source-Code/build/app/outputs/flutter-apk/app-release.apk as the downloadable toolora-release-apk artifact.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__10-32-59.log exists in the logs directory and remains empty (0 bytes).
+No keystroke activity was recorded for this checkpoint.
+
+---
+
 ## [97e887d] - 2026-12-31 15:29:00 IST
 
 - **Progression**: `f530920` --> `eea069f` --> `97e887d`
