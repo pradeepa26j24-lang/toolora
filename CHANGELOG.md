@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [7fe9fea] - 2026-12-31 13:10:00 IST
+
+- **Progression**: `e9b8246` --> `6a2eeb3` --> `7fe9fea`
+- **Old Commit Hash**: `e9b8246`
+- **New Commit Hash**: `7fe9fea`
+- **Timestamp (IST)**: `2026-12-31 13:10:00 IST`
+- **Commit Message**: `feat(storage): persist login details, login status, and saved tools with SharedPreferences`
+
+### Progression Summary
+Extended UserProfileService in lib/services/user_profile_service.dart with SharedPreferences persistence for login status (isLoggedIn), name, email, bio, dark mode, and notification settings.
+Updated main.dart to load UserProfileService and FavoritesService on startup, and updated SplashScreen to route directly to MainShell when logged in.
+Updated LoginScreen, RegisterScreen, and ProfileScreen logout to persist session state, and verified persistence in widget_test.dart (flutter analyze: 0 issues, flutter test: 19/19 passed).
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__10-32-59.log exists in the logs directory and remains empty (0 bytes).
+No keystroke activity was recorded for this checkpoint.
+
+---
+
 ## [e9b8246] - 2026-12-31 13:04:00 IST
 
 - **Progression**: `4c17fab` --> `0427779` --> `e9b8246`
