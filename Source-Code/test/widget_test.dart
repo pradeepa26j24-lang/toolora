@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:toolora/app.dart';
 import 'package:toolora/core/data/traditional_tools_data.dart';
+import 'package:toolora/models/traditional_tool.dart';
 import 'package:toolora/screens/explore_screen.dart';
 import 'package:toolora/screens/home_screen.dart';
 import 'package:toolora/screens/login_screen.dart';
@@ -359,5 +360,51 @@ void main() {
     await tester.tap(find.byKey(const Key('profile_logout_button')));
     await tester.pumpAndSettle();
     expect(find.text('Login'), findsOneWidget);
+  });
+
+  testWidgets('ToolIllustration renders loading indicator and placeholder fallback',
+      (tester) async {
+    final sample = TraditionalToolsData.tools.first;
+    final emptyUrlTool = TraditionalTool(
+      id: sample.id,
+      name: sample.name,
+      category: sample.category,
+      region: sample.region,
+      description: sample.description,
+      primaryUse: sample.primaryUse,
+      materials: sample.materials,
+      users: sample.users,
+      imageUrl: '',
+      icon: sample.icon,
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Column(
+            children: [
+              ToolIllustration(tool: sample, size: 140),
+              ToolIllustration(tool: emptyUrlTool, size: 140),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    await tester.pump();
+
+    // Both empty-URL and offline/error network images render the placeholder safely
+    expect(find.byType(ToolIllustration), findsNWidgets(2));
+    expect(find.text(sample.category), findsNWidgets(2));
+
+    // Verify loadingBuilder returns a CircularProgressIndicator while chunks load
+    final image = tester.widget<Image>(find.byType(Image));
+    final loadingWidget = image.loadingBuilder!(
+      tester.element(find.byType(Image)),
+      const SizedBox.shrink(),
+      const ImageChunkEvent(cumulativeBytesLoaded: 50, expectedTotalBytes: 100),
+    );
+    await tester.pumpWidget(MaterialApp(home: Scaffold(body: loadingWidget)));
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
   });
 }
