@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c6eec30] - 2026-12-31 11:58:00 IST
+
+- **Progression**: `2b7b2e9` --> `8015c66` --> `c6eec30`
+- **Old Commit Hash**: `2b7b2e9`
+- **New Commit Hash**: `c6eec30`
+- **Timestamp (IST)**: `2026-12-31 11:58:00 IST`
+- **Commit Message**: `feat(favorites): add heart button and FavoritesService to save and unsave tools`
+
+### Progression Summary
+Added FavoritesService in lib/services/favorites_service.dart with SharedPreferences persistence and ChangeNotifier reactivity.
+Created FavoriteHeartButton in lib/widgets/favorite_heart_button.dart and added it to HomeScreen, ExploreScreen, CategoryToolsScreen, and ToolDetailScreen.
+Updated SavedScreen to list saved favorite tools and allow unsaving, verified with flutter analyze (0 issues) and flutter test (12/12 passed).
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__10-32-59.log exists in the logs directory and remains empty (0 bytes).
+No keystroke activity was recorded for this checkpoint.
+
+---
+
 ## [2b7b2e9] - 2026-12-31 11:48:00 IST
 
 - **Progression**: `645309e` --> `5ff34c1` --> `2b7b2e9`
