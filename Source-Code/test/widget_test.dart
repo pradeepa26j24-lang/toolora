@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:toolora/app.dart';
 import 'package:toolora/screens/home_screen.dart';
 import 'package:toolora/screens/login_screen.dart';
+import 'package:toolora/screens/main_shell.dart';
 import 'package:toolora/screens/register_screen.dart';
 
 void main() {
@@ -103,5 +104,29 @@ void main() {
 
     expect(find.text("Potter's Flywheel"), findsOneWidget);
     expect(find.text('Hand Sickle'), findsNothing);
+  });
+
+  testWidgets('MainShell switches between Home, Explore, Saved, and Profile',
+      (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: MainShell()),
+    );
+
+    expect(find.text('Home'), findsOneWidget);
+    expect(find.text('Explore'), findsOneWidget);
+    expect(find.text('Saved'), findsOneWidget);
+    expect(find.text('Profile'), findsOneWidget);
+
+    await tester.tap(find.text('Explore'));
+    await tester.pumpAndSettle();
+    expect(find.text('Explore Tools'), findsOneWidget);
+
+    await tester.tap(find.text('Saved'));
+    await tester.pumpAndSettle();
+    expect(find.text('Saved Tools'), findsOneWidget);
+
+    await tester.tap(find.text('Profile'));
+    await tester.pumpAndSettle();
+    expect(find.text('Toolora Explorer'), findsOneWidget);
   });
 }
