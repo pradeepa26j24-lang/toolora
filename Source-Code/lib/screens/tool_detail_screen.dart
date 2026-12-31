@@ -6,6 +6,7 @@ import '../theme/app_theme.dart';
 import '../widgets/favorite_heart_button.dart';
 import '../widgets/tool_illustration.dart';
 import '../widgets/toolora_card.dart';
+import 'tool_gallery_screen.dart';
 
 class ToolDetailScreen extends StatelessWidget {
   const ToolDetailScreen({
@@ -30,11 +31,61 @@ class ToolDetailScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
         children: [
-          ToolIllustration(
-            tool: tool,
-            width: double.infinity,
-            height: 230,
-            borderRadius: 24,
+          GestureDetector(
+            key: const Key('detail_image_fullscreen_trigger'),
+            onTap: () {
+              final index = TraditionalToolsData.tools.indexOf(tool);
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => ToolGalleryScreen(
+                    initialIndex: index < 0 ? 0 : index,
+                  ),
+                ),
+              );
+            },
+            child: Stack(
+              children: [
+                ToolIllustration(
+                  tool: tool,
+                  width: double.infinity,
+                  height: 230,
+                  borderRadius: 24,
+                ),
+                Positioned(
+                  right: 12,
+                  bottom: 12,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.darkBg.withValues(alpha: 0.72),
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.zoom_out_map_rounded,
+                          color: AppColors.cream,
+                          size: 16,
+                        ),
+                        SizedBox(width: 6),
+                        Text(
+                          'Fullscreen & Zoom',
+                          style: TextStyle(
+                            color: AppColors.cream,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: 18),
           Wrap(

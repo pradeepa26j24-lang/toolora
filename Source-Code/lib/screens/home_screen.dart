@@ -9,6 +9,7 @@ import '../widgets/favorite_heart_button.dart';
 import '../widgets/tool_illustration.dart';
 import '../widgets/toolora_card.dart';
 import 'tool_detail_screen.dart';
+import 'tool_gallery_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -66,6 +67,18 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ),
         actions: [
+          IconButton(
+            key: const Key('home_gallery_button'),
+            tooltip: 'Open Photo Gallery',
+            icon: const Icon(Icons.photo_library_outlined),
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const ToolGalleryScreen(),
+                ),
+              );
+            },
+          ),
           Padding(
             padding: const EdgeInsets.only(right: 16),
             child: Chip(

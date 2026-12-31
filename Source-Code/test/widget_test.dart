@@ -8,6 +8,7 @@ import 'package:toolora/screens/home_screen.dart';
 import 'package:toolora/screens/login_screen.dart';
 import 'package:toolora/screens/main_shell.dart';
 import 'package:toolora/screens/register_screen.dart';
+import 'package:toolora/screens/tool_gallery_screen.dart';
 import 'package:toolora/services/favorites_service.dart';
 import 'package:toolora/services/tool_search_service.dart';
 import 'package:toolora/widgets/tool_illustration.dart';
@@ -254,5 +255,23 @@ void main() {
     await tester.tap(find.byKey(const Key('heart_button_aruval-sickle')));
     await tester.pumpAndSettle();
     expect(find.text('No saved tools yet'), findsOneWidget);
+  });
+
+  testWidgets('ToolGalleryScreen displays fullscreen photo and zoom controls',
+      (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: ToolGalleryScreen()),
+    );
+
+    expect(find.byType(InteractiveViewer), findsOneWidget);
+    expect(find.textContaining('1.0x'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('gallery_zoom_in')));
+    await tester.pump();
+    expect(find.textContaining('1.5x'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('gallery_zoom_reset')));
+    await tester.pump();
+    expect(find.textContaining('1.0x'), findsOneWidget);
   });
 }
