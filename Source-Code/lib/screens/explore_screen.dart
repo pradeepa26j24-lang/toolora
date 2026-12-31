@@ -14,14 +14,10 @@ class ExploreScreen extends StatefulWidget {
 class _ExploreScreenState extends State<ExploreScreen> {
   String _selectedCategory = 'All';
 
-  List<String> get _categories {
-    final cats = TraditionalToolsData.tools
-        .map((t) => t.category)
-        .toSet()
-        .toList()
-      ..sort();
-    return ['All', ...cats];
-  }
+  List<String> get _categories => [
+        'All',
+        ...TraditionalToolsData.categories.map((c) => c.name),
+      ];
 
   @override
   Widget build(BuildContext context) {
@@ -40,6 +36,63 @@ class _ExploreScreenState extends State<ExploreScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
         children: [
+          Text(
+            'Categories',
+            style: theme.textTheme.titleLarge,
+          ),
+          const SizedBox(height: 10),
+          SizedBox(
+            height: 104,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              itemCount: TraditionalToolsData.categories.length,
+              separatorBuilder: (_, _) => const SizedBox(width: 12),
+              itemBuilder: (context, index) {
+                final category = TraditionalToolsData.categories[index];
+                final isSelected = _selectedCategory == category.name;
+                return SizedBox(
+                  width: 148,
+                  child: TooloraCard(
+                    padding: const EdgeInsets.all(14),
+                    backgroundColor: isSelected
+                        ? theme.colorScheme.primary
+                        : (isDark ? AppColors.darkCard : AppColors.creamCard),
+                    borderColor: isSelected ? Colors.transparent : null,
+                    onTap: () {
+                      setState(() {
+                        _selectedCategory =
+                            isSelected ? 'All' : category.name;
+                      });
+                    },
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Icon(
+                          category.icon,
+                          color: isSelected
+                              ? theme.colorScheme.onPrimary
+                              : theme.colorScheme.primary,
+                        ),
+                        Text(
+                          category.name,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontSize: 14,
+                            color: isSelected
+                                ? theme.colorScheme.onPrimary
+                                : null,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 16),
           SizedBox(
             height: 40,
             child: ListView.separated(

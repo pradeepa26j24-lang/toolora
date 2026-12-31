@@ -2,6 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:toolora/app.dart';
+import 'package:toolora/core/data/traditional_tools_data.dart';
+import 'package:toolora/screens/explore_screen.dart';
 import 'package:toolora/screens/home_screen.dart';
 import 'package:toolora/screens/login_screen.dart';
 import 'package:toolora/screens/main_shell.dart';
@@ -128,5 +130,23 @@ void main() {
     await tester.tap(find.text('Profile'));
     await tester.pumpAndSettle();
     expect(find.text('Toolora Explorer'), findsOneWidget);
+  });
+
+  testWidgets('ExploreScreen lists all 6 tool categories and filters',
+      (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: ExploreScreen()),
+    );
+
+    expect(TraditionalToolsData.categories.length, 6);
+    expect(find.text('Agriculture'), findsWidgets);
+    expect(find.text('Cooking'), findsWidgets);
+    expect(find.text('Carpentry'), findsWidgets);
+    expect(find.text('Blacksmith'), findsWidgets);
+
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Blacksmith'));
+    await tester.pump();
+    expect(find.text('Forging Anvil & Tongs'), findsOneWidget);
+    expect(find.text('Hand Sickle'), findsNothing);
   });
 }
