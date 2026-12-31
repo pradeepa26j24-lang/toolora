@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [76e40a0] - 2026-12-31 12:38:00 IST
+
+- **Progression**: `5f05704` --> `bf4effd` --> `76e40a0`
+- **Old Commit Hash**: `5f05704`
+- **New Commit Hash**: `76e40a0`
+- **Timestamp (IST)**: `2026-12-31 12:38:00 IST`
+- **Commit Message**: `feat(about): add About Toolora page explaining app purpose and traditional heritage`
+
+### Progression Summary
+Created AboutTooloraScreen in lib/screens/about_toolora_screen.dart explaining Toolora's purpose, why traditional heritage matters, and what users can explore.
+Linked the "About Toolora" tile in ProfileScreen to open AboutTooloraScreen.
+Added navigation and content assertions in widget_test.dart; verified with flutter analyze (0 issues) and flutter test (15/15 passed).
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__10-32-59.log exists in the logs directory and remains empty (0 bytes).
+No keystroke activity was recorded for this checkpoint.
+
+---
+
 ## [5f05704] - 2026-12-31 12:34:00 IST
 
 - **Progression**: `b769338` --> `a82b587` --> `5f05704`
