@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../services/user_profile_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/toolora_card.dart';
 import 'main_shell.dart';
@@ -33,6 +34,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
     if (!(_formKey.currentState?.validate() ?? false)) {
       return;
     }
+    UserProfileService.instance.updateProfile(
+      name: _nameController.text.trim(),
+      email: _emailController.text.trim(),
+    );
     Navigator.of(context).pushAndRemoveUntil(
       MaterialPageRoute<void>(builder: (_) => const MainShell()),
       (route) => false,

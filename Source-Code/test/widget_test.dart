@@ -8,11 +8,13 @@ import 'package:toolora/screens/explore_screen.dart';
 import 'package:toolora/screens/home_screen.dart';
 import 'package:toolora/screens/login_screen.dart';
 import 'package:toolora/screens/main_shell.dart';
+import 'package:toolora/screens/profile_screen.dart';
 import 'package:toolora/screens/register_screen.dart';
 import 'package:toolora/screens/saved_screen.dart';
 import 'package:toolora/screens/tool_gallery_screen.dart';
 import 'package:toolora/services/favorites_service.dart';
 import 'package:toolora/services/tool_search_service.dart';
+import 'package:toolora/services/user_profile_service.dart';
 import 'package:toolora/widgets/tool_illustration.dart';
 
 void main() {
@@ -117,6 +119,7 @@ void main() {
 
   testWidgets('MainShell switches between Home, Explore, Saved, and Profile',
       (tester) async {
+    UserProfileService.instance.resetForTest();
     await tester.pumpWidget(
       const MaterialApp(home: MainShell()),
     );
@@ -294,5 +297,30 @@ void main() {
     expect(find.text('Ammikallu (Flat Grinding Stone)'), findsOneWidget);
     expect(find.byType(ToolIllustration), findsNWidgets(2));
     expect(find.byKey(const Key('saved_view_gallery_button')), findsOneWidget);
+  });
+
+  testWidgets('ProfileScreen displays user info, settings, and edits profile',
+      (tester) async {
+    UserProfileService.instance.resetForTest();
+    await tester.pumpWidget(
+      const MaterialApp(home: ProfileScreen()),
+    );
+
+    expect(find.text('Toolora Explorer'), findsOneWidget);
+    expect(find.text('explorer@toolora.app'), findsOneWidget);
+    expect(find.text('Account Settings'), findsOneWidget);
+    expect(find.text('Dark Mode'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('profile_edit_button')));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(
+      find.byKey(const Key('edit_profile_name_field')),
+      'Kavya Artisan',
+    );
+    await tester.tap(find.byKey(const Key('edit_profile_save_button')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Kavya Artisan'), findsOneWidget);
   });
 }
