@@ -5,6 +5,7 @@ import '../services/favorites_service.dart';
 import '../services/user_profile_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/toolora_card.dart';
+import 'about_toolora_screen.dart';
 import 'login_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -155,14 +156,23 @@ class ProfileScreen extends StatelessWidget {
                     ),
                     const Divider(height: 1),
                     ListTile(
+                      key: const Key('profile_about_tile'),
                       leading: Icon(
                         Icons.info_outline_rounded,
                         color: theme.colorScheme.primary,
                       ),
                       title: const Text('About ${AppConstants.appName}'),
                       subtitle: const Text(
-                        'Version ${AppConstants.appVersion} • Discover Traditional Tools',
+                        'Version ${AppConstants.appVersion} • Heritage & Purpose',
                       ),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const AboutTooloraScreen(),
+                          ),
+                        );
+                      },
                     ),
                   ],
                 ),

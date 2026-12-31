@@ -322,5 +322,13 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Kavya Artisan'), findsOneWidget);
+
+    await tester.drag(find.byType(ListView), const Offset(0, -250));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('profile_about_tile')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Our Purpose'), findsOneWidget);
+    expect(find.text('Why Traditional Heritage Matters'), findsOneWidget);
   });
 }
