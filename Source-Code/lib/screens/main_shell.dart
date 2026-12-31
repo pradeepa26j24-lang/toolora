@@ -16,22 +16,21 @@ class MainShell extends StatefulWidget {
 class _MainShellState extends State<MainShell> {
   int _selectedIndex = 0;
 
-  static const _screens = <Widget>[
-    HomeScreen(),
-    ExploreScreen(),
-    SavedScreen(),
-    ProfileScreen(),
-  ];
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
+    final screens = <Widget>[
+      HomeScreen(onExploreTap: () => setState(() => _selectedIndex = 1)),
+      const ExploreScreen(),
+      const SavedScreen(),
+      const ProfileScreen(),
+    ];
 
     return Scaffold(
       body: IndexedStack(
         index: _selectedIndex,
-        children: _screens,
+        children: screens,
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,

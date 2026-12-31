@@ -331,4 +331,33 @@ void main() {
     expect(find.text('Our Purpose'), findsOneWidget);
     expect(find.text('Why Traditional Heritage Matters'), findsOneWidget);
   });
+
+  testWidgets('All major navigation routes and buttons connect end-to-end',
+      (tester) async {
+    UserProfileService.instance.resetForTest();
+    await tester.pumpWidget(const MaterialApp(home: MainShell()));
+
+    // Home banner navigates to Explore tab
+    await tester.tap(find.text('Discover Traditional Tools'));
+    await tester.pumpAndSettle();
+    expect(find.text('Explore Tools'), findsOneWidget);
+
+    // Home gallery button opens ToolGalleryScreen
+    await tester.tap(find.text('Home'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('home_gallery_button')));
+    await tester.pumpAndSettle();
+    expect(find.byType(InteractiveViewer), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    // Profile logout returns to LoginScreen
+    await tester.tap(find.text('Profile'));
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(ListView), const Offset(0, -300));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('profile_logout_button')));
+    await tester.pumpAndSettle();
+    expect(find.text('Login'), findsOneWidget);
+  });
 }

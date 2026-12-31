@@ -12,7 +12,9 @@ import 'tool_detail_screen.dart';
 import 'tool_gallery_screen.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({super.key, this.onExploreTap});
+
+  final VoidCallback? onExploreTap;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -155,6 +157,7 @@ class _HomeScreenState extends State<HomeScreen> {
           TooloraCard(
             backgroundColor: theme.colorScheme.primary,
             borderColor: Colors.transparent,
+            onTap: widget.onExploreTap,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
