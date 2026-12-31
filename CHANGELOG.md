@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [a278aef] - 2026-12-31 11:16:00 IST
+
+- **Progression**: `4de9304` --> `0c25b51` --> `a278aef`
+- **Old Commit Hash**: `4de9304`
+- **New Commit Hash**: `a278aef`
+- **Timestamp (IST)**: `2026-12-31 11:16:00 IST`
+- **Commit Message**: `feat(nav): add bottom navigation with home, explore, saved, and profile tabs`
+
+### Progression Summary
+Added MainShell in lib/screens/main_shell.dart with a Material 3 NavigationBar switching between Home, Explore, Saved, and Profile tabs.
+Created ExploreScreen, SavedScreen, and ProfileScreen styled with Toolora's cream, beige, brown, and green rounded cards.
+Updated LoginScreen and RegisterScreen to navigate into MainShell and added tab-switching tests in widget_test.dart (flutter analyze: 0 issues, flutter test: 5/5 passed).
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__10-32-59.log exists in the logs directory and remains empty (0 bytes).
+No keystroke activity was recorded for this checkpoint.
+
+---
+
 ## [4de9304] - 2026-12-31 11:13:00 IST
 
 - **Progression**: `aaa3dc9` --> `35d1a91` --> `4de9304`
