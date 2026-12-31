@@ -207,6 +207,8 @@ void main() {
       expect(tool.materials.trim(), isNotEmpty);
       expect(tool.users.trim(), isNotEmpty);
       expect(tool.imageUrl.startsWith('https://'), isTrue);
+      expect(TraditionalToolsData.interestingFacts[tool.id], isNotNull);
+      expect(TraditionalToolsData.factFor(tool).trim(), isNotEmpty);
     }
   });
 
@@ -226,5 +228,8 @@ void main() {
     await tester.drag(find.byType(ListView), const Offset(0, -300));
     await tester.pumpAndSettle();
     expect(find.text('Traditional Uses'), findsOneWidget);
+    await tester.drag(find.byType(ListView), const Offset(0, -250));
+    await tester.pumpAndSettle();
+    expect(find.text('Interesting Fact'), findsOneWidget);
   });
 }

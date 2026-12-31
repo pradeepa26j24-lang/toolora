@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../core/data/traditional_tools_data.dart';
 import '../models/traditional_tool.dart';
 import '../theme/app_theme.dart';
 import '../widgets/tool_illustration.dart';
@@ -133,6 +134,35 @@ class ToolDetailScreen extends StatelessWidget {
                 Text(
                   'Primary Users: ${tool.users}',
                   style: theme.textTheme.bodyMedium,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+          TooloraCard(
+            backgroundColor:
+                isDark ? AppColors.darkGreenSoft : AppColors.greenSoft,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(
+                      Icons.lightbulb_outline_rounded,
+                      color: theme.colorScheme.primary,
+                      size: 20,
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      'Interesting Fact',
+                      style: theme.textTheme.titleMedium,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  TraditionalToolsData.factFor(tool),
+                  style: theme.textTheme.bodyLarge,
                 ),
               ],
             ),

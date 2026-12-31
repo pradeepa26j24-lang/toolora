@@ -389,4 +389,55 @@ abstract final class TraditionalToolsData {
 
   static List<TraditionalTool> get popularTools =>
       tools.where((tool) => tool.isPopular).toList(growable: false);
+
+  static const Map<String, String> interestingFacts = {
+    'aruval-sickle':
+        'Micro-serrations along an Aruval blade are hand-chiseled by a village smith so stalks are gripped and sliced without crushing the grain.',
+    'kalappai-plough':
+        'A traditional Kalappai leaves beneficial soil microbes undisturbed because it parts the earth gently rather than inverting deep subsoil.',
+    'kalaikottu-hoe':
+        'Its angled neck lets farmers weed tightly between narrow crop rows while keeping a natural wrist posture.',
+    'yetram-water-lift':
+        'An experienced Yetram operator uses body weight as a counter-balance, lifting hundreds of liters per hour without any fuel.',
+    'ammikallu-grinder':
+        'Rolling stone over granite keeps spices cool, preserving volatile essential oils that high-speed electric blades often burn off.',
+    'aatukal-grinder':
+        'The slow circular friction of an Aatukal traps tiny air pockets in lentil batter, making idlis noticeably softer.',
+    'manpanai-pot':
+        'Alkaline river clay naturally balances acidic ingredients like tamarind and tomatoes while imparting an earthy aroma.',
+    'ural-ulakkai':
+        'Rhythmic pounding in a stone Ural was historically accompanied by folk songs that paced community grain-dehusking.',
+    'uli-suththi':
+        'Traditional Chettinad houses built with Uli & Suththi joinery lock timber beams together with wooden pegs and zero iron nails.',
+    'randha-plane':
+        'Woodworkers tap the rear of the wooden Randha block with a mallet to adjust blade depth down to a fraction of a millimeter.',
+    'kai-arambam-saw':
+        'Unlike Western push saws, the Kai Arambam cuts on the pull stroke, allowing a thinner blade that wastes less timber.',
+    'patrai-anvil':
+        'A skilled blacksmith can judge iron temperature to within 50°C just by watching the glow shift from cherry red to straw yellow.',
+    'thuruthi-bellows':
+        'Twin leather chambers alternate smoothly so the charcoal bed receives a continuous, steady stream of oxygen.',
+    'kudam-hammer':
+        'The slight flex of a seasoned bamboo shaft absorbs shock before it reaches the smith’s elbows during hours of forging.',
+    'sakkaram-wheel':
+        'Once spun up with a bamboo rod, the heavy clay-and-stone rim of a Sakkaram holds enough momentum to shape several pots in one spin.',
+    'thattu-palagai':
+        'Beating clay between a wooden paddle and a smooth river pebble compresses pores, making water pots naturally leak-proof and cooling.',
+    'kuyavan-kambi':
+        'Twisted brass wire creates a micro-saw effect that slices wet clay cleanly off the wheel without warping the base.',
+    'kaliman-koodai':
+        'Potters often age wet clay in stone basins for days so natural fermentation improves plasticity and strength.',
+    'muram-basket':
+        'The raised three-sided rim of a Muram channels a light breeze to carry away lighter chaff while heavy grains drop straight back.',
+    'kuthuvilakku-lamp':
+        'Lighting a brass Kuthuvilakku with sesame oil produces a steady, low-soot flame valued for indoor evening illumination.',
+    'thookku-chatti':
+        'Traditional tin-lining (kalai) prevents acidic buttermilk or curries from reacting with brass while keeping contents cool.',
+    'olai-koodai':
+        'Palmyra palm fibers naturally resist moisture and allow airflow, keeping harvested vegetables fresh without plastic.',
+  };
+
+  static String factFor(TraditionalTool tool) =>
+      interestingFacts[tool.id] ??
+      'Crafted from locally sourced natural materials for generations of sustainable daily use.';
 }
