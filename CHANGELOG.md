@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [4c17fab] - 2026-12-31 12:51:00 IST
+
+- **Progression**: `f143df5` --> `ad4cb94` --> `4c17fab`
+- **Old Commit Hash**: `f143df5`
+- **New Commit Hash**: `4c17fab`
+- **Timestamp (IST)**: `2026-12-31 12:51:00 IST`
+- **Commit Message**: `feat(media): add image loading progress indicator, error handling, and placeholders`
+
+### Progression Summary
+Enhanced ToolIllustration in lib/widgets/tool_illustration.dart with _LoadingPlaceholder (showing determinate or indeterminate CircularProgressIndicator) and _ImagePlaceholder (showing vector artwork and category label on large frames).
+Added empty-URL guard and errorBuilder fallback handling so offline or failed images render clean placeholders without emojis.
+Added loading and placeholder tests in widget_test.dart; verified with flutter analyze (0 issues) and flutter test (17/17 passed).
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__10-32-59.log exists in the logs directory and remains empty (0 bytes).
+No keystroke activity was recorded for this checkpoint.
+
+---
+
 ## [f143df5] - 2026-12-31 12:41:00 IST
 
 - **Progression**: `76e40a0` --> `a27dbc7` --> `f143df5`
