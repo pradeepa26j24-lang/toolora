@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [645309e] - 2026-12-31 11:43:00 IST
+
+- **Progression**: `a182197` --> `2f4477e` --> `645309e`
+- **Old Commit Hash**: `a182197`
+- **New Commit Hash**: `645309e`
+- **Timestamp (IST)**: `2026-12-31 11:43:00 IST`
+- **Commit Message**: `feat(details): add individual tool detail pages with large photos, descriptions, history, and traditional uses`
+
+### Progression Summary
+Added ToolDetailScreen in lib/screens/tool_detail_screen.dart with a large 230px framed photograph, category and region chips, Description, History & Heritage, and Traditional Uses (including materials and primary users).
+Extended TraditionalTool with a history field and ToolIllustration with width/height/borderRadius support.
+Wired tool cards in HomeScreen, ExploreScreen, and CategoryToolsScreen to open ToolDetailScreen and verified with flutter analyze (0 issues) and flutter test (11/11 passed).
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__10-32-59.log exists in the logs directory and remains empty (0 bytes).
+No keystroke activity was recorded for this checkpoint.
+
+---
+
 ## [a182197] - 2026-12-31 11:35:00 IST
 
 - **Progression**: `0b00a4a` --> `6fcb2cd` --> `a182197`
