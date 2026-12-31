@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:toolora/app.dart';
+import 'package:toolora/screens/home_screen.dart';
 import 'package:toolora/screens/login_screen.dart';
 import 'package:toolora/screens/register_screen.dart';
 
@@ -42,7 +43,7 @@ void main() {
     await tester.tap(find.byKey(const Key('login_submit_button')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Tool Categories'), findsOneWidget);
+    expect(find.text('Popular Traditional Tools'), findsOneWidget);
   });
 
   testWidgets('RegisterScreen validates fields and creates account', (tester) async {
@@ -83,6 +84,24 @@ void main() {
     await tester.tap(submitButton);
     await tester.pumpAndSettle();
 
-    expect(find.text('Tool Categories'), findsOneWidget);
+    expect(find.text('Popular Traditional Tools'), findsOneWidget);
+  });
+
+  testWidgets('HomeScreen displays banner, popular tools, and filters search',
+      (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: HomeScreen()),
+    );
+
+    expect(find.text('Welcome back!'), findsOneWidget);
+    expect(find.text('Discover Traditional Tools'), findsOneWidget);
+    expect(find.text('Popular Traditional Tools'), findsOneWidget);
+    expect(find.text('Hand Sickle'), findsOneWidget);
+
+    await tester.enterText(find.byKey(const Key('home_search_field')), 'Pottery');
+    await tester.pump();
+
+    expect(find.text("Potter's Flywheel"), findsOneWidget);
+    expect(find.text('Hand Sickle'), findsNothing);
   });
 }
