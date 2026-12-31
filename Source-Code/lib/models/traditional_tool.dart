@@ -12,6 +12,8 @@ class TraditionalTool {
     required this.users,
     required this.imageUrl,
     required this.icon,
+    this.history =
+        'Crafted and refined across generations of Indian rural guilds, this traditional tool embodies centuries of local ecological wisdom and hand-forged durability.',
     this.isPopular = false,
   });
 
@@ -25,5 +27,6 @@ class TraditionalTool {
   final String users;
   final String imageUrl;
   final IconData icon;
+  final String history;
   final bool isPopular;
 }

@@ -1,0 +1,144 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../models/traditional_tool.dart';
+import '../theme/app_theme.dart';
+import '../widgets/tool_illustration.dart';
+import '../widgets/toolora_card.dart';
+
+class ToolDetailScreen extends StatelessWidget {
+  const ToolDetailScreen({
+    super.key,
+    required this.tool,
+  });
+
+  final TraditionalTool tool;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(tool.name),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+        children: [
+          ToolIllustration(
+            tool: tool,
+            width: double.infinity,
+            height: 230,
+            borderRadius: 24,
+          ),
+          const SizedBox(height: 18),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              Chip(
+                label: Text(tool.category),
+                backgroundColor:
+                    isDark ? AppColors.darkGreenSoft : AppColors.greenSoft,
+                labelStyle: TextStyle(
+                  color: theme.colorScheme.primary,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              Chip(
+                label: Text(tool.region),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          Text(
+            tool.name,
+            style: theme.textTheme.headlineSmall,
+          ),
+          const SizedBox(height: 16),
+          TooloraCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Description',
+                  style: theme.textTheme.titleMedium,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  tool.description,
+                  style: theme.textTheme.bodyLarge,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+          TooloraCard(
+            backgroundColor: isDark ? AppColors.darkBeige : AppColors.beige,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(
+                      Icons.history_edu_rounded,
+                      color: theme.colorScheme.primary,
+                      size: 20,
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      'History & Heritage',
+                      style: theme.textTheme.titleMedium,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  tool.history,
+                  style: theme.textTheme.bodyLarge,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+          TooloraCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(
+                      Icons.handyman_rounded,
+                      color: theme.colorScheme.primary,
+                      size: 20,
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      'Traditional Uses',
+                      style: theme.textTheme.titleMedium,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  tool.primaryUse,
+                  style: theme.textTheme.bodyLarge,
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  'Materials: ${tool.materials}',
+                  style: theme.textTheme.bodyMedium,
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Primary Users: ${tool.users}',
+                  style: theme.textTheme.bodyMedium,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

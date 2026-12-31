@@ -7,6 +7,7 @@ import '../services/tool_search_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/tool_illustration.dart';
 import '../widgets/toolora_card.dart';
+import 'tool_detail_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -234,7 +235,13 @@ class _HomeScreenState extends State<HomeScreen> {
                   backgroundColor:
                       isDark ? AppColors.darkCard : AppColors.creamCard,
                   padding: const EdgeInsets.all(16),
-                  onTap: () {},
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => ToolDetailScreen(tool: tool),
+                      ),
+                    );
+                  },
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [

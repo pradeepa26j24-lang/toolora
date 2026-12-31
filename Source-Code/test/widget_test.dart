@@ -209,4 +209,22 @@ void main() {
       expect(tool.imageUrl.startsWith('https://'), isTrue);
     }
   });
+
+  testWidgets('Tapping a tool opens ToolDetailScreen with history and uses',
+      (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: HomeScreen()),
+    );
+
+    await tester.drag(find.byType(ListView), const Offset(0, -300));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Aruval (Hand Sickle)'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Description'), findsOneWidget);
+    expect(find.text('History & Heritage'), findsOneWidget);
+    await tester.drag(find.byType(ListView), const Offset(0, -300));
+    await tester.pumpAndSettle();
+    expect(find.text('Traditional Uses'), findsOneWidget);
+  });
 }

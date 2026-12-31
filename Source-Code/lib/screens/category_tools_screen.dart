@@ -5,6 +5,7 @@ import '../models/tool_category.dart';
 import '../theme/app_theme.dart';
 import '../widgets/tool_illustration.dart';
 import '../widgets/toolora_card.dart';
+import 'tool_detail_screen.dart';
 
 class CategoryToolsScreen extends StatelessWidget {
   const CategoryToolsScreen({
@@ -71,6 +72,13 @@ class CategoryToolsScreen extends StatelessWidget {
               padding: const EdgeInsets.only(bottom: 14),
               child: TooloraCard(
                 padding: const EdgeInsets.all(16),
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => ToolDetailScreen(tool: tool),
+                    ),
+                  );
+                },
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [

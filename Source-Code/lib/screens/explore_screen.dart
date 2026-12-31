@@ -6,6 +6,7 @@ import '../theme/app_theme.dart';
 import '../widgets/tool_illustration.dart';
 import '../widgets/toolora_card.dart';
 import 'category_tools_screen.dart';
+import 'tool_detail_screen.dart';
 
 class ExploreScreen extends StatefulWidget {
   const ExploreScreen({super.key});
@@ -166,6 +167,13 @@ class _ExploreScreenState extends State<ExploreScreen> {
               padding: const EdgeInsets.only(bottom: 12),
               child: TooloraCard(
                 padding: const EdgeInsets.all(16),
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => ToolDetailScreen(tool: tool),
+                    ),
+                  );
+                },
                 child: Row(
                   children: [
                     ToolIllustration(tool: tool, size: 64),

@@ -8,10 +8,16 @@ class ToolIllustration extends StatelessWidget {
     super.key,
     required this.tool,
     this.size = 72,
+    this.width,
+    this.height,
+    this.borderRadius = 18,
   });
 
   final TraditionalTool tool;
   final double size;
+  final double? width;
+  final double? height;
+  final double borderRadius;
 
   @override
   Widget build(BuildContext context) {
@@ -19,13 +25,15 @@ class ToolIllustration extends StatelessWidget {
     final isDark = theme.brightness == Brightness.dark;
     final bgColor = isDark ? AppColors.darkGreenSoft : AppColors.greenSoft;
     final borderColor = isDark ? AppColors.darkBorder : AppColors.beigeBorder;
+    final resolvedWidth = width ?? size;
+    final resolvedHeight = height ?? size;
 
     return Container(
-      width: size,
-      height: size,
+      width: resolvedWidth,
+      height: resolvedHeight,
       decoration: BoxDecoration(
         color: bgColor,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(borderRadius),
         border: Border.all(color: borderColor),
       ),
       clipBehavior: Clip.antiAlias,
@@ -34,10 +42,18 @@ class ToolIllustration extends StatelessWidget {
         fit: BoxFit.cover,
         loadingBuilder: (context, child, loadingProgress) {
           if (loadingProgress == null) return child;
-          return _VectorFallback(tool: tool, size: size, isDark: isDark);
+          return _VectorFallback(
+            tool: tool,
+            size: resolvedHeight,
+            isDark: isDark,
+          );
         },
         errorBuilder: (context, error, stackTrace) {
-          return _VectorFallback(tool: tool, size: size, isDark: isDark);
+          return _VectorFallback(
+            tool: tool,
+            size: resolvedHeight,
+            isDark: isDark,
+          );
         },
       ),
     );
@@ -71,7 +87,7 @@ class _VectorFallback extends StatelessWidget {
         ),
         Icon(
           tool.icon,
-          size: size * 0.46,
+          size: (size * 0.44).clamp(22, 84),
           color: theme.colorScheme.primary,
         ),
       ],
