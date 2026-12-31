@@ -51,6 +51,18 @@ class FavoritesService extends ChangeNotifier {
     }
   }
 
+  Future<void> clearAll() async {
+    if (_favoriteIds.isEmpty) return;
+    _favoriteIds.clear();
+    notifyListeners();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.remove(_storageKey);
+    } catch (_) {
+      // Ignore storage errors in environments without platform channels.
+    }
+  }
+
   @visibleForTesting
   void clearForTest() {
     _favoriteIds.clear();

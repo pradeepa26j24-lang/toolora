@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:toolora/app.dart';
 import 'package:toolora/core/data/traditional_tools_data.dart';
@@ -8,12 +9,14 @@ import 'package:toolora/screens/home_screen.dart';
 import 'package:toolora/screens/login_screen.dart';
 import 'package:toolora/screens/main_shell.dart';
 import 'package:toolora/screens/register_screen.dart';
+import 'package:toolora/screens/saved_screen.dart';
 import 'package:toolora/screens/tool_gallery_screen.dart';
 import 'package:toolora/services/favorites_service.dart';
 import 'package:toolora/services/tool_search_service.dart';
 import 'package:toolora/widgets/tool_illustration.dart';
 
 void main() {
+  SharedPreferences.setMockInitialValues({});
   testWidgets('Toolora splash screen transitions to login screen', (tester) async {
     await tester.pumpWidget(const TooloraApp());
 
@@ -273,5 +276,23 @@ void main() {
     await tester.tap(find.byKey(const Key('gallery_zoom_reset')));
     await tester.pump();
     expect(find.textContaining('1.0x'), findsOneWidget);
+  });
+
+  testWidgets('SavedScreen displays favourite tools with pictures and gallery',
+      (tester) async {
+    FavoritesService.instance.clearForTest();
+    await FavoritesService.instance.toggleFavorite('aruval-sickle');
+    await FavoritesService.instance.toggleFavorite('ammikallu-grinder');
+
+    await tester.pumpWidget(
+      const MaterialApp(home: SavedScreen()),
+    );
+
+    expect(find.text('Saved Collection'), findsOneWidget);
+    expect(find.text('2 favourite tools'), findsOneWidget);
+    expect(find.text('Aruval (Hand Sickle)'), findsOneWidget);
+    expect(find.text('Ammikallu (Flat Grinding Stone)'), findsOneWidget);
+    expect(find.byType(ToolIllustration), findsNWidgets(2));
+    expect(find.byKey(const Key('saved_view_gallery_button')), findsOneWidget);
   });
 }
