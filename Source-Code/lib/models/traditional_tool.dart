@@ -8,6 +8,8 @@ class TraditionalTool {
     required this.region,
     required this.description,
     required this.primaryUse,
+    required this.materials,
+    required this.users,
     required this.icon,
     this.isPopular = false,
   });
@@ -18,6 +20,8 @@ class TraditionalTool {
   final String region;
   final String description;
   final String primaryUse;
+  final String materials;
+  final String users;
   final IconData icon;
   final bool isPopular;
 }

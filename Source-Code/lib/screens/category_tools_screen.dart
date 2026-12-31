@@ -108,6 +108,21 @@ class CategoryToolsScreen extends StatelessWidget {
                             tool.description,
                             style: theme.textTheme.bodyMedium,
                           ),
+                          const SizedBox(height: 8),
+                          Text(
+                            'Materials: ${tool.materials}',
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            'Users: ${tool.users}',
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              fontSize: 12,
+                            ),
+                          ),
                         ],
                       ),
                     ),

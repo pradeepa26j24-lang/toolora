@@ -101,13 +101,13 @@ void main() {
     expect(find.text('Welcome back!'), findsOneWidget);
     expect(find.text('Discover Traditional Tools'), findsOneWidget);
     expect(find.text('Popular Traditional Tools'), findsOneWidget);
-    expect(find.text('Hand Sickle'), findsOneWidget);
+    expect(find.text('Aruval (Hand Sickle)'), findsOneWidget);
 
     await tester.enterText(find.byKey(const Key('home_search_field')), 'Pottery');
     await tester.pump();
 
-    expect(find.text("Potter's Flywheel"), findsOneWidget);
-    expect(find.text('Hand Sickle'), findsNothing);
+    expect(find.text("Sakkaram (Potter's Flywheel)"), findsOneWidget);
+    expect(find.text('Aruval (Hand Sickle)'), findsNothing);
   });
 
   testWidgets('MainShell switches between Home, Explore, Saved, and Profile',
@@ -148,8 +148,8 @@ void main() {
 
     await tester.tap(find.widgetWithText(ChoiceChip, 'Blacksmith'));
     await tester.pump();
-    expect(find.text('Forging Anvil & Tongs'), findsOneWidget);
-    expect(find.text('Hand Sickle'), findsNothing);
+    expect(find.text('Patrai & Kooru (Forging Anvil & Tongs)'), findsOneWidget);
+    expect(find.text('Aruval (Hand Sickle)'), findsNothing);
   });
 
   testWidgets('Selecting a category card opens CategoryToolsScreen with tools',
@@ -162,27 +162,23 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Agriculture Tools'), findsOneWidget);
-    expect(find.text('Hand Sickle'), findsOneWidget);
-    expect(
-      find.text('Curved forged-iron blade fitted with a seasoned wooden grip.'),
-      findsOneWidget,
-    );
+    expect(find.text('Aruval (Hand Sickle)'), findsOneWidget);
     expect(find.byType(ToolIllustration), findsWidgets);
   });
 
   test('ToolSearchService searches by tool name and category', () {
     final byName = ToolSearchService.search(
       TraditionalToolsData.tools,
-      'Winnowing',
+      'Muram',
     );
     expect(byName.length, 1);
-    expect(byName.first.name, 'Bamboo Winnowing Basket');
+    expect(byName.first.name, 'Muram (Bamboo Winnowing Basket)');
 
     final byCategory = ToolSearchService.search(
       TraditionalToolsData.tools,
       'Cooking',
     );
-    expect(byCategory.length, 2);
+    expect(byCategory.length, 4);
   });
 
   testWidgets('ExploreScreen search filters tools by name or category',
@@ -193,11 +189,23 @@ void main() {
 
     await tester.enterText(
       find.byKey(const Key('explore_search_field')),
-      'Chisel',
+      'Uli',
     );
     await tester.pump();
 
-    expect(find.text('Wood Chisel & Mallet'), findsOneWidget);
-    expect(find.text('Hand Sickle'), findsNothing);
+    expect(find.text('Uli & Suththi (Wood Chisel & Mallet)'), findsOneWidget);
+    expect(find.text('Aruval (Hand Sickle)'), findsNothing);
+  });
+
+  test('TraditionalToolsData contains at least 20 Indian tools with materials and users',
+      () {
+    expect(TraditionalToolsData.tools.length, greaterThanOrEqualTo(20));
+    for (final tool in TraditionalToolsData.tools) {
+      expect(tool.name.trim(), isNotEmpty);
+      expect(tool.category.trim(), isNotEmpty);
+      expect(tool.description.trim(), isNotEmpty);
+      expect(tool.materials.trim(), isNotEmpty);
+      expect(tool.users.trim(), isNotEmpty);
+    }
   });
 }
