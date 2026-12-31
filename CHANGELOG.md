@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [97e887d] - 2026-12-31 15:29:00 IST
+
+- **Progression**: `f530920` --> `eea069f` --> `97e887d`
+- **Old Commit Hash**: `f530920`
+- **New Commit Hash**: `97e887d`
+- **Timestamp (IST)**: `2026-12-31 15:29:00 IST`
+- **Commit Message**: `chore(release): prepare Toolora v1.0.0 README and low-memory Gradle config`
+
+### Progression Summary
+Updated README.md with complete Toolora documentation including metadata, overview, objectives, end users, implemented features, technical stack, Mermaid architecture diagram, storage schemas, collections/rules, installation, APK build instructions, security practices, future enhancements, and contributions.
+Configured Source-Code/android/gradle.properties for low-memory builds (-Xmx1024m, -XX:+UseSerialGC, workers.max=1, daemon=false).
+Verified flutter analyze (0 issues) and flutter test (20/20 passed); flutter build apk --release failed during :app:compileFlutterBuildRelease due to host virtual memory exhaustion (DartWorker thread creation error 22 on 5 GB RAM host).
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__10-32-59.log exists in the logs directory and remains empty (0 bytes).
+No keystroke activity was recorded for this checkpoint.
+
+---
+
 ## [f530920] - 2026-12-31 13:15:00 IST
 
 - **Progression**: `7fe9fea` --> `64eb535` --> `f530920`
