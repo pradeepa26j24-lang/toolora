@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [cd0da3a] - 2026-12-31 11:06:00 IST
+
+- **Progression**: `fc8ac39` --> `3e07249` --> `cd0da3a`
+- **Old Commit Hash**: `fc8ac39`
+- **New Commit Hash**: `cd0da3a`
+- **Timestamp (IST)**: `2026-12-31 11:06:00 IST`
+- **Commit Message**: `feat(auth): add login screen with email, password visibility toggle, and login button`
+
+### Progression Summary
+Created LoginScreen in lib/screens/login_screen.dart with email and password inputs, validation, show/hide password toggle button, and a rounded Login button.
+Updated SplashScreen to navigate to LoginScreen after the splash delay or tap-to-continue action.
+Expanded widget_test.dart to cover splash-to-login navigation and login form interactions; verified with flutter analyze (0 issues) and flutter test (2/2 passed).
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__10-32-59.log exists in the logs directory and remains empty (0 bytes).
+No keystroke activity was recorded for this checkpoint.
+
+---
+
 ## [fc8ac39] - 2026-12-31 11:03:00 IST
 
 - **Progression**: `7090805` --> `262ea63` --> `fc8ac39`
