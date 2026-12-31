@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [fc8ac39] - 2026-12-31 11:03:00 IST
+
+- **Progression**: `7090805` --> `262ea63` --> `fc8ac39`
+- **Old Commit Hash**: `7090805`
+- **New Commit Hash**: `fc8ac39`
+- **Timestamp (IST)**: `2026-12-31 11:03:00 IST`
+- **Commit Message**: `feat(ui): add splash screen with toolora logo, traditional tool illustration, and tagline`
+
+### Progression Summary
+Added SplashScreen in lib/screens/splash_screen.dart featuring the Toolora emblem, a custom-painted traditional tool illustration, and the tagline "Discover Traditional Tools".
+Included smooth fade and scale entrance animations with automatic navigation to HomeScreen and a tap-to-continue option.
+Updated app.dart to launch with SplashScreen and updated widget_test.dart; verified with flutter analyze (0 issues) and flutter test (1/1 passed).
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__10-32-59.log exists in the logs directory and remains empty (0 bytes).
+No keystroke activity was recorded for this checkpoint.
+
+---
+
 ## [7090805] - 2026-12-31 11:01:00 IST
 
 - **Progression**: `96b8b37` --> `e81edfa` --> `7090805`
