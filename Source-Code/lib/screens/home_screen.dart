@@ -5,6 +5,7 @@ import '../core/data/traditional_tools_data.dart';
 import '../models/traditional_tool.dart';
 import '../services/tool_search_service.dart';
 import '../theme/app_theme.dart';
+import '../widgets/tool_illustration.dart';
 import '../widgets/toolora_card.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -240,20 +241,8 @@ class _HomeScreenState extends State<HomeScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Container(
-                            width: 42,
-                            height: 42,
-                            decoration: BoxDecoration(
-                              color: isDark
-                                  ? AppColors.darkGreenSoft
-                                  : AppColors.greenSoft,
-                              borderRadius: BorderRadius.circular(14),
-                            ),
-                            child: Icon(
-                              tool.icon,
-                              color: theme.colorScheme.primary,
-                            ),
-                          ),
+                          ToolIllustration(tool: tool, size: 46),
+                          const SizedBox(width: 8),
                           Flexible(
                             child: Container(
                               padding: const EdgeInsets.symmetric(

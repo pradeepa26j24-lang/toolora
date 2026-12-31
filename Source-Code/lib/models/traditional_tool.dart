@@ -10,6 +10,7 @@ class TraditionalTool {
     required this.primaryUse,
     required this.materials,
     required this.users,
+    required this.imageUrl,
     required this.icon,
     this.isPopular = false,
   });
@@ -22,6 +23,7 @@ class TraditionalTool {
   final String primaryUse;
   final String materials;
   final String users;
+  final String imageUrl;
   final IconData icon;
   final bool isPopular;
 }

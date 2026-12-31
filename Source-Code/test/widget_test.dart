@@ -206,6 +206,7 @@ void main() {
       expect(tool.description.trim(), isNotEmpty);
       expect(tool.materials.trim(), isNotEmpty);
       expect(tool.users.trim(), isNotEmpty);
+      expect(tool.imageUrl.startsWith('https://'), isTrue);
     }
   });
 }

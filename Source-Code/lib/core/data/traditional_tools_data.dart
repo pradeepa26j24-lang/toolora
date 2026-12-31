@@ -55,6 +55,8 @@ abstract final class TraditionalToolsData {
       primaryUse: 'Harvesting paddy, millets, and fodder grasses cleanly by hand.',
       materials: 'Forged high-carbon iron, neem or tamarind wood handle',
       users: 'Paddy farmers, rural harvesters, and livestock keepers',
+      imageUrl:
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Sickle.jpg/640px-Sickle.jpg',
       icon: Icons.agriculture_rounded,
       isPopular: true,
     ),
@@ -68,6 +70,8 @@ abstract final class TraditionalToolsData {
       primaryUse: 'Aerating and furrowing soil while preserving topsoil moisture.',
       materials: 'Teak or babul hardwood, wrought-iron ploughshare',
       users: 'Dryland and wetland cultivators',
+      imageUrl:
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Wooden_plough_in_India.jpg/640px-Wooden_plough_in_India.jpg',
       icon: Icons.grass_rounded,
       isPopular: true,
     ),
@@ -81,6 +85,8 @@ abstract final class TraditionalToolsData {
       primaryUse: 'Removing weeds around tender saplings and loosening crusted soil.',
       materials: 'Tempered iron blade, bamboo or country-wood handle',
       users: 'Vegetable growers and orchard caretakers',
+      imageUrl:
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Garden_hoe.jpg/640px-Garden_hoe.jpg',
       icon: Icons.eco_rounded,
       isPopular: false,
     ),
@@ -94,6 +100,8 @@ abstract final class TraditionalToolsData {
       primaryUse: 'Drawing irrigation water from shallow open wells manually.',
       materials: 'Palmyra trunk beam, coir rope, iron or leather bucket',
       users: 'Small-farm irrigators and village gardeners',
+      imageUrl:
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Shadoof_India.jpg/640px-Shadoof_India.jpg',
       icon: Icons.water_drop_rounded,
       isPopular: false,
     ),
@@ -109,6 +117,8 @@ abstract final class TraditionalToolsData {
       primaryUse: 'Grinding fresh masala pastes, chutneys, and spice blends.',
       materials: 'Fine-grained black granite',
       users: 'Home cooks and traditional temple kitchens',
+      imageUrl:
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Ammikallu.jpg/640px-Ammikallu.jpg',
       icon: Icons.soup_kitchen_rounded,
       isPopular: true,
     ),
@@ -122,6 +132,8 @@ abstract final class TraditionalToolsData {
       primaryUse: 'Grinding soaked rice and lentils into airy idli and dosa batter.',
       materials: 'Carved granite base and cylindrical stone pestle',
       users: 'Households and community feast cooks',
+      imageUrl:
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Stone_grinder_India.jpg/640px-Stone_grinder_India.jpg',
       icon: Icons.blender_rounded,
       isPopular: false,
     ),
@@ -135,6 +147,8 @@ abstract final class TraditionalToolsData {
       primaryUse: 'Slow-cooking curries, pongal, and herbal decoctions.',
       materials: 'Natural river clay and fine sand',
       users: 'Rural households and traditional culinary artisans',
+      imageUrl:
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Indian_clay_pots.jpg/640px-Indian_clay_pots.jpg',
       icon: Icons.rice_bowl_rounded,
       isPopular: false,
     ),
@@ -148,6 +162,8 @@ abstract final class TraditionalToolsData {
       primaryUse: 'Dehusking paddy and pounding dry spices or flours.',
       materials: 'Granite stone mortar, teakwood pestle with iron ferrule',
       users: 'Village families and spice processors',
+      imageUrl:
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Stone_mortar_and_pestle.jpg/640px-Stone_mortar_and_pestle.jpg',
       icon: Icons.grain_rounded,
       isPopular: false,
     ),
@@ -163,6 +179,8 @@ abstract final class TraditionalToolsData {
       primaryUse: 'Carving mortise-and-tenon joinery, pillars, and temple doors.',
       materials: 'Forged carbon steel, rosewood or tamarind wood',
       users: 'Traditional woodworkers (Aasari) and temple carvers',
+      imageUrl:
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Wood_chisel_and_mallet.jpg/640px-Wood_chisel_and_mallet.jpg',
       icon: Icons.carpenter_rounded,
       isPopular: true,
     ),
@@ -176,6 +194,8 @@ abstract final class TraditionalToolsData {
       primaryUse: 'Smoothing rough-sawn planks and leveling door frames.',
       materials: 'Rosewood or babool block, tempered steel iron',
       users: 'Furniture makers and village carpenters',
+      imageUrl:
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Wooden_hand_plane.jpg/640px-Wooden_hand_plane.jpg',
       icon: Icons.handyman_rounded,
       isPopular: false,
     ),
@@ -189,6 +209,8 @@ abstract final class TraditionalToolsData {
       primaryUse: 'Cross-cutting seasoned timber beams and bamboo poles.',
       materials: 'Spring steel blade, seasoned jackfruit wood handle',
       users: 'Carpenters, cart builders, and bamboo crafters',
+      imageUrl:
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Hand_saw_woodworking.jpg/640px-Hand_saw_woodworking.jpg',
       icon: Icons.build_rounded,
       isPopular: false,
     ),
@@ -204,6 +226,8 @@ abstract final class TraditionalToolsData {
       primaryUse: 'Holding and shaping glowing iron into sickles, hinges, and axes.',
       materials: 'Cast and wrought iron, mild steel tongs',
       users: 'Village blacksmiths (Kammalar / Lohar)',
+      imageUrl:
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Blacksmith_anvil_and_tongs.jpg/640px-Blacksmith_anvil_and_tongs.jpg',
       icon: Icons.hardware_rounded,
       isPopular: true,
     ),
@@ -217,6 +241,8 @@ abstract final class TraditionalToolsData {
       primaryUse: 'Raising forge temperatures rapidly for iron smelting and shaping.',
       materials: 'Tanned goat leather, bamboo nozzle, wooden paddles',
       users: 'Blacksmiths and brass founders',
+      imageUrl:
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Blacksmith_bellows.jpg/640px-Blacksmith_bellows.jpg',
       icon: Icons.air_rounded,
       isPopular: false,
     ),
@@ -230,6 +256,8 @@ abstract final class TraditionalToolsData {
       primaryUse: 'Drawing out heated iron bars and flattening ploughshares.',
       materials: 'Forged iron head, seasoned bamboo or wood handle',
       users: 'Master smiths and forge apprentices',
+      imageUrl:
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Blacksmith_hammer.jpg/640px-Blacksmith_hammer.jpg',
       icon: Icons.gavel_rounded,
       isPopular: false,
     ),
@@ -245,6 +273,8 @@ abstract final class TraditionalToolsData {
       primaryUse: 'Throwing terracotta pots, lamps, and water storage vessels.',
       materials: 'Granite hub, sun-baked clay rim, wooden spokes',
       users: 'Traditional potters (Kuyavar / Kumhar)',
+      imageUrl:
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Indian_potters_wheel.jpg/640px-Indian_potters_wheel.jpg',
       icon: Icons.circle_outlined,
       isPopular: true,
     ),
@@ -258,6 +288,8 @@ abstract final class TraditionalToolsData {
       primaryUse: 'Expanding and thinning pot walls evenly before kiln firing.',
       materials: 'Seasoned teakwood paddle, smooth river pebble',
       users: 'Earthenware potters',
+      imageUrl:
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Pottery_paddle_and_anvil.jpg/640px-Pottery_paddle_and_anvil.jpg',
       icon: Icons.layers_rounded,
       isPopular: false,
     ),
@@ -271,6 +303,8 @@ abstract final class TraditionalToolsData {
       primaryUse: 'Slicing finished clay vessels cleanly off the spinning wheel.',
       materials: 'Twisted brass wire, bamboo toggle handles',
       users: 'Wheel-throwing potters',
+      imageUrl:
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Pottery_cut_off_wire.jpg/640px-Pottery_cut_off_wire.jpg',
       icon: Icons.content_cut_rounded,
       isPopular: false,
     ),
@@ -284,6 +318,8 @@ abstract final class TraditionalToolsData {
       primaryUse: 'Preparing bubble-free, plastic clay dough for throwing.',
       materials: 'Dressed granite slabs and lime mortar',
       users: 'Pottery families and terracotta sculptors',
+      imageUrl:
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Clay_preparation_pottery.jpg/640px-Clay_preparation_pottery.jpg',
       icon: Icons.workspaces_rounded,
       isPopular: false,
     ),
@@ -299,6 +335,8 @@ abstract final class TraditionalToolsData {
       primaryUse: 'Separating husk, bran, and stones from rice, millets, and pulses.',
       materials: 'Split seasoned bamboo, natural cane binding',
       users: 'Home cooks, grain cleaners, and rural households',
+      imageUrl:
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Winnowing_basket_India.jpg/640px-Winnowing_basket_India.jpg',
       icon: Icons.home_repair_service_rounded,
       isPopular: false,
     ),
@@ -312,6 +350,8 @@ abstract final class TraditionalToolsData {
       primaryUse: 'Providing warm illumination during evening prayers and festivals.',
       materials: 'Cast brass (bell metal), cotton wicks, sesame oil',
       users: 'Families, cultural halls, and heritage homes',
+      imageUrl:
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Kuthuvilakku.jpg/640px-Kuthuvilakku.jpg',
       icon: Icons.light_mode_rounded,
       isPopular: false,
     ),
@@ -325,6 +365,8 @@ abstract final class TraditionalToolsData {
       primaryUse: 'Transporting milk, buttermilk, or cooked meals to fields.',
       materials: 'Forged brass with food-safe tin lining',
       users: 'Farm families and village travelers',
+      imageUrl:
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Brass_tiffin_carrier.jpg/640px-Brass_tiffin_carrier.jpg',
       icon: Icons.takeout_dining_rounded,
       isPopular: false,
     ),
@@ -338,6 +380,8 @@ abstract final class TraditionalToolsData {
       primaryUse: 'Storing harvested produce, dry grains, and market groceries.',
       materials: 'Sun-dried palmyra palm leaves',
       users: 'Market vendors and eco-conscious households',
+      imageUrl:
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Palm_leaf_basket.jpg/640px-Palm_leaf_basket.jpg',
       icon: Icons.shopping_basket_rounded,
       isPopular: false,
     ),

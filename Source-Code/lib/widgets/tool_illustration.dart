@@ -28,36 +28,53 @@ class ToolIllustration extends StatelessWidget {
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: borderColor),
       ),
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          Positioned.fill(
-            child: CustomPaint(
-              painter: _ToolBackdropPainter(
-                accent: (isDark ? AppColors.darkBeige : AppColors.beige)
-                    .withValues(alpha: 0.7),
-              ),
-            ),
-          ),
-          Icon(
-            tool.icon,
-            size: size * 0.48,
-            color: theme.colorScheme.primary,
-          ),
-          Positioned(
-            right: 6,
-            bottom: 6,
-            child: Container(
-              width: 10,
-              height: 10,
-              decoration: BoxDecoration(
-                color: isDark ? AppColors.beige : AppColors.brown,
-                shape: BoxShape.circle,
-              ),
-            ),
-          ),
-        ],
+      clipBehavior: Clip.antiAlias,
+      child: Image.network(
+        tool.imageUrl,
+        fit: BoxFit.cover,
+        loadingBuilder: (context, child, loadingProgress) {
+          if (loadingProgress == null) return child;
+          return _VectorFallback(tool: tool, size: size, isDark: isDark);
+        },
+        errorBuilder: (context, error, stackTrace) {
+          return _VectorFallback(tool: tool, size: size, isDark: isDark);
+        },
       ),
+    );
+  }
+}
+
+class _VectorFallback extends StatelessWidget {
+  const _VectorFallback({
+    required this.tool,
+    required this.size,
+    required this.isDark,
+  });
+
+  final TraditionalTool tool;
+  final double size;
+  final bool isDark;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Stack(
+      alignment: Alignment.center,
+      children: [
+        Positioned.fill(
+          child: CustomPaint(
+            painter: _ToolBackdropPainter(
+              accent: (isDark ? AppColors.darkBeige : AppColors.beige)
+                  .withValues(alpha: 0.7),
+            ),
+          ),
+        ),
+        Icon(
+          tool.icon,
+          size: size * 0.46,
+          color: theme.colorScheme.primary,
+        ),
+      ],
     );
   }
 }
