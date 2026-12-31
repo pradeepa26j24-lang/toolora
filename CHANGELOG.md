@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [505b1d1] - 2026-12-31 11:22:00 IST
+
+- **Progression**: `2cf5e6f` --> `3d860a7` --> `505b1d1`
+- **Old Commit Hash**: `2cf5e6f`
+- **New Commit Hash**: `505b1d1`
+- **Timestamp (IST)**: `2026-12-31 11:22:00 IST`
+- **Commit Message**: `feat(tools): display tools with illustrations, names, and descriptions per category`
+
+### Progression Summary
+Created ToolIllustration widget in lib/widgets/tool_illustration.dart to render framed tool illustrations in Toolora's cream, beige, brown, and green palette.
+Added CategoryToolsScreen in lib/screens/category_tools_screen.dart to display each selected category's tools with pictures, names, region badges, and descriptions.
+Updated ExploreScreen to open CategoryToolsScreen on category selection and expanded widget_test.dart (flutter analyze: 0 issues, flutter test: 7/7 passed).
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__10-32-59.log exists in the logs directory and remains empty (0 bytes).
+No keystroke activity was recorded for this checkpoint.
+
+---
+
 ## [2cf5e6f] - 2026-12-31 11:19:00 IST
 
 - **Progression**: `a278aef` --> `d992044` --> `2cf5e6f`
