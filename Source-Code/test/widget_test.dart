@@ -458,4 +458,75 @@ void main() {
     await UserProfileService.instance.load();
     expect(UserProfileService.instance.isLoggedIn, isFalse);
   });
+
+  testWidgets('Complete Toolora application flow passes end-to-end',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    UserProfileService.instance.resetForTest();
+    FavoritesService.instance.clearForTest();
+
+    await tester.pumpWidget(const TooloraApp());
+
+    // 1. Splash -> Login
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
+    expect(find.text('Login'), findsOneWidget);
+
+    // 2. Login -> MainShell (Home)
+    await tester.enterText(
+      find.byKey(const Key('login_email_field')),
+      'artisan@toolora.app',
+    );
+    await tester.enterText(
+      find.byKey(const Key('login_password_field')),
+      'toolora123',
+    );
+    await tester.tap(find.byKey(const Key('login_submit_button')));
+    await tester.pumpAndSettle();
+    expect(find.text('Welcome back!'), findsOneWidget);
+
+    // 3. Save a tool & verify Saved tab
+    await tester.tap(find.byKey(const Key('heart_button_aruval-sickle')));
+    await tester.pump();
+    await tester.tap(find.text('Saved'));
+    await tester.pumpAndSettle();
+    expect(find.text('Saved Collection'), findsOneWidget);
+    expect(find.text('Aruval (Hand Sickle)'), findsOneWidget);
+
+    // 4. Open ToolDetailScreen -> ToolGalleryScreen
+    await tester.tap(find.text('Aruval (Hand Sickle)'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('detail_image_fullscreen_trigger')));
+    await tester.pumpAndSettle();
+    expect(find.byType(InteractiveViewer), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    // 5. Explore -> CategoryToolsScreen
+    await tester.tap(find.text('Explore'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Cooking').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Cooking Tools'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    // 6. Profile -> About Toolora -> Logout
+    await tester.tap(find.text('Profile'));
+    await tester.pumpAndSettle();
+    expect(find.text('artisan@toolora.app'), findsOneWidget);
+    await tester.drag(find.byType(ListView), const Offset(0, -250));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('profile_about_tile')));
+    await tester.pumpAndSettle();
+    expect(find.text('Why Traditional Heritage Matters'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('profile_logout_button')));
+    await tester.pumpAndSettle();
+    expect(find.text('Login'), findsOneWidget);
+  });
 }
