@@ -5,6 +5,7 @@ import '../core/data/traditional_tools_data.dart';
 import '../models/traditional_tool.dart';
 import '../services/tool_search_service.dart';
 import '../theme/app_theme.dart';
+import '../widgets/favorite_heart_button.dart';
 import '../widgets/tool_illustration.dart';
 import '../widgets/toolora_card.dart';
 import 'tool_detail_screen.dart';
@@ -249,29 +250,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           ToolIllustration(tool: tool, size: 46),
-                          const SizedBox(width: 8),
-                          Flexible(
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 8,
-                                vertical: 4,
-                              ),
-                              decoration: BoxDecoration(
-                                color: isDark
-                                    ? AppColors.darkBeige
-                                    : AppColors.beige,
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: Text(
-                                tool.category,
-                                style: theme.textTheme.labelLarge?.copyWith(
-                                  fontSize: 11,
-                                ),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                          ),
+                          FavoriteHeartButton(toolId: tool.id, compact: true),
                         ],
                       ),
                       const Spacer(),

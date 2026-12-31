@@ -8,6 +8,7 @@ import 'package:toolora/screens/home_screen.dart';
 import 'package:toolora/screens/login_screen.dart';
 import 'package:toolora/screens/main_shell.dart';
 import 'package:toolora/screens/register_screen.dart';
+import 'package:toolora/services/favorites_service.dart';
 import 'package:toolora/services/tool_search_service.dart';
 import 'package:toolora/widgets/tool_illustration.dart';
 
@@ -231,5 +232,27 @@ void main() {
     await tester.drag(find.byType(ListView), const Offset(0, -250));
     await tester.pumpAndSettle();
     expect(find.text('Interesting Fact'), findsOneWidget);
+  });
+
+  testWidgets('Heart button saves and unsaves tools in SavedScreen',
+      (tester) async {
+    FavoritesService.instance.clearForTest();
+    await tester.pumpWidget(
+      const MaterialApp(home: MainShell()),
+    );
+
+    final heartFinder = find.byKey(const Key('heart_button_aruval-sickle'));
+    await tester.drag(find.byType(ListView), const Offset(0, -300));
+    await tester.pumpAndSettle();
+    await tester.tap(heartFinder);
+    await tester.pump();
+
+    await tester.tap(find.text('Saved'));
+    await tester.pumpAndSettle();
+    expect(find.text('Aruval (Hand Sickle)'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('heart_button_aruval-sickle')));
+    await tester.pumpAndSettle();
+    expect(find.text('No saved tools yet'), findsOneWidget);
   });
 }

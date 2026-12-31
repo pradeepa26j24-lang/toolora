@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/data/traditional_tools_data.dart';
 import '../models/traditional_tool.dart';
 import '../theme/app_theme.dart';
+import '../widgets/favorite_heart_button.dart';
 import '../widgets/tool_illustration.dart';
 import '../widgets/toolora_card.dart';
 
@@ -22,6 +23,9 @@ class ToolDetailScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(tool.name),
+        actions: [
+          FavoriteHeartButton(toolId: tool.id),
+        ],
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),

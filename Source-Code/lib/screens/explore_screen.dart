@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/data/traditional_tools_data.dart';
 import '../services/tool_search_service.dart';
 import '../theme/app_theme.dart';
+import '../widgets/favorite_heart_button.dart';
 import '../widgets/tool_illustration.dart';
 import '../widgets/toolora_card.dart';
 import 'category_tools_screen.dart';
@@ -199,6 +200,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                         ],
                       ),
                     ),
+                    FavoriteHeartButton(toolId: tool.id, compact: true),
                   ],
                 ),
               ),

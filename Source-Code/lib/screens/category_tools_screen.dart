@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/data/traditional_tools_data.dart';
 import '../models/tool_category.dart';
 import '../theme/app_theme.dart';
+import '../widgets/favorite_heart_button.dart';
 import '../widgets/tool_illustration.dart';
 import '../widgets/toolora_card.dart';
 import 'tool_detail_screen.dart';
@@ -134,6 +135,7 @@ class CategoryToolsScreen extends StatelessWidget {
                         ],
                       ),
                     ),
+                    FavoriteHeartButton(toolId: tool.id, compact: true),
                   ],
                 ),
               ),
