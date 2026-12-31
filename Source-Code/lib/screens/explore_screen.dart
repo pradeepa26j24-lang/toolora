@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/data/traditional_tools_data.dart';
 import '../services/tool_search_service.dart';
 import '../theme/app_theme.dart';
+import '../utils/responsive_layout.dart';
 import '../widgets/favorite_heart_button.dart';
 import '../widgets/tool_illustration.dart';
 import '../widgets/toolora_card.dart';
@@ -47,9 +48,13 @@ class _ExploreScreenState extends State<ExploreScreen> {
       appBar: AppBar(
         title: const Text('Explore Tools'),
       ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
-        children: [
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final hPad = ResponsiveLayout.horizontalPadding(constraints.maxWidth);
+          return ResponsiveContent(
+            child: ListView(
+              padding: EdgeInsets.fromLTRB(hPad, 8, hPad, 28),
+              children: [
           TextField(
             key: const Key('explore_search_field'),
             controller: _searchController,
@@ -145,22 +150,17 @@ class _ExploreScreenState extends State<ExploreScreen> {
             ),
           ),
           const SizedBox(height: 16),
-          SizedBox(
-            height: 40,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              itemCount: _categories.length,
-              separatorBuilder: (_, _) => const SizedBox(width: 8),
-              itemBuilder: (context, index) {
-                final cat = _categories[index];
-                final selected = cat == _selectedCategory;
-                return ChoiceChip(
-                  label: Text(cat),
-                  selected: selected,
-                  onSelected: (_) => setState(() => _selectedCategory = cat),
-                );
-              },
-            ),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: _categories.map((cat) {
+              final selected = cat == _selectedCategory;
+              return ChoiceChip(
+                label: Text(cat),
+                selected: selected,
+                onSelected: (_) => setState(() => _selectedCategory = cat),
+              );
+            }).toList(growable: false),
           ),
           const SizedBox(height: 16),
           ...filtered.map(
@@ -206,7 +206,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
               ),
             ),
           ),
-        ],
+              ],
+            ),
+          );
+        },
       ),
     );
   }

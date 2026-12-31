@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/data/traditional_tools_data.dart';
 import '../models/traditional_tool.dart';
 import '../theme/app_theme.dart';
+import '../utils/responsive_layout.dart';
 import '../widgets/favorite_heart_button.dart';
 import '../widgets/tool_illustration.dart';
 import '../widgets/toolora_card.dart';
@@ -28,9 +29,17 @@ class ToolDetailScreen extends StatelessWidget {
           FavoriteHeartButton(toolId: tool.id),
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
-        children: [
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final hPad = ResponsiveLayout.horizontalPadding(constraints.maxWidth);
+          final imageHeight =
+              constraints.maxWidth >= ResponsiveLayout.tabletBreakpoint
+                  ? 280.0
+                  : 220.0;
+          return ResponsiveContent(
+            child: ListView(
+              padding: EdgeInsets.fromLTRB(hPad, 8, hPad, 32),
+              children: [
           GestureDetector(
             key: const Key('detail_image_fullscreen_trigger'),
             onTap: () {
@@ -48,7 +57,7 @@ class ToolDetailScreen extends StatelessWidget {
                 ToolIllustration(
                   tool: tool,
                   width: double.infinity,
-                  height: 230,
+                  height: imageHeight,
                   borderRadius: 24,
                 ),
                 Positioned(
@@ -222,7 +231,10 @@ class ToolDetailScreen extends StatelessWidget {
               ],
             ),
           ),
-        ],
+              ],
+            ),
+          );
+        },
       ),
     );
   }

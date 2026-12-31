@@ -16,6 +16,7 @@ import 'package:toolora/screens/tool_gallery_screen.dart';
 import 'package:toolora/services/favorites_service.dart';
 import 'package:toolora/services/tool_search_service.dart';
 import 'package:toolora/services/user_profile_service.dart';
+import 'package:toolora/utils/responsive_layout.dart';
 import 'package:toolora/widgets/tool_illustration.dart';
 
 void main() {
@@ -155,7 +156,9 @@ void main() {
     expect(find.text('Carpentry'), findsWidgets);
     expect(find.text('Blacksmith'), findsWidgets);
 
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Blacksmith'));
+    final blacksmithChip = find.widgetWithText(ChoiceChip, 'Blacksmith');
+    await tester.ensureVisible(blacksmithChip);
+    await tester.tap(blacksmithChip);
     await tester.pump();
     expect(find.text('Patrai & Kooru (Forging Anvil & Tongs)'), findsOneWidget);
     expect(find.text('Aruval (Hand Sickle)'), findsNothing);
@@ -227,14 +230,16 @@ void main() {
       const MaterialApp(home: HomeScreen()),
     );
 
-    await tester.drag(find.byType(ListView), const Offset(0, -300));
+    await tester.drag(find.byType(ListView), const Offset(0, -150));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Aruval (Hand Sickle)'));
     await tester.pumpAndSettle();
 
     expect(find.text('Description'), findsOneWidget);
+    await tester.drag(find.byType(ListView), const Offset(0, -200));
+    await tester.pumpAndSettle();
     expect(find.text('History & Heritage'), findsOneWidget);
-    await tester.drag(find.byType(ListView), const Offset(0, -300));
+    await tester.drag(find.byType(ListView), const Offset(0, -250));
     await tester.pumpAndSettle();
     expect(find.text('Traditional Uses'), findsOneWidget);
     await tester.drag(find.byType(ListView), const Offset(0, -250));
@@ -406,5 +411,23 @@ void main() {
     );
     await tester.pumpWidget(MaterialApp(home: Scaffold(body: loadingWidget)));
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
+  });
+
+  testWidgets('ResponsiveLayout adapts to compact phone and tablet sizes',
+      (tester) async {
+    expect(ResponsiveLayout.gridColumns(320), 2);
+    expect(ResponsiveLayout.gridColumns(640), 3);
+    expect(ResponsiveLayout.gridColumns(960), 4);
+
+    // Compact Android phone (320x568)
+    await tester.binding.setSurfaceSize(const Size(320, 568));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(const MaterialApp(home: HomeScreen()));
+    expect(find.text('Welcome back!'), findsOneWidget);
+
+    // Tablet (800x1024)
+    await tester.binding.setSurfaceSize(const Size(800, 1024));
+    await tester.pumpAndSettle();
+    expect(find.text('Popular Traditional Tools'), findsOneWidget);
   });
 }

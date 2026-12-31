@@ -5,6 +5,7 @@ import '../core/data/traditional_tools_data.dart';
 import '../models/traditional_tool.dart';
 import '../services/tool_search_service.dart';
 import '../theme/app_theme.dart';
+import '../utils/responsive_layout.dart';
 import '../widgets/favorite_heart_button.dart';
 import '../widgets/tool_illustration.dart';
 import '../widgets/toolora_card.dart';
@@ -62,9 +63,12 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
             const SizedBox(width: 12),
-            Text(
-              AppConstants.appName,
-              style: theme.textTheme.titleLarge,
+            Flexible(
+              child: Text(
+                AppConstants.appName,
+                style: theme.textTheme.titleLarge,
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
           ],
         ),
@@ -90,9 +94,17 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
-        children: [
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final width = constraints.maxWidth;
+          final hPad = ResponsiveLayout.horizontalPadding(width);
+          final columns = ResponsiveLayout.gridColumns(width);
+          final aspectRatio = ResponsiveLayout.gridAspectRatio(width);
+
+          return ResponsiveContent(
+            child: ListView(
+              padding: EdgeInsets.fromLTRB(hPad, 8, hPad, 28),
+              children: [
           // Welcome & Message
           Text(
             'Welcome back!',
@@ -240,11 +252,11 @@ class _HomeScreenState extends State<HomeScreen> {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: tools.length,
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: columns,
                 mainAxisSpacing: 14,
                 crossAxisSpacing: 14,
-                childAspectRatio: 0.94,
+                childAspectRatio: aspectRatio,
               ),
               itemBuilder: (context, index) {
                 final tool = tools[index];
@@ -289,7 +301,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 );
               },
             ),
-        ],
+              ],
+            ),
+          );
+        },
       ),
     );
   }
