@@ -34,7 +34,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     if (!(_formKey.currentState?.validate() ?? false)) {
       return;
     }
-    UserProfileService.instance.updateProfile(
+    UserProfileService.instance.saveLoginSession(
       name: _nameController.text.trim(),
       email: _emailController.text.trim(),
     );

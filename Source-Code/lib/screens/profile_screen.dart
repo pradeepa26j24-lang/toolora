@@ -180,7 +180,9 @@ class ProfileScreen extends StatelessWidget {
               const SizedBox(height: 20),
               OutlinedButton.icon(
                 key: const Key('profile_logout_button'),
-                onPressed: () {
+                onPressed: () async {
+                  await UserProfileService.instance.logout();
+                  if (!context.mounted) return;
                   Navigator.of(context).pushAndRemoveUntil(
                     MaterialPageRoute<void>(
                       builder: (_) => const LoginScreen(),

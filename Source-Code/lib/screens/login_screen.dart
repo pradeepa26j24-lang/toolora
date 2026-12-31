@@ -31,7 +31,7 @@ class _LoginScreenState extends State<LoginScreen> {
     if (!(_formKey.currentState?.validate() ?? false)) {
       return;
     }
-    UserProfileService.instance.updateProfile(
+    UserProfileService.instance.saveLoginSession(
       email: _emailController.text.trim(),
     );
     Navigator.of(context).pushReplacement(

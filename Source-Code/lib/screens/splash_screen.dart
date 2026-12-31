@@ -3,8 +3,10 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/constants/app_constants.dart';
+import '../services/user_profile_service.dart';
 import '../theme/app_theme.dart';
 import 'login_screen.dart';
+import 'main_shell.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -41,8 +43,11 @@ class _SplashScreenState extends State<SplashScreen>
 
   void _goToNext() {
     if (!mounted) return;
+    final nextScreen = UserProfileService.instance.isLoggedIn
+        ? const MainShell()
+        : const LoginScreen();
     Navigator.of(context).pushReplacement(
-      MaterialPageRoute<void>(builder: (_) => const LoginScreen()),
+      MaterialPageRoute<void>(builder: (_) => nextScreen),
     );
   }
 

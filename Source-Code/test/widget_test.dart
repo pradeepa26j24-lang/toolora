@@ -430,4 +430,32 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Popular Traditional Tools'), findsOneWidget);
   });
+
+  test('SharedPreferences persists login details, login status, and saved tools',
+      () async {
+    SharedPreferences.setMockInitialValues({});
+    UserProfileService.instance.resetForTest();
+    FavoritesService.instance.clearForTest();
+
+    await UserProfileService.instance.saveLoginSession(
+      name: 'Meera',
+      email: 'meera@toolora.app',
+    );
+    await FavoritesService.instance.toggleFavorite('aruval-sickle');
+
+    // Reset in-memory state and reload from SharedPreferences
+    UserProfileService.instance.resetForTest();
+    FavoritesService.instance.clearForTest();
+    await UserProfileService.instance.load();
+    await FavoritesService.instance.load();
+
+    expect(UserProfileService.instance.isLoggedIn, isTrue);
+    expect(UserProfileService.instance.name, 'Meera');
+    expect(UserProfileService.instance.email, 'meera@toolora.app');
+    expect(FavoritesService.instance.isFavorite('aruval-sickle'), isTrue);
+
+    await UserProfileService.instance.logout();
+    await UserProfileService.instance.load();
+    expect(UserProfileService.instance.isLoggedIn, isFalse);
+  });
 }
