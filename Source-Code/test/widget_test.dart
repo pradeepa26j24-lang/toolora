@@ -8,6 +8,7 @@ import 'package:toolora/screens/home_screen.dart';
 import 'package:toolora/screens/login_screen.dart';
 import 'package:toolora/screens/main_shell.dart';
 import 'package:toolora/screens/register_screen.dart';
+import 'package:toolora/widgets/tool_illustration.dart';
 
 void main() {
   testWidgets('Toolora splash screen transitions to login screen', (tester) async {
@@ -148,5 +149,23 @@ void main() {
     await tester.pump();
     expect(find.text('Forging Anvil & Tongs'), findsOneWidget);
     expect(find.text('Hand Sickle'), findsNothing);
+  });
+
+  testWidgets('Selecting a category card opens CategoryToolsScreen with tools',
+      (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: ExploreScreen()),
+    );
+
+    await tester.tap(find.text('Agriculture').first);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Agriculture Tools'), findsOneWidget);
+    expect(find.text('Hand Sickle'), findsOneWidget);
+    expect(
+      find.text('Curved forged-iron blade fitted with a seasoned wooden grip.'),
+      findsOneWidget,
+    );
+    expect(find.byType(ToolIllustration), findsWidgets);
   });
 }

@@ -2,7 +2,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/data/traditional_tools_data.dart';
 import '../theme/app_theme.dart';
+import '../widgets/tool_illustration.dart';
 import '../widgets/toolora_card.dart';
+import 'category_tools_screen.dart';
 
 class ExploreScreen extends StatefulWidget {
   const ExploreScreen({super.key});
@@ -59,10 +61,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
                         : (isDark ? AppColors.darkCard : AppColors.creamCard),
                     borderColor: isSelected ? Colors.transparent : null,
                     onTap: () {
-                      setState(() {
-                        _selectedCategory =
-                            isSelected ? 'All' : category.name;
-                      });
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => CategoryToolsScreen(category: category),
+                        ),
+                      );
                     },
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -118,17 +121,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 padding: const EdgeInsets.all(16),
                 child: Row(
                   children: [
-                    Container(
-                      width: 48,
-                      height: 48,
-                      decoration: BoxDecoration(
-                        color: isDark
-                            ? AppColors.darkGreenSoft
-                            : AppColors.greenSoft,
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                      child: Icon(tool.icon, color: theme.colorScheme.primary),
-                    ),
+                    ToolIllustration(tool: tool, size: 64),
                     const SizedBox(width: 14),
                     Expanded(
                       child: Column(
