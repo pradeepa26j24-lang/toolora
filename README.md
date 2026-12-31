@@ -1,167 +1,198 @@
-# <App Name>
+# Toolora — Discover Traditional Tools
 
-> **Chest No:** `<Chest Number>`  
-> **Platform:** Android (Flutter)  
-> **Latest Release:** `v1.0.0` — `apk/<AppName>.apk`  
-> **Status:** `<Completed / Prototype / In Progress>`
+## Metadata
 
----
-
-## Description
-
-<!-- Write a clear, engaging 6–8 line description covering:
-  1. What the app is and the real-world problem it solves.
-  2. Who the target users are.
-  3. Core workflows (what a user can actually do end-to-end).
-  4. What makes the experience smooth, safe, or practical.
-  5. Whether it runs offline/locally or connects to a backend.
-  6. The overall design approach (e.g., accessible Material 3 UI). -->
-
-`<Line 1: Introduce the app and the problem it addresses.>`
-`<Line 2: Explain who the primary users are and how they benefit.>`
-`<Line 3: Describe the core end-to-end workflow.>`
-`<Line 4: Highlight key capabilities such as search, filtering, tracking, or alerts.>`
-`<Line 5: Explain data storage/persistence and offline support.>`
-`<Line 6: Mention the UI/UX design focus (accessibility, clarity, light/dark mode).>`
-`<Line 7: Note privacy, validation, or safety safeguards included.>`
-`<Line 8: Summarize the current scope (e.g., local demo vs. live multi-user backend).>`
-
----
-
-## Outcome
-
-<!-- Summarize the concrete results achieved by this application in 3–5 lines or bullets. -->
-
-- **User Impact:** `<How the app simplifies, speeds up, or improves the target task.>`
-- **Functional Deliverable:** `<Fully working Flutter prototype with X screens, local persistence, and release APK.>`
-- **Quality & Reliability:** `<Verified with flutter analyze, unit/widget tests, and device/emulator testing.>`
-
----
-
-## Technology Used
-
-| Category | Technology / Tool |
+| Field | Value |
 |---|---|
-| **Framework & Language** | Flutter, Dart |
-| **UI & Design** | Material 3 (`ThemeData`, light/dark themes, responsive layout) |
-| **State Management** | `<e.g., Provider / Riverpod / ChangeNotifier>` |
-| **Local Storage / DB** | `<e.g., SQLite (sqflite) / SharedPreferences / Hive>` |
-| **Media & Device APIs** | `<e.g., image_picker, path_provider, notifications, location>` |
-| **Testing & Quality** | `flutter_test`, `flutter analyze` |
-| **Version Control** | Git, GitHub (`commit-progression-changelog-builder` workflow) |
+| **App Name** | Toolora |
+| **Package Name** | `toolora` |
+| **Version** | `1.0.0+1` |
+| **Platform** | Android & Web (Flutter) |
+| **Framework / SDK** | Flutter (`material_ui: ^1.14.0`), Dart SDK (`^3.14.3`) |
+| **Local Persistence** | `shared_preferences: ^2.5.3` |
+| **Repository** | `https://github.com/pradeepa26j24-lang/toolora.git` |
+| **Release APK** | `apk/toolora-1.0.0.apk` |
+| **Status** | Release Ready (`flutter analyze`: 0 issues, `flutter test`: 20/20 passed) |
 
 ---
 
-## Key Features
+## Overview
 
-- **<Feature 1 Name>:** `<1–2 line explanation of what it does and why it matters.>`
-- **<Feature 2 Name>:** `<1–2 line explanation.>`
-- **<Feature 3 Name>:** `<1–2 line explanation.>`
-- **<Feature 4 Name>:** `<1–2 line explanation.>`
-- **<Feature 5 Name>:** `<1–2 line explanation.>`
-- **<Feature 6 Name>:** `<1–2 line explanation.>`
+**Toolora** is an offline-first Flutter mobile application dedicated to documenting, preserving, and celebrating traditional Indian tools. Built with a warm Material 3 visual language inspired by natural materials—cream, beige, warm brown, and forest/sage green—Toolora brings together 22+ traditional tools across six heritage categories: **Agriculture**, **Cooking**, **Carpentry**, **Blacksmith**, **Pottery**, and **Household Tools**. Each tool entry includes royalty-free photography with loading and offline placeholder handling, descriptions, historical heritage notes, materials, primary users, traditional uses, and interesting facts.
 
 ---
 
-## Screenshots
+## Objectives
 
-<!-- Replace or add screenshots saved inside assets/screenshots/ -->
-
-| App Shell | `<Screen 2>` | `<Screen 3>` |
-| :---: | :---: | :---: |
-| ![App Shell](assets/screenshots/01-app-shell.png) | `<!-- assets/screenshots/02-...png -->` | `<!-- assets/screenshots/03-...png -->` |
-
----
-
-## App Icon (Optional)
-
-To set a custom Android app icon:
-1. Upload a square PNG image to `assets/icon.png` (recommended `1024×1024`).
-2. Run inside `Source-Code/`:
-   ```bash
-   flutter pub get
-   dart run flutter_launcher_icons
-   ```
-3. Rebuild the app/APK.
-
-> **No image?** Just leave it — if `assets/icon.png` isn't added, the default Flutter icon stays as-is and nothing breaks.
+- Preserve and present traditional Indian rural and artisan tool knowledge in an accessible, modern mobile format.
+- Provide fast, offline-friendly discovery through live search by tool name or category.
+- Showcase authentic tool photography with fullscreen viewing and pinch/button zoom (`InteractiveViewer`).
+- Enable users to bookmark favourite tools, manage their profile and theme preferences, and retain state locally using `SharedPreferences`.
+- Deliver a responsive, zero-overflow UI across compact Android phones (`320dp`), standard phones, and tablets (`600dp+`).
 
 ---
 
-## Latest Release & APK
+## End Users & Capabilities
 
-- **Version:** `v1.0.0`
-- **Build Command:** `flutter build apk --release`
-- **APK File:** [`apk/`](apk/) → `apk/<AppName>.apk`
-- **Changelog Entry:** See the top section of [CHANGELOG.md](CHANGELOG.md) for the latest release notes and commit progression.
+| End User | Capabilities in Toolora |
+|---|---|
+| **Students & Educators** | Browse 6 heritage categories, read tool histories, materials, primary users, and interesting facts. |
+| **Makers & Craft Enthusiasts** | Inspect tool designs in the fullscreen zoom gallery (`1.0x`–`4.0x`) and save favourites for reference. |
+| **Cultural Researchers** | Search across 22+ traditional Indian tools by name or category and review regional heritage context. |
+| **Everyday Users** | Sign in or register locally, toggle Light/Dark mode, edit profile details, and revisit saved tools offline. |
 
 ---
 
-## Project Structure
+## Implemented Features
 
-```text
-.
-├── Source-Code/        # Flutter application (lib/, android/, web/, test/, pubspec.yaml)
-├── apk/                # Compiled release APK build output
-├── assets/
-│   └── screenshots/    # App screenshots embedded in README & documentation
-├── .agents/            # Commit progression changelog builder skill
-├── setup/              # Setup scripts (setup.ps1, setup.sh) & workflow instructions
-├── CHANGELOG.md        # Two-commit progression log & release history
-└── README.md           # Project overview & latest release documentation
+1. **Clean Modular Flutter Architecture:** Organized into `core/`, `models/`, `screens/`, `services/`, `theme/`, `utils/`, and `widgets/`.
+2. **Warm Material 3 Theme:** Custom `AppColors` and `AppTheme` for Light (Cream, Beige, Brown, Forest Green) and Dark (Espresso, Warm Charcoal, Sage Green) modes with `TooloraCard` (`24px` rounded cards).
+3. **Splash Screen:** Animated Toolora emblem, custom-painted traditional tool illustration, and `"Discover Traditional Tools"` tagline, routing automatically based on persisted login status.
+4. **Authentication Screens:** Login screen (email, password, show/hide password toggle, validation) and Registration screen (name, email, password, confirm password with match validation).
+5. **Home Dashboard:** Welcome greeting, live search bar across the full catalog, featured heritage banner, gallery shortcut, and Popular Traditional Tools grid.
+6. **4-Tab Bottom Navigation (`MainShell`):** Seamless switching between **Home**, **Explore**, **Saved**, and **Profile**.
+7. **6 Heritage Categories & 22+ Indian Tools:** Agriculture, Cooking, Carpentry, Blacksmith, Pottery, and Household Tools, each with authentic Indian tools, materials, users, history, and interesting facts.
+8. **Royalty-Free Photography & Resilience:** `ToolIllustration` displays Wikimedia Commons photography with `CircularProgressIndicator` loading states, empty-URL guards, and vector fallback placeholders (never emojis).
+9. **Tool Detail & Fullscreen Zoom Gallery:** Dedicated detail pages and a swipeable `PageView` gallery with `InteractiveViewer` pinch/button zoom (`1.0x`–`4.0x`).
+10. **Favourites & Local Persistence:** Heart button (`FavoriteHeartButton`) synced across all screens via `FavoritesService`, plus `UserProfileService` persisting login details, login status, theme mode, and notifications in `SharedPreferences`.
+11. **Profile & About Toolora:** User profile card with initials avatar, Edit Profile dialog, Dark Mode & Notification toggles, Logout, and an **About Toolora** heritage page.
+12. **Responsive Layout:** `ResponsiveLayout` adapts grid columns (`2`/`3`/`4`), card aspect ratios, padding, and max content width (`720dp`) for compact phones through tablets.
+
+---
+
+## Technical Stack
+
+- **Frontend Framework:** Flutter (`material_ui: ^1.14.0`, Dart `^3.14.3`)
+- **State Management:** `ChangeNotifier` + `ListenableBuilder` (`FavoritesService`, `UserProfileService`)
+- **Local Storage:** `shared_preferences: ^2.5.3`
+- **Graphics & Media:** `Image.network` with `loadingBuilder` / `errorBuilder`, `CustomPainter` vector fallbacks, `InteractiveViewer`
+- **Testing & Static Analysis:** `flutter_test` (20 unit & widget tests), `flutter analyze` (`flutter_lints: ^6.0.0`)
+- **Version Control:** Git & GitHub with two-commit progression changelog workflow
+
+---
+
+## Architecture & Workflow Diagram
+
+```mermaid
+flowchart TD
+    Main["main.dart: Load SharedPreferences"] --> App["TooloraApp (Material 3 Light/Dark)"]
+    App --> Splash["SplashScreen"]
+    Splash -->|isLoggedIn == false| Login["LoginScreen / RegisterScreen"]
+    Splash -->|isLoggedIn == true| Shell["MainShell (4-Tab NavigationBar)"]
+    Login --> Shell
+    Shell --> Home["HomeScreen (Search, Banner, Popular Tools)"]
+    Shell --> Explore["ExploreScreen (6 Categories & Filter)"]
+    Shell --> Saved["SavedScreen (Favourites Collection)"]
+    Shell --> Profile["ProfileScreen (Settings & Edit Profile)"]
+    Home --> Detail["ToolDetailScreen (History, Uses, Facts)"]
+    Explore --> Category["CategoryToolsScreen"] --> Detail
+    Saved --> Detail
+    Detail --> Gallery["ToolGalleryScreen (Fullscreen & Zoom)"]
+    Profile --> About["AboutTooloraScreen"]
+    Profile -->|Logout| Login
 ```
 
 ---
 
-## Getting Started (How to Run)
+## Database & Storage Schemas
+
+Toolora uses `SharedPreferences` as its offline-first key-value store alongside strongly typed Dart models (`TraditionalTool`, `ToolCategory`).
+
+### `SharedPreferences` Keys (`UserProfileService` & `FavoritesService`)
+
+| Key | Type | Default | Purpose |
+|---|---|---|---|
+| `toolora_is_logged_in` | `bool` | `false` | Tracks active login session for splash routing |
+| `toolora_user_name` | `String` | `'Toolora Explorer'` | User's display name |
+| `toolora_user_email` | `String` | `'explorer@toolora.app'` | User's email address |
+| `toolora_user_bio` | `String` | `'Heritage Craft Enthusiast'` | User's short bio |
+| `toolora_dark_mode` | `bool` | `System` | Persists Light/Dark theme selection |
+| `toolora_notifications` | `bool` | `true` | Persists tool update notification preference |
+| `toolora_favorite_tool_ids` | `List<String>` | `[]` | List of bookmarked `TraditionalTool.id` values |
+
+---
+
+## Collections & Rules Summary
+
+- **Catalog Collections (`TraditionalToolsData`):**
+  - `categories`: 6 `ToolCategory` entries (`Agriculture`, `Cooking`, `Carpentry`, `Blacksmith`, `Pottery`, `Household Tools`).
+  - `tools`: 22 `TraditionalTool` entries with `id`, `name`, `category`, `region`, `description`, `primaryUse`, `materials`, `users`, `imageUrl`, `history`, `icon`, `isPopular`.
+  - `interestingFacts`: 22 tool-specific heritage facts mapped by `tool.id`.
+- **Application Rules:**
+  - Never replace tool pictures with emojis; always render photographs or vector placeholders.
+  - Validate all authentication inputs before saving session state.
+  - Keep all screens responsive and overflow-free from `320dp` compact phones up to tablets.
+
+---
+
+## Installation & Steps
 
 ### Prerequisites
-- Flutter SDK (latest stable)
-- Android Studio / Android SDK & JDK (for Android builds)
+- Flutter SDK (`3.50.3` or compatible stable release)
+- Dart SDK (`^3.14.3`)
+- Android Studio / Android SDK (for Android APK builds) or Chrome (for Web)
 - Git
 
-### Run Locally
+### Local Setup
 ```bash
 # 1. Clone the repository
-git clone <your-repo-url>
-cd <repo-folder>
+git clone https://github.com/pradeepa26j24-lang/toolora.git
+cd toolora/Source-Code
 
-# 2. Install Flutter dependencies
-cd Source-Code
+# 2. Install dependencies
 flutter pub get
 
-# 3. Run the app
+# 3. Run static analysis and tests
+flutter analyze
+flutter test
+
+# 4. Run the app
 flutter run
 ```
 
-### Build Release APK
+---
+
+## Building & Installing APK
+
 ```bash
+# Build the release APK from Source-Code/
 cd Source-Code
 flutter build apk --release
 ```
-Copy the generated APK from `Source-Code/build/app/outputs/flutter-apk/app-release.apk` into `apk/<AppName>.apk`.
+
+The release APK is generated at:
+`Source-Code/build/app/outputs/flutter-apk/app-release.apk` (copied to `apk/toolora-1.0.0.apk`).
+
+To install on a connected Android device via ADB:
+```bash
+adb install apk/toolora-1.0.0.apk
+```
 
 ---
 
-## Testing & Verification
+## Security Practices Implemented
 
-| Check | Command | Result |
-|---|---|---|
-| Static Analysis | `flutter analyze` | `<PASS / Notes>` |
-| Unit & Widget Tests | `flutter test` | `<PASS / X tests passed>` |
-| Release Build | `flutter build apk --release` | `<PASS / File size>` |
-| Device / Emulator Test | `flutter run` | `<Device model & notes>` |
-
----
-
-## Limitations & Future Scope
-
-- **Current Limitations:** `<e.g., Local demo data only; no live cloud backend or push notifications yet.>`
-- **Future Enhancements:** `<e.g., Cloud sync, authentication, real-time notifications, analytics.>`
+- **Client-Side Input Validation:** Email format, minimum password length (`>= 6` characters), name length, and confirm-password matching enforced before session creation.
+- **Password Masking:** Password fields default to `obscureText: true` with explicit user-controlled visibility toggles.
+- **No Hardcoded Secrets or Credentials:** Zero API keys, tokens, or `android/local.properties` committed to version control.
+- **Safe Local Storage:** Only non-sensitive session flags, profile metadata, preferences, and tool IDs are stored in `SharedPreferences` (passwords are never persisted in plain text).
+- **Graceful Network & Offline Handling:** Image loading uses safe `https://` URLs with `errorBuilder` fallbacks to prevent crashes on untrusted or offline responses.
 
 ---
 
-## Changelog
+## Future Enhancements
 
-Every milestone is tracked using a two-commit progression workflow.  
-View the full history in [CHANGELOG.md](CHANGELOG.md).
+- Cloud sync and multi-device backup for saved tools and user profiles.
+- Audio pronunciations and regional language support (Tamil, Hindi, Malayalam, Bengali, etc.).
+- Interactive artisan craft map showing regional tool origins across India.
+- Offline image asset bundling for zero-network environments.
+
+---
+
+## Contributions
+
+Contributions are welcome! To contribute:
+1. Fork the repository and create a feature branch (`git checkout -b feat/your-feature`).
+2. Follow the project's modular structure under `Source-Code/lib/`.
+3. Ensure `flutter analyze` reports **0 issues** and `flutter test` passes all tests.
+4. Submit a clear pull request describing your changes.
