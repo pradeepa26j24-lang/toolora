@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [2b7b2e9] - 2026-12-31 11:48:00 IST
+
+- **Progression**: `645309e` --> `5ff34c1` --> `2b7b2e9`
+- **Old Commit Hash**: `645309e`
+- **New Commit Hash**: `2b7b2e9`
+- **Timestamp (IST)**: `2026-12-31 11:48:00 IST`
+- **Commit Message**: `feat(facts): add interesting facts for all 22 traditional Indian tools`
+
+### Progression Summary
+Added unique interesting facts for all 22 traditional Indian tools in TraditionalToolsData.interestingFacts with a factFor(tool) helper.
+Updated ToolDetailScreen to display an "Interesting Fact" card with a lightbulb icon in Toolora's green-tinted rounded card style.
+Updated widget_test.dart to verify every tool has a non-empty interesting fact and ToolDetailScreen displays it (flutter analyze: 0 issues, flutter test: 11/11 passed).
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__10-32-59.log exists in the logs directory and remains empty (0 bytes).
+No keystroke activity was recorded for this checkpoint.
+
+---
+
 ## [645309e] - 2026-12-31 11:43:00 IST
 
 - **Progression**: `a182197` --> `2f4477e` --> `645309e`
