@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:toolora/app.dart';
 import 'package:toolora/screens/login_screen.dart';
+import 'package:toolora/screens/register_screen.dart';
 
 void main() {
   testWidgets('Toolora splash screen transitions to login screen', (tester) async {
@@ -39,6 +40,47 @@ void main() {
       'secret123',
     );
     await tester.tap(find.byKey(const Key('login_submit_button')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Tool Categories'), findsOneWidget);
+  });
+
+  testWidgets('RegisterScreen validates fields and creates account', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: RegisterScreen()),
+    );
+
+    final submitButton = find.byKey(const Key('register_submit_button'));
+    await tester.ensureVisible(submitButton);
+    await tester.tap(submitButton);
+    await tester.pump();
+    expect(find.text('Please enter your full name'), findsOneWidget);
+    expect(find.text('Please enter your email'), findsOneWidget);
+
+    await tester.enterText(find.byKey(const Key('register_name_field')), 'Arjun');
+    await tester.enterText(
+      find.byKey(const Key('register_email_field')),
+      'arjun@toolora.app',
+    );
+    await tester.enterText(
+      find.byKey(const Key('register_password_field')),
+      'secret123',
+    );
+    await tester.enterText(
+      find.byKey(const Key('register_confirm_password_field')),
+      'mismatch',
+    );
+    await tester.ensureVisible(submitButton);
+    await tester.tap(submitButton);
+    await tester.pump();
+    expect(find.text('Passwords do not match'), findsOneWidget);
+
+    await tester.enterText(
+      find.byKey(const Key('register_confirm_password_field')),
+      'secret123',
+    );
+    await tester.ensureVisible(submitButton);
+    await tester.tap(submitButton);
     await tester.pumpAndSettle();
 
     expect(find.text('Tool Categories'), findsOneWidget);
