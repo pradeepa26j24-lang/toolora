@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [ba4297c] - 2026-12-31 12:08:00 IST
+
+- **Progression**: `c6eec30` --> `1a8ac3f` --> `ba4297c`
+- **Old Commit Hash**: `c6eec30`
+- **New Commit Hash**: `ba4297c`
+- **Timestamp (IST)**: `2026-12-31 12:08:00 IST`
+- **Commit Message**: `feat(gallery): add fullscreen image gallery with swipe navigation and zoom controls`
+
+### Progression Summary
+Added ToolGalleryScreen in lib/screens/tool_gallery_screen.dart with fullscreen PageView swiping and InteractiveViewer pinch/button zoom controls (zoom in, zoom out, reset).
+Connected ToolDetailScreen's hero photograph and HomeScreen's gallery icon button to launch ToolGalleryScreen.
+Added gallery and zoom tests in widget_test.dart; verified with flutter analyze (0 issues) and flutter test (13/13 passed).
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__10-32-59.log exists in the logs directory and remains empty (0 bytes).
+No keystroke activity was recorded for this checkpoint.
+
+---
+
 ## [c6eec30] - 2026-12-31 11:58:00 IST
 
 - **Progression**: `2b7b2e9` --> `8015c66` --> `c6eec30`
