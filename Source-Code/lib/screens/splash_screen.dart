@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/constants/app_constants.dart';
 import '../theme/app_theme.dart';
-import 'home_screen.dart';
+import 'login_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -36,13 +36,13 @@ class _SplashScreenState extends State<SplashScreen>
     );
     _controller.forward();
 
-    _navigationTimer = Timer(const Duration(seconds: 2), _goToHome);
+    _navigationTimer = Timer(const Duration(seconds: 2), _goToNext);
   }
 
-  void _goToHome() {
+  void _goToNext() {
     if (!mounted) return;
     Navigator.of(context).pushReplacement(
-      MaterialPageRoute<void>(builder: (_) => const HomeScreen()),
+      MaterialPageRoute<void>(builder: (_) => const LoginScreen()),
     );
   }
 
@@ -157,7 +157,7 @@ class _SplashScreenState extends State<SplashScreen>
                     TextButton(
                       onPressed: () {
                         _navigationTimer?.cancel();
-                        _goToHome();
+                        _goToNext();
                       },
                       child: Text(
                         'Tap to continue',
