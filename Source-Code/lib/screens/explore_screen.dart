@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/data/traditional_tools_data.dart';
+import '../services/tool_search_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/tool_illustration.dart';
 import '../widgets/toolora_card.dart';
@@ -14,7 +15,15 @@ class ExploreScreen extends StatefulWidget {
 }
 
 class _ExploreScreenState extends State<ExploreScreen> {
+  final _searchController = TextEditingController();
   String _selectedCategory = 'All';
+  String _query = '';
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
 
   List<String> get _categories => [
         'All',
@@ -25,11 +34,12 @@ class _ExploreScreenState extends State<ExploreScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
-    final filtered = _selectedCategory == 'All'
+    final byCategory = _selectedCategory == 'All'
         ? TraditionalToolsData.tools
         : TraditionalToolsData.tools
             .where((t) => t.category == _selectedCategory)
             .toList(growable: false);
+    final filtered = ToolSearchService.search(byCategory, _query);
 
     return Scaffold(
       appBar: AppBar(
@@ -38,6 +48,43 @@ class _ExploreScreenState extends State<ExploreScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
         children: [
+          TextField(
+            key: const Key('explore_search_field'),
+            controller: _searchController,
+            onChanged: (value) => setState(() => _query = value),
+            decoration: InputDecoration(
+              hintText: 'Search by tool name or category...',
+              prefixIcon: Icon(
+                Icons.search_rounded,
+                color: theme.colorScheme.primary,
+              ),
+              suffixIcon: _query.isNotEmpty
+                  ? IconButton(
+                      tooltip: 'Clear search',
+                      icon: const Icon(Icons.close_rounded),
+                      onPressed: () {
+                        _searchController.clear();
+                        setState(() => _query = '');
+                      },
+                    )
+                  : null,
+              filled: true,
+              fillColor: isDark ? AppColors.darkCard : AppColors.creamCard,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(20),
+                borderSide: BorderSide(
+                  color: isDark ? AppColors.darkBorder : AppColors.beigeBorder,
+                ),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(20),
+                borderSide: BorderSide(
+                  color: isDark ? AppColors.darkBorder : AppColors.beigeBorder,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
           Text(
             'Categories',
             style: theme.textTheme.titleLarge,

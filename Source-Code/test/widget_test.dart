@@ -8,6 +8,7 @@ import 'package:toolora/screens/home_screen.dart';
 import 'package:toolora/screens/login_screen.dart';
 import 'package:toolora/screens/main_shell.dart';
 import 'package:toolora/screens/register_screen.dart';
+import 'package:toolora/services/tool_search_service.dart';
 import 'package:toolora/widgets/tool_illustration.dart';
 
 void main() {
@@ -167,5 +168,36 @@ void main() {
       findsOneWidget,
     );
     expect(find.byType(ToolIllustration), findsWidgets);
+  });
+
+  test('ToolSearchService searches by tool name and category', () {
+    final byName = ToolSearchService.search(
+      TraditionalToolsData.tools,
+      'Winnowing',
+    );
+    expect(byName.length, 1);
+    expect(byName.first.name, 'Bamboo Winnowing Basket');
+
+    final byCategory = ToolSearchService.search(
+      TraditionalToolsData.tools,
+      'Cooking',
+    );
+    expect(byCategory.length, 2);
+  });
+
+  testWidgets('ExploreScreen search filters tools by name or category',
+      (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: ExploreScreen()),
+    );
+
+    await tester.enterText(
+      find.byKey(const Key('explore_search_field')),
+      'Chisel',
+    );
+    await tester.pump();
+
+    expect(find.text('Wood Chisel & Mallet'), findsOneWidget);
+    expect(find.text('Hand Sickle'), findsNothing);
   });
 }

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/constants/app_constants.dart';
 import '../core/data/traditional_tools_data.dart';
 import '../models/traditional_tool.dart';
+import '../services/tool_search_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/toolora_card.dart';
 
@@ -23,22 +24,19 @@ class _HomeScreenState extends State<HomeScreen> {
     super.dispose();
   }
 
-  List<TraditionalTool> get _filteredPopularTools {
-    final q = _query.trim().toLowerCase();
-    final popular = TraditionalToolsData.popularTools;
-    if (q.isEmpty) return popular;
-    return popular.where((tool) {
-      return tool.name.toLowerCase().contains(q) ||
-          tool.category.toLowerCase().contains(q) ||
-          tool.region.toLowerCase().contains(q);
-    }).toList(growable: false);
+  List<TraditionalTool> get _displayedTools {
+    if (_query.trim().isEmpty) {
+      return TraditionalToolsData.popularTools;
+    }
+    return ToolSearchService.search(TraditionalToolsData.tools, _query);
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
-    final tools = _filteredPopularTools;
+    final tools = _displayedTools;
+    final isSearching = _query.trim().isNotEmpty;
 
     return Scaffold(
       appBar: AppBar(
@@ -185,7 +183,7 @@ class _HomeScreenState extends State<HomeScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Popular Traditional Tools',
+                isSearching ? 'Search Results' : 'Popular Traditional Tools',
                 style: theme.textTheme.titleLarge,
               ),
               Text(
