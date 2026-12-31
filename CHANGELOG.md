@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [aaa3dc9] - 2026-12-31 11:10:00 IST
+
+- **Progression**: `cd0da3a` --> `cf3f8ba` --> `aaa3dc9`
+- **Old Commit Hash**: `cd0da3a`
+- **New Commit Hash**: `aaa3dc9`
+- **Timestamp (IST)**: `2026-12-31 11:10:00 IST`
+- **Commit Message**: `feat(auth): add registration screen with name, email, password, and confirm password validation`
+
+### Progression Summary
+Added RegisterScreen in lib/screens/register_screen.dart with full name, email, password, and confirm password fields with form validation and password visibility toggles.
+Linked LoginScreen to RegisterScreen using a responsive Wrap footer so there is no horizontal overflow on narrow screens.
+Expanded widget_test.dart to test registration validation and account creation; verified with flutter analyze (0 issues) and flutter test (3/3 passed).
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__10-32-59.log exists in the logs directory and remains empty (0 bytes).
+No keystroke activity was recorded for this checkpoint.
+
+---
+
 ## [cd0da3a] - 2026-12-31 11:06:00 IST
 
 - **Progression**: `fc8ac39` --> `3e07249` --> `cd0da3a`
